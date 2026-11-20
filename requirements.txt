@@ -1,0 +1,10 @@
+# Runtime dependencies for the LexDiff backend (used by the Dockerfile / Cloud Run).
+# Dev/test extras: backend/requirements-backend.txt. Frontend deps: frontend/package.json.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+google-genai>=1.0
+google-cloud-bigquery>=3.25
+python-docx>=1.1
+pypdf>=4.2

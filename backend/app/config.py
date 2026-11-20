@@ -1,0 +1,84 @@
+"""Central configuration, read from environment variables.
+
+Model IDs change often: confirm the current ones in Google AI Studio and set
+them through the environment rather than editing code.
+"""
+from __future__ import annotations
+
+import logging
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
+
+def load_dotenv(path: Path) -> int:
+    """Load KEY=VALUE lines from a local .env (no dependency). Tolerates quotes and stray spaces.
+
+    Never overrides variables already set, so Cloud Run / Secret Manager values always win.
+    Returns the number of variables set.
+    """
+    if not path.is_file():
+        return 0
+    count = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = (part.strip() for part in line.split("=", 1))
+        value = value.strip("'\"").strip()
+        if key and value and key not in os.environ:
+            os.environ[key] = value
+            count += 1
+    return count
+
+
+if os.getenv("LEXDIFF_SKIP_DOTENV", "false").lower() != "true":
+    load_dotenv(ROOT_DIR / ".env")
+DATA_DIR = Path(os.getenv("LEXDIFF_DATA_DIR", ROOT_DIR / "data"))
+SAMPLES_DIR = Path(os.getenv("LEXDIFF_SAMPLES_DIR", ROOT_DIR / "samples"))
+FRONTEND_DIST = Path(os.getenv("LEXDIFF_FRONTEND_DIST", ROOT_DIR / "frontend" / "dist"))
+CACHE_DIR = Path(os.getenv("LEXDIFF_CACHE_DIR", ROOT_DIR / ".cache"))
+SEED_CACHE_DIR = Path(os.getenv("LEXDIFF_SEED_CACHE_DIR", DATA_DIR / "seed_cache"))
+
+
+@dataclass(frozen=True)
+class Settings:
+    # Gemini access: either an API key (Gemini API) or Vertex AI (project + location).
+    gemini_api_key: str | None = os.getenv("GEMINI_API_KEY")
+    use_vertex: bool = os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "false").lower() == "true"
+    gcp_project: str | None = os.getenv("GOOGLE_CLOUD_PROJECT")
+    gcp_location: str = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
+
+    # Model routing. Check which IDs your key can use with `python -m scripts.check_gemini`.
+    # A free-tier AI Studio key (checked 20 Nov 2026) has no Pro model, so drafting defaults to Flash;
+    # with billing enabled, set LEXDIFF_MODEL_REASON to a Pro model for better drafting.
+    model_extract: str = os.getenv("LEXDIFF_MODEL_EXTRACT", "gemini-3.8-flash")
+    model_reason: str = os.getenv("LEXDIFF_MODEL_REASON", "gemini-3.8-flash")
+    # Comma-separated chain tried in order when the requested model fails (503 overload, 404, quota).
+    model_fallback: str = os.getenv("LEXDIFF_MODEL_FALLBACK", "gemini-3.6-flash,gemini-3.5-flash")
+    # Per HTTP request to Gemini, and the total time one generate() may spend across the fallback chain.
+    # Two Gemini steps per scan x 50 s stays under Cloud Run's 120 s request timeout.
+    request_timeout_s: int = int(os.getenv("LEXDIFF_GEMINI_TIMEOUT_S", "40"))
+    call_budget_s: int = int(os.getenv("LEXDIFF_GEMINI_BUDGET_S", "50"))
+    sdk_retry_attempts: int = int(os.getenv("LEXDIFF_GEMINI_RETRIES", "2"))  # incl. the first try
+
+    @property
+    def fallback_models(self) -> tuple[str, ...]:
+        return tuple(m.strip() for m in self.model_fallback.split(",") if m.strip())
+
+    # BigQuery: the versioned law table. Falls back to data/laws.csv if unreachable.
+    bq_table: str | None = os.getenv("LEXDIFF_BQ_TABLE")  # e.g. my-project.lexdiff.law_versions
+
+    log_level: str = os.getenv("LOG_LEVEL", "INFO")
+
+
+settings = Settings()
+
+
+def setup_logging() -> None:
+    logging.basicConfig(
+        level=settings.log_level,
+        format="%(asctime)s %(levelname)s %(name)s - %(message)s",
+    )

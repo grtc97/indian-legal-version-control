@@ -1,0 +1,15 @@
+# Files NOT uploaded to Cloud Build by `gcloud run deploy --source .`
+# Secrets and private notes must never leave the machine.
+.env
+documentation.md
+.git
+.gitignore
+.gcloudignore
+# Large or rebuilt-in-the-container folders
+**/node_modules
+frontend/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.cache
+backend/eval/results

@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-11-20",
+  "offence": "Liquor: possession and consumption",
+  "data_note": "Compiled from the sources listed for each state. Confirm section text against the official gazette before filing.",
+  "states": {
+    "BR": {
+      "state": "Bihar",
+      "law": "Bihar Prohibition and Excise Act, 2016 (Bihar Act 20 of 2016)",
+      "regime": "Total prohibition: manufacture, sale, possession and consumption of liquor are offences.",
+      "key_sections": [
+        {"section": "s.30", "subject": "Penalty for unlawful manufacture, import, export, transport, possession, sale, purchase or distribution of liquor or intoxicant"},
+        {"section": "s.37", "subject": "Consumption of liquor or being found drunk (substituted in 2022)"},
+        {"section": "s.56", "subject": "Things liable to confiscation: premises, vehicles, vessels and conveyances (substituted in 2022)"},
+        {"section": "s.57B", "subject": "Release of seized vehicles or premises by the Collector on payment of a notified penalty (inserted in 2022)"},
+        {"section": "s.83", "subject": "Offences other than s.37 are tried by Special Courts (substituted in 2022)"}
+      ],
+      "versions": [
+        {"version": "2016 (as enacted)", "first_time_consumption": "Consumption carried a prison term; the 2018 amendment made a first offence fine-based."},
+        {"version": "2018 amendment", "first_time_consumption": "First offence: fine of not less than Rs 50,000, or three months' imprisonment in lieu of the fine. Repeat offence: imprisonment of not less than one year and a fine of up to Rs 1 lakh."},
+        {"version": "2022 amendment (in force 1 April 2022; applies to pending cases)", "first_time_consumption": "Arrest and production before the nearest Executive Magistrate; release on paying the penalty notified by the State Government (release is not a right). If the penalty is not paid: one month's simple imprisonment. Repeat offences: additional penalty or imprisonment as notified."}
+      ],
+      "bail_note": "Consumption (s.37): release by the Executive Magistrate on payment of the notified penalty, not regular bail. Other offences under the Act are tried by Special Courts (s.83).",
+      "confiscation": "Premises, vehicles, vessels and conveyances used in an offence are liable to confiscation by the Collector (s.56); the Collector may release them on payment of a notified penalty (s.57B).",
+      "sources": [
+        {"label": "Bihar Prohibition and Excise Act, 2016 (PRS)", "url": "https://prsindia.org/files/bills_acts/acts_states/bihar/2016/2016%20Bihar%2020.pdf"},
+        {"label": "Section 37 as amended in 2018 (Indian Kanoon)", "url": "https://indiankanoon.org/doc/111847602/"},
+        {"label": "Bihar Prohibition and Excise (Amendment) Act, 2022 (text)", "url": "https://www.legitquest.com/act/bihar-prohibition-and-excise-amendment-act-2022/C6F9"},
+        {"label": "2022 amendment bill (PRS)", "url": "https://prsindia.org/bills/states/the-bihar-prohibition-and-excise-amendment-bill-2022"}
+      ]
+    },
+    "UP": {
+      "state": "Uttar Pradesh",
+      "law": "United Provinces Excise Act, 1910 (U.P. Act IV of 1910)",
+      "regime": "No prohibition: liquor is lawful when bought, carried and possessed under licence and within permitted limits.",
+      "key_sections": [
+        {"section": "s.60", "subject": "Penalty for exporting, transporting or possessing intoxicants in contravention of the Act or of a licence, permit or pass"},
+        {"section": "s.60-A", "subject": "Offences involving adulterated liquor"},
+        {"section": "s.72", "subject": "Things liable to confiscation; ordered by the Collector, and confiscation does not bar punishment"}
+      ],
+      "versions": [
+        {"version": "Current", "first_time_consumption": "Drinking within licence and possession limits is lawful; the Act penalises contraventions such as unlicensed transport or possession (s.60)."}
+      ],
+      "bail_note": "No release-on-penalty route like Bihar's s.37; apply for bail under the BNSS.",
+      "confiscation": "Things used in an offence are liable to confiscation ordered by the Collector (s.72(2)); confiscation does not prevent punishment (s.72(9)).",
+      "sources": [
+        {"label": "United Provinces Excise Act, 1910 (India Code)", "url": "https://www.indiacode.nic.in/bitstream/123456789/15453/1/english4of1910.pdf"},
+        {"label": "Section 72 (Indian Kanoon)", "url": "https://indiankanoon.org/doc/180750537/"}
+      ]
+    }
+  },
+  "drafting": {
+    "BR_UP": [
+      "Replace citations to the Bihar Prohibition and Excise Act, 2016 with the United Provinces Excise Act, 1910. UP has no prohibition offence, so first check whether the conduct is an offence at all (licence and possession limits).",
+      "Drop any prayer for release on penalty before the Executive Magistrate (Bihar s.37): UP has no such route. Pray for bail under the BNSS instead.",
+      "For a seized vehicle, cite UP s.72 (confiscation by the Collector) instead of Bihar s.56 and s.57B.",
+      "Remove arguments built on Bihar's 2016, 2018 and 2022 amendment versions; they do not apply in UP."
+    ],
+    "UP_BR": [
+      "Cite the Bihar Prohibition and Excise Act, 2016: possession and consumption are offences in Bihar even in quantities that are lawful in UP.",
+      "For first-time consumption on or after 1 April 2022, pray for release on payment of the notified penalty before the Executive Magistrate (s.37 as substituted in 2022), not regular bail.",
+      "For a seized vehicle or premises, seek release by the Collector on payment of the notified penalty (s.57B).",
+      "Check which version of s.37 applied on the date of the alleged act; the 2022 text also applies to pending cases. Offences other than s.37 go to the Special Court (s.83)."
+    ]
+  }
+}

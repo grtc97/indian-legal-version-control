@@ -1,0 +1,48 @@
+{
+  "_about": "Ground truth for the sample documents, from the expected results in the project brief. 'any' = not scored. Section '*' = match on the instrument only (regulations).",
+  "case1": {
+    "stem": "case1_bail_2023_offence_fir_pre_july",
+    "facts": {"offence_date": "2023-10-10", "fir_date": "2023-11-14", "filing_date": "2024-08-14", "state": "Maharashtra"},
+    "citations": [
+      {"act": "CrPC", "section": "438", "status": "Needs review"},
+      {"act": "CrPC", "section": "41A", "status": "Needs review"},
+      {"act": "CrPC", "section": "439", "status": "Needs review"},
+      {"act": "IPC", "section": "420", "status": "Old law still applies"},
+      {"act": "IPC", "section": "406", "status": "Old law still applies"},
+      {"act": "IPC", "section": "120B", "status": "Old law still applies"}
+    ]
+  },
+  "case1b": {
+    "stem": "case1b_bail_2023_offence_fir_post_july",
+    "facts": {"offence_date": "2023-10-10", "fir_date": "2024-08-20", "filing_date": "2024-09-05", "state": "Maharashtra"},
+    "citations": [
+      {"act": "CrPC", "section": "438", "status": "Renumbered", "new_section": "482"},
+      {"act": "CrPC", "section": "41A", "status": "Renumbered", "new_section": "35(3)"},
+      {"act": "CrPC", "section": "439", "status": "Renumbered", "new_section": "483"},
+      {"act": "IPC", "section": "420", "status": "Old law still applies"},
+      {"act": "IPC", "section": "406", "status": "Old law still applies"},
+      {"act": "IPC", "section": "120B", "status": "Old law still applies"}
+    ]
+  },
+  "case2": {
+    "stem": "case2_quashing_post_july_2024",
+    "facts": {"offence_date": "2024-08-18", "fir_date": "2024-08-20", "filing_date": "2024-10-10", "state": "Maharashtra"},
+    "citations": [
+      {"act": "CrPC", "section": "482", "status": "Renumbered", "new_section": "528"},
+      {"act": "CrPC", "section": "154", "status": "Changed", "new_section": "173"},
+      {"act": "IPC", "section": "379", "status": "Changed", "new_section": "303(2)"},
+      {"act": "IPC", "section": "506", "status": "Renumbered", "new_section": "351(2)"},
+      {"act": "IPC", "section": "377", "status": "Repealed / no equivalent"}
+    ]
+  },
+  "writ1": {
+    "stem": "writ1_university_reentry",
+    "facts": {"offence_date": "any", "fir_date": null, "filing_date": "2024-11-08", "state": "Maharashtra"},
+    "citations": [
+      {"act": "Constitution", "section": "Article 226", "status": "Valid"},
+      {"act": "Constitution", "section": "Article 14", "status": "Valid"},
+      {"act": "UGC Span Guidelines 2015", "section": "*", "status": "Changed"},
+      {"act": "UGC Grievance Regulations 2019", "section": "*", "status": "Changed"}
+    ]
+  }
+}

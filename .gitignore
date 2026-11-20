@@ -1,0 +1,25 @@
+# secrets and private notes
+.env
+documentation.md
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ruff_cache/
+# node
+node_modules/
+frontend/dist/
+# runtime cache
+.cache/
+*:Zone.Identifier
+.env.*
+!.env.example
+# logs, editors, OS files, temporary build/test output
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+frontend/.ssr-smoke/

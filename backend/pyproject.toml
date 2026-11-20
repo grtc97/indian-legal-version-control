@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, isort, bugbear, pyupgrade, blind-except (every broad except is a deliberate fallback)
+select = ["F", "E", "W", "I", "B", "UP", "BLE"]
+ignore = [
+  "B008",   # FastAPI's File(...) default is the framework idiom
+  "UP042",  # keep `str, Enum` for Status: stable JSON values across Python versions
+]

@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-11-20",
+  "data_note": "Higher-court judgment records supplied and verified by the project owner. Do not add citations, paragraph numbers or dates that are not in these records.",
+  "judgments": [
+    {
+      "id": "sc_prakruthi_jain_2026",
+      "case_title": "Prakruthi Jain v. Bar Council of India",
+      "aliases": ["Prakruthi Jain v. BCI", "Prakruthi Jain"],
+      "case_number": "W.P.(C) No. 31 of 2025 (with connected matters)",
+      "citation": null,
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "Three-Judge Bench (Justices Vikram Nath, Sandeep Mehta, and R. Mahadevan)",
+      "decision_date": "2026-07-21",
+      "binding_scope": "All India (Binding under Article 141 of the Constitution of India)",
+      "affected_provisions": ["BCI Rules of Legal Education 2008 :: Rule 12", "University Attendance Ordinances"],
+      "affected_topic": "Undergraduate LL.B. attendance shortage and exam detention (2025–26 academic session)",
+      "triggers": {"all_of": ["attendance"], "any_of": ["Rule 12", "Legal Education", "LL.B"]},
+      "background_timeline": [
+        {
+          "date": "2025-11-03",
+          "court": "Delhi High Court",
+          "court_level": "HC",
+          "state": "Delhi",
+          "case_title": "In Re: Suicide Committed by Sushant Rohilla",
+          "aliases": ["Sushant Rohilla"],
+          "citation": "2025 SCC OnLine Del 7920",
+          "event": "Directed BCI to re-evaluate mandatory attendance norms; BCI then wrote to law colleges not to detain students during the review."
+        },
+        {
+          "date": "2026-05-26",
+          "court": "Supreme Court of India",
+          "court_level": "SC",
+          "state": null,
+          "case_title": "BCI v. UOI / NMIMS v. BCI",
+          "aliases": ["BCI v. UOI", "NMIMS v. BCI"],
+          "citation": null,
+          "event": "Stayed the Delhi HC directions prospectively. Colleges resumed detaining students."
+        },
+        {
+          "date": "2026-07-21",
+          "court": "Supreme Court of India",
+          "court_level": "SC",
+          "state": null,
+          "case_title": "Prakruthi Jain v. Bar Council of India",
+          "aliases": ["Prakruthi Jain v. BCI"],
+          "citation": null,
+          "event": "Passed the clarifying one-time relief order."
+        }
+      ],
+      "holding_summary": "Clarified that the 26 May 2026 stay operates prospectively. Directed as a one-time measure that law students whose academic session was ongoing on 3 November 2025 shall not be detained or prevented from appearing in final examinations for the 2025–26 session solely for attendance shortage; students who missed exams wholly or partly must be permitted to take supplementary examinations for that session.",
+      "source_url": "https://indiankanoon.org/doc/113037327/",
+      "verified": true
+    },
+    {
+      "id": "bom_aniruddha_gursal_2026",
+      "case_title": "Aniruddha Gaurav Gursal & Anr. v. State of Maharashtra & Ors.",
+      "aliases": ["Aniruddha Gaurav Gursal", "Gursal"],
+      "case_number": "Writ Petition No. 6027 of 2026 with Interim Application No. 5058 of 2026",
+      "citation": "2026 LiveLaw (Bom) 374",
+      "court": "High Court of Judicature at Bombay",
+      "court_level": "HC",
+      "state": "Maharashtra",
+      "bench": "Division Bench (Justices R.I. Chagla and Farhan P. Dubash)",
+      "decision_date": "2026-08-10",
+      "binding_scope": "State of Maharashtra (Binding on subordinate courts & universities in Maharashtra; persuasive elsewhere)",
+      "applied_precedent_id": "sc_prakruthi_jain_2026",
+      "holding_summary": "Applied the Supreme Court's binding 21 July 2026 order in Prakruthi Jain under Article 141 to ~41 students of ILS Law College, Pune (Savitribai Phule Pune University). Clarified that: (1) relief flows from the binding SC order—not the Delhi HC judgment in Sushant Rohilla, which is not binding on Bombay HC; (2) 'final examination' means the semester-end examination concluding the 2025–26 session for ALL semesters, not only final-year students; (3) students need not prove individual reliance on the Delhi HC ruling; (4) directed SPPU & ILS Law College to conduct supplementary exams and protect admission to the 2026–27 academic year, while keeping ordinary Rule 12 attendance rules intact for future sessions.",
+      "source_url": "https://www.verdictum.in/bombay-high-court/aniruddha-gaurav-gursal-v-state-of-maharashtra-writ-petition-no-6027-of-2026-with-interim-application-no-5058-of-2026-attendance-shortfall-1619729",
+      "verified": true
+    }
+  ]
+}

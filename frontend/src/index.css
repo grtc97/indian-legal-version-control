@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* LexDiff design tokens: legal typography + a restrained, high-contrast palette.
+   Fonts load from Google Fonts with system fallbacks, so the app never waits on them. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: #FAF9F6;    /* page background (warm off-white) */
+  --color-navy: #0F172A;      /* headings, primary actions, active tabs */
+  --color-review: #B45309;    /* Needs review */
+  --color-verified: #047857;  /* Verified / accepted */
+  --color-repealed: #B91C1C;  /* Repealed / rejected */
+  --color-oldlaw: #5B21B6;    /* Old law still applies */
+}
+
+/* Card surface used across views. */
+@utility card {
+  background-color: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+}
+
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }

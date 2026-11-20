@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+.cache
+.git
+.env
+documentation.md
+*.md
+!README.md
+**/.ruff_cache
+backend/eval/results
