@@ -24,3 +24,6 @@
 }
 
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* Phones: a grid column must not grow to fit a wide table; the table's own overflow-x-auto box scrolls instead. */
+.grid > * { min-width: 0; }

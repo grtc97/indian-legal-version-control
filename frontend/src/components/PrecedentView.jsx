@@ -142,7 +142,7 @@ export default function PrecedentView({ request, initialJudgments = null, initia
     setLoading(true); setError(null); setImpact(null); setDecisions({}); setExportError(null);
     try { setImpact(await api.precedentImpact(payload)); } catch (e) { setError(e.message); } finally { setLoading(false); }
   }
-  // Opened from a Scanner alert: run the analysis for that document straight away.
+  // Opened from a Case File Updater alert: run the analysis for that document straight away.
   useEffect(() => { if (request) apply(request); }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function exportBrief() {
@@ -174,9 +174,9 @@ export default function PrecedentView({ request, initialJudgments = null, initia
       </section>
 
       <section className="card flex flex-wrap items-end gap-3 p-4" aria-label="Apply a judgment">
-        <label className="text-sm">
+        <label className="min-w-0 max-w-full text-sm">
           <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Pending case</span>
-          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} className="mt-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm">
+          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} className="mt-1 w-full max-w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm">
             {DEMO_CASES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
           </select>
         </label>

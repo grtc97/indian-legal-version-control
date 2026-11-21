@@ -52,8 +52,14 @@ def with_review_previews(result: AnalysisResult) -> AnalysisResult:
 def _cached_result(hit: AnalysisResult, lookup_ms: int) -> AnalysisResult:
     """Prefix the original trace with a cache-hit step so the UI is honest about it."""
     cache_step = TraceStep(step="Cache", source="cache", latency_ms=lookup_ms,
-                           detail="Hit by file hash; the steps below are from the original live run")
-    return hit.model_copy(update={"audit_trace": [cache_step, *hit.audit_trace], "total_latency_ms": lookup_ms})
+                           detail="Hit by file hash; the AI steps below are from the original live run")
+    # Law data is loaded for every response (previews, alerts, verification), so report the source in use now,
+    # not the one on the machine where the cached result was produced.
+    index = get_index()
+    current = TraceStep(step="Law data", source=index.source, status="ok" if index.source == "bigquery" else "fallback",
+                        detail=f"{len(index.rows)} versioned rows loaded in memory (for this response)")
+    steps = [current if st.step == "Law data" else st for st in hit.audit_trace]
+    return hit.model_copy(update={"audit_trace": [cache_step, *steps], "total_latency_ms": lookup_ms})
 
 
 def with_precedent_alerts(result: AnalysisResult, filename: str, data: bytes) -> AnalysisResult:

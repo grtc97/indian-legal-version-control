@@ -23,3 +23,11 @@ Thumbs.db
 .idea/
 .vscode/
 frontend/.ssr-smoke/
+# Firebase CLI local state
+.firebase/
+# pitch decks, templates and photos kept in the project folder (not part of the app)
+/*.pptx
+/*.pdf
+/*.jpg
+/*.jpeg
+/*.png

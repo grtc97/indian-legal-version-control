@@ -89,6 +89,14 @@ def _record(step: TraceStep, requested: str, used: str, resp: Any) -> None:
         step.detail = (step.detail + f" · {requested} failed, answered by fallback {used}").strip(" ·")
 
 
+def drafting_thinking():
+    """ThinkingConfig for drafting calls, or None to use the model default."""
+    from google.genai import types
+
+    level = settings.drafting_thinking.strip().lower()
+    return None if level in ("", "default") else types.ThinkingConfig(thinking_level=level)
+
+
 def model_chain(model: str) -> list[str]:
     """The requested model followed by the configured fallbacks, without duplicates."""
     return list(dict.fromkeys([model, *settings.fallback_models]))

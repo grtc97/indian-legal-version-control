@@ -13,3 +13,10 @@ frontend/dist
 **/.ruff_cache
 .cache
 backend/eval/results
+# pitch decks, templates and photos in the project root (samples/*.pdf are still uploaded)
+/*.pptx
+/*.pdf
+/*.jpg
+/*.jpeg
+/*.png
+.firebase/

@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "site": "lexdiff",
+    "public": "deploy/hosting",
+    "ignore": ["**/.*", "README.md"],
+    "rewrites": [
+      { "source": "**", "run": { "serviceId": "lexdiff", "region": "asia-south1" } }
+    ]
+  }
+}

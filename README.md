@@ -10,7 +10,7 @@ date, and High Courts disagree on some transitions.
 
 ## Main features
 
-- **Impact Scanner:** every citation gets a status (Valid · Renumbered · Changed · Repealed · Old law still applies ·
+- **Case File Updater:** every citation gets a status (Valid · Renumbered · Changed · Repealed · Old law still applies ·
   Needs review) with reasons and sources; verified redlines to accept or keep; a `.docx` redline report with a review
   summary. Unsettled points are never changed automatically: the lawyer sees a verified preview instead.
 - **Law Diff:** old vs new provision side by side, the key change, a plain-English explanation and the official source.
@@ -21,15 +21,15 @@ date, and High Courts disagree on some transitions.
 - **Audit trace:** every result shows which AI model answered, each data lookup, the data source, the verifier result,
   tokens and timing.
 
-A deterministic rules engine decides which law applies; AI drafts and explains on top of it, and a verifier checks every
-cited section and judgment against the data before the lawyer sees it.
+Gemini reads each document, drafts the updates and explains every change; a deterministic rules engine confirms which law
+applies, and a verifier checks every cited section and judgment against the data before the lawyer sees it.
 
 ## Tools and platforms
 
 - **AI:** Google Gemini (structured output, function calling), prompts prototyped in Google AI Studio
 - **Backend:** Python 3.12, FastAPI, python-docx, pypdf
 - **Frontend:** React 19, Vite, Tailwind CSS
-- **Cloud:** Google Cloud Run, BigQuery, Secret Manager, Cloud Build
+- **Cloud:** Google Cloud Run, Firebase Hosting, BigQuery, Secret Manager, Cloud Build
 - **Development:** Google Antigravity with Google Agent Skills ([`.agents/skills/`](.agents/skills))
 
 ## Run locally

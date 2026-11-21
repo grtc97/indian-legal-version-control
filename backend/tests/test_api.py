@@ -179,3 +179,45 @@ def test_export_sends_named_file():
     assert "Review summary" in [p.text for p in doc.paragraphs]
     summary = {row.cells[0].text: row.cells[1].text for row in doc.tables[0].rows}
     assert summary["Citations audited"] == "5" and summary["Changes accepted by counsel"] == "3"
+
+
+def test_cached_result_reports_current_law_data_source(monkeypatch):
+    from app import pipeline
+    from app.data_store import LawIndex
+    client.post("/api/analyze/sample/case2")  # fills the (test) cache only if not degraded; force a hit instead:
+    first = pipeline.analyze("x.txt", b"Section 482 of the Code of Criminal Procedure, 1973", use_cache=False)
+    monkeypatch.setattr(pipeline, "get_index", lambda: LawIndex(rows=[], source="bigquery"))
+    hit = pipeline._cached_result(first, 1)
+    law = [s for s in hit.audit_trace if s.step == "Law data"][0]
+    assert law.source == "bigquery" and law.status == "ok" and hit.audit_trace[0].step == "Cache"
+
+
+def test_uploads_are_never_cached(monkeypatch):
+    from app import cache
+    from app import pipeline as pl
+    calls = []
+    real = pl.analyze
+    def spy(name, data, use_cache=True):
+        calls.append(use_cache)
+        return real(name, data, use_cache=use_cache)
+    monkeypatch.setattr("app.main.analyze", spy)
+    text = b"Section 482 of the Code of Criminal Procedure, 1973. offence on 18 August 2024. filed on 10 October 2024."
+    assert client.post("/api/analyze", files={"file": ("x.txt", text)}).status_code == 200
+    assert calls == [False]
+    assert not list(cache.CACHE_DIR.glob("*.json")) if cache.CACHE_DIR.exists() else True
+
+
+def test_report_heading_matches_report_type():
+    """Regression: the Precedent Brief .docx was titled "LexDiff redline report"."""
+    import io
+
+    import docx
+
+    from app.export_docx import build_report
+
+    def heading(report_type: str) -> str:
+        return docx.Document(io.BytesIO(build_report("writ2", [], [], report_type=report_type))).paragraphs[0].text
+
+    assert heading("redline") == "LexDiff redline report"
+    assert heading("precedent") == "LexDiff precedent brief"
+    assert heading("unknown") == "LexDiff redline report"

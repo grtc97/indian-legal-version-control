@@ -89,3 +89,18 @@ def test_export_includes_accepted_precedent_updates_and_arguments():
     text = "\n".join(p.text for p in docx.Document(io.BytesIO(r.content)).paragraphs)
     assert "Petition updates (accepted)" in text and "Next-hearing oral arguments" in text
     assert "Rebuttal:" in text and "Prakruthi Jain v. Bar Council of India" in text
+
+
+def test_gemini_shape_variations_are_accepted():
+    # Seen live on 20 Nov: sources as one string; document updates without title/explanation.
+    from app.models import PrecedentBriefDraft
+    from app.redline import parse_redlines
+    [r] = parse_redlines('{"redlines": [{"act": "IPC", "section": "379", "original_text": "a", "suggested_text": "b",'
+                         ' "explanation": "c", "sources": "BNS, 2023, s.303(2); IPC, 1860, s.379"}]}')
+    assert r.sources == ["BNS, 2023, s.303(2)", "IPC, 1860, s.379"]
+    draft = PrecedentBriefDraft.model_validate({"why_it_impacts_case": "w", "binding_hierarchy_note": "b",
+        "document_updates": [{"original_text": "x", "suggested_text": "Prakruthi Jain v. Bar Council of India applies.",
+                              "authorities": "Prakruthi Jain v. Bar Council of India"}],
+        "next_hearing_arguments": []})
+    checked = verify_brief(draft)
+    assert checked.document_updates[0].title == "Petition update 1" and checked.document_updates[0].verified

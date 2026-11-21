@@ -14,7 +14,7 @@ from pydantic import BaseModel
 
 from .config import settings
 from .data_store import NEW_CRIMINAL_CODES, get_index, normalize_act, normalize_section
-from .gemini_client import fallback_reason
+from .gemini_client import drafting_thinking, fallback_reason
 from .lookup import lookup_section
 from .models import Assessment, ExtractedCase, Redline, Status, TraceStep
 from .prompts import REDLINE_SYSTEM
@@ -143,6 +143,7 @@ def gemini_redlines(case: ExtractedCase, items: list[Assessment], trace: list[st
         automatic_function_calling=types.AutomaticFunctionCallingConfig(
             maximum_remote_calls=max(10, 2 * len(items) + 4)),
         temperature=0.2,
+        thinking_config=drafting_thinking(),
     )
     resp = generate(settings.model_reason, prompt, config, trace, step)
     trace[-1] = f"Redlines (function calling: lookup_section): {trace[-1]}"

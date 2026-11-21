@@ -7,17 +7,17 @@ import PipelineTrace from "./PipelineTrace.jsx";
 
 // Static, so the sample cards render immediately (no flash or layout jump while /api/samples loads).
 const SAMPLE_CARDS = [
-  { id: "case1", title: "Anticipatory bail, Pune", tags: ["2023 offence", "FIR before 1 Jul 2024"],
-    blurb: "Old FIR, application after July 2024: High Courts are split." },
-  { id: "case1b", title: "Same bail, one date changed", tags: ["FIR after 1 Jul 2024"],
-    blurb: "Only the FIR date moves, and the procedural answer changes." },
+  { id: "case1", title: "Anticipatory bail, Pune", tags: ["2023 offence", "Pre-BNSS vs Post-BNSS"],
+    blurb: "Flip the FIR date and watch the procedural answer change." },
   { id: "case2", title: "Quashing petition, Bombay HC", tags: ["Post-July 2024", "BNS / BNSS"],
     blurb: "Every citation must move; IPC 377 has no equivalent." },
-  { id: "writ1", title: "University re-entry writ", tags: ["Art. 226", "UGC 2022 / 2023"],
+  { id: "writ1", title: "University re-entry writ", tags: ["UGC 2022–2023", "Academic"],
     blurb: "Beyond criminal law: superseded UGC instruments." },
-  { id: "writ2", title: "Bombay HC writ: LL.B. attendance detention (Pre-SC order)", tags: ["Bombay HC", "2025–26 Session", "SC Precedent Impact"],
+  { id: "writ2", title: "Bombay HC attendance writ", tags: ["2025–26 Session", "SC Precedent Impact"],
     blurb: "Drafted before a binding Supreme Court order: see what to change and argue." },
 ];
+// The Pune bail sample in two versions that differ only in the FIR date (the "one date changes the answer" demo).
+const FIR_VERSIONS = [["case1", "FIR: 14 Nov 2023 (Pre-BNSS)"], ["case1b", "FIR: 20 Aug 2024 (Post-BNSS)"]];
 const ACTION = ["Renumbered", "Changed", "Repealed / no equivalent"];
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
@@ -135,34 +135,112 @@ function SampleCard({ card, available, disabled, onRun }) {
   );
 }
 
-function Hero({ available, disabled, onFile, onSample }) {
+// Measured or structural facts only: no logos, testimonials or certifications LexDiff does not have.
+const PROOF = [
+  ["shield", "100%", "accuracy on our benchmark set (dates, citations, statuses, new sections)"],
+  ["edit", "Gemini", "reads your file and drafts every update; tested legal rules confirm which law applies"],
+  ["check", "Every", "suggested change verified against the law data; anything unverified is flagged"],
+  ["upload", "Never", "stored: uploaded files are processed in memory only"],
+];
+
+const PERSONAS = [
+  ["scale", "Litigators & chambers", "Update bail, quashing and writ drafts in minutes, with the reason for every change."],
+  ["briefcase", "Law firms", "One consistent, auditable check across every matter that cites the old codes."],
+  ["layers", "Legal aid & law clinics", "Catch outdated citations without a research team."],
+  ["info", "In-house legal teams", "Know which notices and complaints rely on repealed or renumbered law."],
+];
+
+const VS_CONVERTER = [
+  ["Decides which law applies from the offence, FIR and filing dates", false],
+  ["Keeps the IPC for offences before 1 July 2024 (Art. 20(1))", false],
+  ["Flags contested transitions (High Court splits) instead of guessing", false],
+  ["Verifies every suggested section before you see it", false],
+  ["Explains what changed: punishment, bail, procedure, with the source", false],
+  ["Tracks state law versions and binding higher-court orders", false],
+];
+
+function Hero({ available, disabled, onFile, onSample, onPricing }) {
   return (
-    <section aria-labelledby="start" className="grid gap-6 lg:grid-cols-2">
-      <div>
-        <h2 id="start" className="font-serif text-2xl font-semibold">Check a case file against the law in force</h2>
-        <p className="mt-1 text-sm text-slate-600">
-          LexDiff finds every citation, decides which version of the law applies to your dates, and drafts verified corrections.
-        </p>
-        <div className="mt-4"><Dropzone disabled={disabled} onFile={onFile} /></div>
-        <ul className="mt-4 grid gap-2 text-xs text-slate-600 sm:grid-cols-2" aria-label="How LexDiff earns trust">
-          {[["scale", "Rule-based legal core: dates decide which law applies, not an AI guess"],
-            ["shield", "Every suggested change verified against the law data before you see it"],
-            ["info", "Full audit trace: model, tool calls and sources for every scan"],
-            ["upload", "Hosted in Mumbai (asia-south1); uploaded files are not stored"]].map(([icon, text]) => (
-            <li key={text} className="flex items-start gap-1.5"><Icon name={icon} className="mt-px h-3.5 w-3.5 text-verified" />{text}</li>
+    <div className="space-y-10">
+      <section aria-labelledby="start" className="grid gap-6 lg:grid-cols-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-verified">For advocates, chambers and law firms</p>
+          <h2 id="start" className="mt-1 font-serif text-[2rem] font-semibold leading-tight">
+            Your case file, checked against the law that actually applies.
+          </h2>
+          <p className="mt-2 text-[15px] text-slate-600">
+            Not a find-and-replace converter: LexDiff reads every citation, applies the 1 July 2024 transition rules to your
+            dates, and drafts verified corrections you accept or keep.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button onClick={onPricing} className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+              Start free<Icon name="arrowRight" />
+            </button>
+            <button onClick={() => onSample(SAMPLE_CARDS[0])} disabled={disabled}
+              className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ring-1 ring-gray-300 hover:bg-white disabled:opacity-50">
+              Try the Pune bail sample
+            </button>
+          </div>
+          <div className="mt-5"><Dropzone disabled={disabled} onFile={onFile} /></div>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Or try a sample case</h3>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {SAMPLE_CARDS.map((c) => (
+              <SampleCard key={c.id} card={c} available={available.has(c.id)} disabled={disabled} onRun={() => onSample(c)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Why lawyers can trust it" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {PROOF.map(([icon, big, text]) => (
+          <div key={text} className="card flex gap-3 p-4">
+            <Icon name={icon} className="mt-1 h-5 w-5 text-verified" />
+            <p className="text-sm text-slate-600"><span className="block font-serif text-xl font-semibold text-navy">{big}</span>{text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="personas">
+        <h3 id="personas" className="font-serif text-xl font-semibold">Who it&apos;s for</h3>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {PERSONAS.map(([icon, who, why]) => (
+            <li key={who} className="card p-4">
+              <Icon name={icon} className="h-5 w-5 text-navy" />
+              <p className="mt-2 font-serif text-base font-semibold">{who}</p>
+              <p className="mt-1 text-sm text-slate-600">{why}</p>
+            </li>
           ))}
         </ul>
-        <p className="mt-2 text-[11px] text-slate-400">Analysis results are cached by file hash. Use synthetic or redacted documents in this demo.</p>
-      </div>
-      <div>
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Or try a sample case</h3>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {SAMPLE_CARDS.map((c) => (
-            <SampleCard key={c.id} card={c} available={available.has(c.id)} disabled={disabled} onRun={() => onSample(c)} />
-          ))}
+      </section>
+
+      <section aria-labelledby="vs" className="card p-5">
+        <h3 id="vs" className="font-serif text-xl font-semibold">Not a code converter</h3>
+        <p className="mt-1 text-sm text-slate-600">
+          Section converters map IPC → BNS numbers. For a pending case that is often legally wrong. LexDiff decides what applies.
+        </p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-left text-sm sm:min-w-[520px]">
+            <thead className="text-xs uppercase tracking-wide text-slate-500">
+              <tr><th className="py-2 pr-3 font-semibold">Capability</th><th className="px-3 text-center">Section converter</th><th className="px-3 text-center">LexDiff</th></tr>
+            </thead>
+            <tbody>
+              {VS_CONVERTER.map(([cap, conv]) => (
+                <tr key={cap} className="border-t border-gray-100">
+                  <td className="py-2 pr-3">{cap}</td>
+                  <td className="px-3 text-center">
+                    {conv ? <Icon name="check" className="mx-auto h-4 w-4 text-verified" /> : <Icon name="x" className="mx-auto h-4 w-4 text-repealed" />}
+                    <span className="sr-only">{conv ? "Yes" : "No"}</span>
+                  </td>
+                  <td className="px-3 text-center"><Icon name="check" className="mx-auto h-4 w-4 text-verified" /><span className="sr-only">Yes</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -224,15 +302,31 @@ function KpiStrip({ result }) {
   );
 }
 
-function FactsBar({ facts, cached }) {
+function FirToggle({ sampleId, loading, onSwitch }) {
+  return (
+    <div role="group" aria-label="Try the other FIR date" className="inline-flex flex-wrap rounded-lg bg-slate-100 p-1">
+      {FIR_VERSIONS.map(([id, label]) => (
+        <button key={id} onClick={() => sampleId !== id && onSwitch(id)} disabled={loading} aria-pressed={sampleId === id}
+          className={`whitespace-nowrap rounded-md px-2.5 py-1 font-mono text-[11px] font-medium disabled:opacity-60 ${sampleId === id ? "bg-navy text-white shadow-sm" : "text-slate-700 hover:bg-white"}`}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function FactsBar({ facts, cached, firToggle }) {
   const items = [["Offence date", facts.offence_date, true], ["FIR date", facts.fir_date, true],
     ["Filed on", facts.filing_date, true], ["State", facts.state], ["Stage", facts.case_stage]];
   return (
     <section aria-label="Case facts" className="card flex flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3">
       {items.map(([label, value, mono]) => (
-        <div key={label}>
-          <p className="text-[11px] uppercase tracking-wide text-slate-500">{label}</p>
-          <p className={`text-sm font-medium ${mono ? "font-mono" : ""} ${value ? "" : "text-slate-400"}`}>{fmt(value)}</p>
+        <div key={label} className={label === "FIR date" && firToggle ? "flex flex-wrap items-end gap-3" : ""}>
+          <div>
+            <p className="text-[11px] uppercase tracking-wide text-slate-500">{label}</p>
+            <p className={`text-sm font-medium ${mono ? "font-mono" : ""} ${value ? "" : "text-slate-400"}`}>{fmt(value)}</p>
+          </div>
+          {label === "FIR date" && firToggle}
         </div>
       ))}
       {cached && <span className="ml-auto rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">cached result</span>}
@@ -262,7 +356,7 @@ function CitationsTable({ assessments, selectedKey, onSelect }) {
       </div>
       <p className="mt-1 text-xs text-slate-500">Select a provision to see what changed between the old and new law.</p>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="text-xs uppercase tracking-wide text-slate-500">
             <tr><th className="py-2 pr-3">Provision</th><th className="pr-3">Status</th><th className="pr-3">What to cite</th><th>Why</th></tr>
           </thead>
@@ -318,36 +412,66 @@ function PrecedentAlert({ alerts, onOpen }) {
   );
 }
 
-function ReviewNotice({ assessments, previews }) {
+const SPLIT_ACTS = ["CrPC", "BNSS", "IEA", "BSA"]; // BNSS s.531(2)(a)-type transition splits
+
+// Explains why some citations were not changed. The High Court split message is only for criminal-procedure
+// transition cases; documents governed by a binding precedent point to Precedent Impact instead.
+function ReviewNotice({ assessments, previews, alerts = [], onOpenPrecedent }) {
   const review = assessments.filter((a) => a.status === "Needs review");
   if (!review.length) return null;
-  const binding = review.find((a) => a.binding_note)?.binding_note;
+  const split = review.filter((a) => SPLIT_ACTS.includes(a.act) && a.binding_note);
+  const other = review.filter((a) => !split.includes(a));
+  const binding = split.find((a) => a.binding_note)?.binding_note;
+  const alert = alerts[0];
   return (
-    <div className="mt-3 rounded-lg bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
+    <div className="mt-3 space-y-3 rounded-lg bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
       <p className="flex gap-2 font-semibold">
         <Icon name="scale" className="mt-0.5 h-4 w-4 text-review" />
         {review.length} citation{review.length > 1 ? "s are" : " is"} not changed automatically
       </p>
-      <p className="mt-1">
-        For these facts the law is unsettled ({review.map((a) => `${a.act} ${a.section}`).join(", ")}): High Courts differ
-        on whether the old or the new code applies. Confirm your High Court&apos;s position before changing the draft.
-        {binding && <> {binding}</>}
-      </p>
-      {previews.length > 0 && (
-        <details className="mt-3">
-          <summary className="cursor-pointer font-medium">Preview the wording if your court applies the new code</summary>
-          <ul className="mt-2 space-y-3">
-            {previews.map((r, i) => (
-              <li key={i} className="overflow-hidden rounded-lg bg-white ring-1 ring-amber-200">
-                <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-xs font-semibold">
-                  <span className="font-mono">{r.act} {r.section}</span><VerifiedBadge redline={r} />
-                </div>
-                <DiffLines redline={r} />
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs">Preview only: included in the report&apos;s Needs Lawyer Review section, never applied automatically.</p>
-        </details>
+      {split.length > 0 && (
+        <div>
+          <p>
+            For these facts the law is unsettled ({split.map((a) => `${a.act} ${a.section}`).join(", ")}): High Courts differ
+            on whether the old or the new code applies. Confirm your High Court&apos;s position before changing the draft.
+            {binding && <> {binding}</>}
+          </p>
+        {previews.length > 0 && (
+          <details className="mt-3">
+            <summary className="cursor-pointer font-medium">Preview the wording if your court applies the new code</summary>
+            <ul className="mt-2 space-y-3">
+              {previews.map((r, i) => (
+                <li key={i} className="overflow-hidden rounded-lg bg-white ring-1 ring-amber-200">
+                  <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-xs font-semibold">
+                    <span className="font-mono">{r.act} {r.section}</span><VerifiedBadge redline={r} />
+                  </div>
+                  <DiffLines redline={r} />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs">Preview only: included in the report&apos;s Needs Lawyer Review section, never applied automatically.</p>
+          </details>
+        )}
+        </div>
+      )}
+      {alert && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="min-w-60 flex-1">
+            Governed by binding {alert.court} precedent (<span className="font-serif italic">{alert.case_title}</span>,{" "}
+            {fmtLong(alert.decision_date)}). Open Precedent Impact to apply the petition updates and oral arguments.
+          </p>
+          {onOpenPrecedent && (
+            <button onClick={() => onOpenPrecedent(alert)} className="inline-flex items-center gap-1 rounded-md bg-navy px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700">
+              Open Precedent Impact<Icon name="arrowRight" className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      )}
+      {other.length > 0 && (
+        <p>
+          {other.map((a) => `${a.act} ${a.section}`).join(", ")}: {other.length > 1 ? "these provisions are" : "this provision is"} not
+          in LexDiff&apos;s verified law data yet, so check {other.length > 1 ? "them" : "it"} against the bare text before filing.
+        </p>
       )}
     </div>
   );
@@ -433,7 +557,7 @@ function ExportBar({ accepted, kept, total, reviewCount, exporting, onExport, er
 }
 
 // `initialResult` is only for rendering tests; the app starts empty.
-export default function ScannerView({ initialResult = null, onOpenPrecedent = () => {} }) {
+export default function ScannerView({ initialResult = null, onOpenPrecedent = () => {}, onOpenPricing = () => {} }) {
   const isDesktop = useIsDesktop();
   const [available, setAvailable] = useState(() => new Set(SAMPLE_CARDS.map((c) => c.id)));
   const [result, setResult] = useState(initialResult);
@@ -451,8 +575,9 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
     api.samples().then((list) => setAvailable(new Set(list.filter((s) => s.available).map((s) => s.id)))).catch(() => {});
   }, []);
 
-  async function run(label, fn) {
-    setLoading(true); setError(null); setExportError(null); setResult(null); setDecisions({}); setTitle(label);
+  async function run(label, fn, { keepResult = false } = {}) {
+    setLoading(true); setError(null); setExportError(null); setDecisions({}); setTitle(label);
+    if (!keepResult) setResult(null);
     setSelected(null); setDrawerCitation(null);
     try {
       const r = await fn();
@@ -462,6 +587,9 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
     } catch (e) { setError(e.message); } finally { setLoading(false); }
   }
   const runSample = (c) => { setSampleId(c.id); run(c.title, () => api.analyzeSample(c.id)); };
+  const switchFir = (id) => { setSampleId(id); run(SAMPLE_CARDS[0].title, () => api.analyzeSample(id), { keepResult: true }); };
+  const firToggle = ["case1", "case1b"].includes(sampleId)
+    ? <FirToggle sampleId={sampleId} loading={loading} onSwitch={switchFir} /> : null;
   const runFile = (f) => { setSampleId(null); run(f.name, () => api.analyzeFile(f)); };
   const openPrecedent = (alert) => onOpenPrecedent(sampleId
     ? { sample_id: sampleId, judgment_id: alert.judgment_id, title }
@@ -495,9 +623,9 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
     <div className="space-y-6">
       {title
         ? <ScanBar title={title} loading={loading} available={available} onSample={runSample} onFile={runFile} onReset={reset} />
-        : <Hero available={available} disabled={loading} onFile={runFile} onSample={runSample} />}
+        : <Hero available={available} disabled={loading} onFile={runFile} onSample={runSample} onPricing={onOpenPricing} />}
 
-      {loading && <ScanProgress />}
+      {loading && !result && <ScanProgress />}
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-repealed">Could not analyse the document: {error}</p>}
 
       {result && (
@@ -511,10 +639,10 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
           )}
           <KpiStrip result={result} />
           <PrecedentAlert alerts={result.precedent_alerts} onOpen={openPrecedent} />
-          <FactsBar facts={result.case} cached={result.cached} />
+          <FactsBar facts={result.case} cached={result.cached} firToggle={firToggle} />
 
           <div className="grid items-start gap-6 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
+            <div className="space-y-6 pb-24 lg:col-span-7">
               <CitationsTable assessments={result.assessments} selectedKey={isDesktop ? selectedKey : null} onSelect={select} />
 
               <section className="card p-5" aria-labelledby="redlines">
@@ -527,7 +655,8 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
                     </button>
                   )}
                 </div>
-                <ReviewNotice assessments={result.assessments} previews={result.review_previews || []} />
+                <ReviewNotice assessments={result.assessments} previews={result.review_previews || []}
+                  alerts={result.precedent_alerts || []} onOpenPrecedent={openPrecedent} />
                 {result.redlines.length === 0 && (
                   <p className="mt-3 text-sm text-slate-600">
                     {reviewCount ? "No automatic changes: the other citations stay as they are (see each status)."

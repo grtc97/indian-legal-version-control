@@ -1,0 +1,215 @@
+{
+  "case": {
+    "document_type": "writ petition",
+    "court": "High Court of Judicature at Bombay",
+    "state": "Maharashtra",
+    "offence_date": "2026-06-02",
+    "fir_date": null,
+    "filing_date": "2026-06-12",
+    "case_stage": "writ",
+    "citations": [
+      {
+        "act": "Constitution of India",
+        "section": "Article 226",
+        "context": "That the Petitioners have no other equally efficacious remedy and approach this Hon'ble Court under Article 226 of the Constitution of India."
+      },
+      {
+        "act": "BCI Rules of Legal Education, 2008",
+        "section": "Rule 12",
+        "context": "That by a notice dated 2 June 2026, Respondent No. 3 detained the Petitioners from the semester-end examinations commencing on 16 June 2026 on the sole ground of attendance shortage (about 52 per cent), invoking Rule 12 of the BCI Rules of Legal Education, 2008 read with University Ordinances 68 and 70 of Respondent No. 2."
+      },
+      {
+        "act": "University Ordinances of Respondent No. 2",
+        "section": "68",
+        "context": "That by a notice dated 2 June 2026, Respondent No. 3 detained the Petitioners from the semester-end examinations commencing on 16 June 2026 on the sole ground of attendance shortage (about 52 per cent), invoking Rule 12 of the BCI Rules of Legal Education, 2008 read with University Ordinances 68 and 70 of Respondent No. 2."
+      },
+      {
+        "act": "University Ordinances of Respondent No. 2",
+        "section": "70",
+        "context": "That by a notice dated 2 June 2026, Respondent No. 3 detained the Petitioners from the semester-end examinations commencing on 16 June 2026 on the sole ground of attendance shortage (about 52 per cent), invoking Rule 12 of the BCI Rules of Legal Education, 2008 read with University Ordinances 68 and 70 of Respondent No. 2."
+      },
+      {
+        "act": "Constitution of India",
+        "section": "Article 14",
+        "context": "That the action of Respondent No. 3 is arbitrary and violates Article 14 of the Constitution of India, as students of the same session who were similarly placed have been treated differently."
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "act": "Constitution",
+      "section": "Article 226",
+      "status": "Valid",
+      "reason": "No change to this provision.",
+      "confidence": 0.95,
+      "new_act": "Constitution",
+      "new_section": "Article 226",
+      "key_delta": "No change.",
+      "sources": [
+        "Constitution of India, Art. 226",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "BCI Rules of Legal Education, 2008",
+      "section": "Rule 12",
+      "status": "Needs review",
+      "reason": "This provision is not in LexDiff's verified database yet; check it manually.",
+      "confidence": 0.5,
+      "new_act": null,
+      "new_section": null,
+      "key_delta": null,
+      "sources": [],
+      "binding_note": null
+    },
+    {
+      "act": "University Ordinances of Respondent No. 2",
+      "section": "68",
+      "status": "Needs review",
+      "reason": "This provision is not in LexDiff's verified database yet; check it manually.",
+      "confidence": 0.5,
+      "new_act": null,
+      "new_section": null,
+      "key_delta": null,
+      "sources": [],
+      "binding_note": null
+    },
+    {
+      "act": "University Ordinances of Respondent No. 2",
+      "section": "70",
+      "status": "Needs review",
+      "reason": "This provision is not in LexDiff's verified database yet; check it manually.",
+      "confidence": 0.5,
+      "new_act": null,
+      "new_section": null,
+      "key_delta": null,
+      "sources": [],
+      "binding_note": null
+    },
+    {
+      "act": "Constitution",
+      "section": "Article 14",
+      "status": "Valid",
+      "reason": "No change to this provision.",
+      "confidence": 0.95,
+      "new_act": "Constitution",
+      "new_section": "Article 14",
+      "key_delta": "No change.",
+      "sources": [
+        "Constitution of India, Art. 14",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    }
+  ],
+  "redlines": [],
+  "model_trace": [
+    "Law data: csv (16 versioned rows)",
+    "Extraction (structured output): gemini-3.8-flash",
+    "Applicability Engine: deterministic rules (BNSS s.531, transition date 1 July 2024)",
+    "Verifier: 0/0 redlines verified"
+  ],
+  "audit_trace": [
+    {
+      "step": "Law data",
+      "detail": "16 versioned rows loaded in memory",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "fallback",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Extract",
+      "detail": "Structured output (response_schema) · 5 citation(s) found",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 17243,
+      "tokens_in": 1125,
+      "tokens_out": 2286
+    },
+    {
+      "step": "Applicability Engine",
+      "detail": "Deterministic rules (1 July 2024 transition, BNSS s.531) · 5 decision(s), 3 need lawyer review",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Redlines (function calling)",
+      "detail": "No citation needs a redline; Gemini not called",
+      "model": null,
+      "tool_calls": [],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Verifier",
+      "detail": "0/0 redline(s) verified against the law data",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    }
+  ],
+  "total_latency_ms": 17244,
+  "warnings": [
+    "3 citation(s) need your review before filing; see the reasons below."
+  ],
+  "review_previews": [],
+  "precedent_alerts": [
+    {
+      "judgment_id": "sc_prakruthi_jain_2026",
+      "case_title": "Prakruthi Jain v. Bar Council of India",
+      "case_number": "W.P.(C) No. 31 of 2025 (with connected matters)",
+      "court": "Supreme Court of India",
+      "decision_date": "2026-07-21",
+      "binding_status": "BINDING_ART_141",
+      "binding_note": "Supreme Court of India: binding on all courts in India under Article 141 of the Constitution.",
+      "reasons": [
+        "Deals with the judgment's subject (found: attendance, Rule 12, Legal Education, LL.B).",
+        "Drafted on 2026-06-12, before the decision on 2026-07-21."
+      ],
+      "source_url": "https://indiankanoon.org/doc/113037327/",
+      "relied_on_authorities": [
+        {
+          "case_title": "In Re: Suicide Committed by Sushant Rohilla",
+          "court": "Delhi High Court",
+          "date": "2025-11-03",
+          "citation": "2025 SCC OnLine Del 7920",
+          "binding_status": "PERSUASIVE_ONLY",
+          "note": "Delhi High Court: persuasive only before courts in Maharashtra; not binding. Directed BCI to re-evaluate mandatory attendance norms; BCI then wrote to law colleges not to detain students during the review.",
+          "source_url": null
+        }
+      ],
+      "subsequent_hc_confirmation": {
+        "id": "bom_aniruddha_gursal_2026",
+        "case_title": "Aniruddha Gaurav Gursal & Anr. v. State of Maharashtra & Ors.",
+        "court": "High Court of Judicature at Bombay",
+        "decision_date": "2026-08-10",
+        "case_number": "Writ Petition No. 6027 of 2026 with Interim Application No. 5058 of 2026",
+        "citation": "2026 LiveLaw (Bom) 374",
+        "bench": "Division Bench (Justices R.I. Chagla and Farhan P. Dubash)",
+        "binding_scope": "State of Maharashtra (Binding on subordinate courts & universities in Maharashtra; persuasive elsewhere)",
+        "holding_summary": "Applied the Supreme Court's binding 21 July 2026 order in Prakruthi Jain under Article 141 to ~41 students of ILS Law College, Pune (Savitribai Phule Pune University). Clarified that: (1) relief flows from the binding SC order—not the Delhi HC judgment in Sushant Rohilla, which is not binding on Bombay HC; (2) 'final examination' means the semester-end examination concluding the 2025–26 session for ALL semesters, not only final-year students; (3) students need not prove individual reliance on the Delhi HC ruling; (4) directed SPPU & ILS Law College to conduct supplementary exams and protect admission to the 2026–27 academic year, while keeping ordinary Rule 12 attendance rules intact for future sessions.",
+        "source_url": "https://www.verdictum.in/bombay-high-court/aniruddha-gaurav-gursal-v-state-of-maharashtra-writ-petition-no-6027-of-2026-with-interim-application-no-5058-of-2026-attendance-shortfall-1619729"
+      }
+    }
+  ],
+  "cached": false
+}

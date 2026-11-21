@@ -20,7 +20,7 @@ from .config import CACHE_DIR, SEED_CACHE_DIR, settings
 from .models import AnalysisResult
 
 log = logging.getLogger(__name__)
-CACHE_VERSION = "v4"  # bump when prompts, law data or the result schema change
+CACHE_VERSION = "v6"  # bump when prompts, law data or the result schema change
 
 
 def key_for(data: bytes) -> str:

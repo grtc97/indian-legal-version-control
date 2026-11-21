@@ -17,6 +17,7 @@ from .models import Assessment, DocumentUpdate, HearingArgument, Redline, Status
 
 IST = timezone(timedelta(hours=5, minutes=30), "IST")  # India has no DST; no tz database needed
 REPORT_TYPES = {"redline": "Redline-Report", "precedent": "Precedent-Brief"}
+REPORT_HEADINGS = {"redline": "LexDiff redline report", "precedent": "LexDiff precedent brief"}
 _MAX_SOURCE_CHARS = 60
 
 
@@ -148,12 +149,12 @@ def _add_summary(d, assessments: list[Assessment], accepted: list[Redline],
 def build_report(title: str, assessments: list[Assessment], accepted: list[Redline],
                  previews: list[Redline] | None = None, precedent_title: str | None = None,
                  precedent_updates: list[DocumentUpdate] | None = None,
-                 hearing_arguments: list[HearingArgument] | None = None) -> bytes:
+                 hearing_arguments: list[HearingArgument] | None = None, report_type: str = "redline") -> bytes:
     import docx
     from docx.shared import Pt, RGBColor
 
     d = docx.Document()
-    d.add_heading("LexDiff redline report", level=0)
+    d.add_heading(REPORT_HEADINGS.get(report_type, REPORT_HEADINGS["redline"]), level=0)
     d.add_paragraph(f"Document: {title}")
     d.add_paragraph(f"Generated: {now_ist():%d %B %Y, %H:%M} IST  |  Drafting assistance, not legal advice.")
     _add_summary(d, assessments, accepted, precedent_updates or [], hearing_arguments or [])

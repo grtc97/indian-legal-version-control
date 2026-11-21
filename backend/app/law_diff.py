@@ -46,11 +46,12 @@ def explain(act: str, section: str) -> dict:
     try:
         from google.genai import types
 
-        from .gemini_client import generate
+        from .gemini_client import drafting_thinking, generate
 
         trace: list[str] = []
         resp = generate(settings.model_reason, json.dumps(d, indent=2),
-                        types.GenerateContentConfig(system_instruction=EXPLAIN_SYSTEM, temperature=0.2), trace)
+                        types.GenerateContentConfig(system_instruction=EXPLAIN_SYSTEM, temperature=0.2,
+                                                    thinking_config=drafting_thinking()), trace)
         text = (resp.text or "").strip()
         if not text:
             raise ValueError("empty Gemini response")

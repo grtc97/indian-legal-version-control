@@ -4,7 +4,16 @@ from __future__ import annotations
 from datetime import date
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+def _as_list(value):
+    """Gemini sometimes returns a single string where a list is expected; accept it as a one-item list."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [v.strip() for v in value.split(";") if v.strip()] or [value]
+    return value
 
 
 class Status(str, Enum):
@@ -59,6 +68,8 @@ class Redline(BaseModel):
     sources: list[str] = Field(default_factory=list)
     verified: bool = False
     verification_note: str | None = None
+
+    _sources_list = field_validator("sources", mode="before")(_as_list)
 
 
 class TraceStep(BaseModel):
@@ -116,13 +127,15 @@ class PrecedentMatch(BaseModel):
 
 
 class DocumentUpdate(BaseModel):
-    title: str
-    original_text: str
+    title: str = ""
+    original_text: str = ""
     suggested_text: str
-    explanation: str
+    explanation: str = ""
     authorities: list[str] = Field(default_factory=list)
     verified: bool = False
     verification_note: str | None = None
+
+    _authorities_list = field_validator("authorities", mode="before")(_as_list)
 
 
 class HearingArgument(BaseModel):
@@ -132,6 +145,11 @@ class HearingArgument(BaseModel):
     rebuttal: str
     authority_cited: str
     verified: bool = False
+
+    @field_validator("authority_cited", mode="before")
+    @classmethod
+    def _join_authorities(cls, value):
+        return "; ".join(value) if isinstance(value, list) else value
     verification_note: str | None = None
 
 

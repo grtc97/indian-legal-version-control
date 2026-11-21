@@ -16,7 +16,7 @@ from time import perf_counter
 from .audit import timed_step
 from .config import settings
 from .data_store import find_judgment, load_judgments
-from .gemini_client import fallback_reason
+from .gemini_client import drafting_thinking, fallback_reason
 from .models import DocumentUpdate, ExtractedCase, HearingArgument, PrecedentBriefDraft, PrecedentImpact, PrecedentMatch, TraceStep
 from .precedent_engine import PERSUASIVE_ONLY, judgment_ref, match_precedents
 from .prompts import PRECEDENT_SYSTEM
@@ -105,7 +105,9 @@ def verify_brief(draft: PrecedentBriefDraft) -> PrecedentBriefDraft:
     """Tag every card verified or blocked; authority_cited must name a judgment in the records."""
     known = known_authorities()
     updates = []
-    for u in draft.document_updates:
+    for n, u in enumerate(draft.document_updates, 1):
+        if not u.title.strip():
+            u = u.model_copy(update={"title": f"Petition update {n}"})
         ok, note = _verdict([u.suggested_text, u.explanation, *u.authorities], known)
         updates.append(u.model_copy(update={"verified": ok, "verification_note": note}))
     args = []
@@ -234,7 +236,7 @@ def gemini_brief(match: PrecedentMatch, text: str, trace: list[str], step: Trace
     prompt = ("MATCH (from the rules engine, do not change):\n" + match.model_dump_json(indent=2)
               + f"\n\nJudgment ids to look up: {related}\n\nPETITION TEXT:\n" + text[:12000])
     config = types.GenerateContentConfig(
-        system_instruction=PRECEDENT_SYSTEM, tools=[lookup_judgment], temperature=0.2,
+        system_instruction=PRECEDENT_SYSTEM, tools=[lookup_judgment], temperature=0.2, thinking_config=drafting_thinking(),
         automatic_function_calling=types.AutomaticFunctionCallingConfig(maximum_remote_calls=8))
     resp = generate(settings.model_reason, prompt, config, trace, step)
     return PrecedentBriefDraft.model_validate(_parse_json_object(resp.text or ""))
@@ -250,10 +252,11 @@ def _cache_key(case: ExtractedCase, text: str, judgment_id: str | None) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-def build_impact(case: ExtractedCase, text: str, judgment_id: str | None = None, assessments=None) -> PrecedentImpact:
+def build_impact(case: ExtractedCase, text: str, judgment_id: str | None = None, assessments=None,
+                 use_cache: bool = True) -> PrecedentImpact:
     """Match → brief (Gemini or deterministic) → verifier, with an audit trace. Raises NoPrecedentMatch."""
     key = _cache_key(case, text, judgment_id)
-    if key in _IMPACT_CACHE:
+    if use_cache and key in _IMPACT_CACHE:
         return _IMPACT_CACHE[key].model_copy(update={"cached": True})
     start = perf_counter()
     steps: list[TraceStep] = []
@@ -288,6 +291,6 @@ def build_impact(case: ExtractedCase, text: str, judgment_id: str | None = None,
         document_updates=draft.document_updates, next_hearing_arguments=draft.next_hearing_arguments,
         subsequent_hc_outcome=judgment_ref(confirmation) if confirmation else None, assessments=assessments or [],
         audit_trace=steps, total_latency_ms=int((perf_counter() - start) * 1000))
-    if any(st.model for st in steps):  # cache only what Gemini wrote
+    if use_cache and any(st.model for st in steps):  # cache only what Gemini wrote
         _IMPACT_CACHE[key] = impact
     return impact

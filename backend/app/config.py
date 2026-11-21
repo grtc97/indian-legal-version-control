@@ -62,6 +62,10 @@ class Settings:
     # Two Gemini steps per scan x 50 s stays under Cloud Run's 120 s request timeout.
     request_timeout_s: int = int(os.getenv("LEXDIFF_GEMINI_TIMEOUT_S", "40"))
     call_budget_s: int = int(os.getenv("LEXDIFF_GEMINI_BUDGET_S", "50"))
+    # Thinking effort for drafting steps (redlines, precedent brief, explanations, comparator note): "low" | "medium" |
+    # "high" | "default". Measured 20 Nov on case2: default thinking 125 s and a 504; "low" 11.5 s with all 9
+    # lookup_section calls in one parallel turn. Drafting is grounded on tool results and verified, so "low" is enough.
+    drafting_thinking: str = os.getenv("LEXDIFF_DRAFTING_THINKING", "low")
     sdk_retry_attempts: int = int(os.getenv("LEXDIFF_GEMINI_RETRIES", "2"))  # incl. the first try
 
     @property

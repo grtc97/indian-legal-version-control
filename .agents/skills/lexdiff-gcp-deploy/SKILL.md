@@ -15,7 +15,11 @@ Region: **asia-south1 (Mumbai)** for Cloud Run and BigQuery.
 4. Deploy: `./deploy/deploy.sh <PROJECT_ID>` (Cloud Build from the Dockerfile → Cloud Run with `--memory=1Gi
    --timeout=120 --min-instances=1`). The script then calls `/api/health` and fails unless
    `law_source == "bigquery"` and `gemini_configured == true`.
-5. After the event: `gcloud run services update lexdiff --region asia-south1 --min-instances 0`.
+5. Public URL (once): `./deploy/setup_hosting.sh <PROJECT_ID>` creates the Firebase Hosting site `lexdiff` and
+   releases a rewrite of every path to the Cloud Run service (https://lexdiff.web.app), then health-checks it.
+   Cloud Run redeploys need no Hosting step. Keep the direct Cloud Run URL working as the fallback. Hosting forwards
+   requests for at most 60 s, so keep scans well under that.
+6. After the event: `gcloud run services update lexdiff --region asia-south1 --min-instances 0`.
 
 Rules:
 - Never put secrets in code or env files that are committed; use Secret Manager.

@@ -1,7 +1,7 @@
 {
   "case": {
     "document_type": "anticipatory bail application",
-    "court": "Court of the Sessions Judge, at Pune",
+    "court": "Court of the Hon'ble Sessions Judge, at Pune",
     "state": "Maharashtra",
     "offence_date": "2023-10-10",
     "fir_date": "2023-11-14",
@@ -135,7 +135,7 @@
   "redlines": [],
   "model_trace": [
     "Law data: csv (16 versioned rows)",
-    "Extraction (structured output): gemini-3.6-flash",
+    "Extraction (structured output): gemini-3.8-flash",
     "Applicability Engine: deterministic rules (BNSS s.531, transition date 1 July 2024)",
     "Verifier: 0/0 redlines verified"
   ],
@@ -153,14 +153,14 @@
     },
     {
       "step": "Extract",
-      "detail": "Structured output (response_schema) · gemini-3.8-flash failed, answered by fallback gemini-3.6-flash · 6 citation(s) found",
-      "model": "gemini-3.6-flash",
+      "detail": "Structured output (response_schema) · 6 citation(s) found",
+      "model": "gemini-3.8-flash",
       "tool_calls": [],
       "source": null,
-      "status": "fallback",
-      "latency_ms": 89136,
+      "status": "ok",
+      "latency_ms": 13389,
       "tokens_in": 1352,
-      "tokens_out": 1826
+      "tokens_out": 1771
     },
     {
       "step": "Applicability Engine",
@@ -196,9 +196,51 @@
       "tokens_out": null
     }
   ],
-  "total_latency_ms": 89137,
+  "total_latency_ms": 13391,
   "warnings": [
     "3 citation(s) need your review before filing; see the reasons below."
   ],
+  "review_previews": [
+    {
+      "act": "CrPC",
+      "section": "438",
+      "original_text": "APPLICATION FOR ANTICIPATORY BAIL UNDER SECTION 438 OF THE CODE OF CRIMINAL PROCEDURE, 1973",
+      "suggested_text": "APPLICATION FOR ANTICIPATORY BAIL UNDER SECTION 482 OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023",
+      "explanation": "Provision moved to BNSS 482; compare sub-sections against the bare Act before filing.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.482; CrPC, 1973, s.438",
+        "https://www.indiacode.nic.in/"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "CrPC",
+      "section": "41A",
+      "original_text": "That the Applicant was never served a mandatory Notice of Appearance under Section 41A of the Code of Criminal Procedure, 1973 prior to the police visiting his residence on 09 August 2024.",
+      "suggested_text": "That the Applicant was never served a mandatory Notice of Appearance under Section 35(3) of the Bharatiya Nagarik Suraksha Sanhita, 2023 prior to the police visiting his residence on 09 August 2024.",
+      "explanation": "Merged into BNSS s.35 as sub-section (3).",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.35(3); CrPC, 1973, s.41A",
+        "https://www.indiacode.nic.in/"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "CrPC",
+      "section": "439",
+      "original_text": "That this is a fresh anticipatory bail application filed on 14 August 2024 before this Hon'ble Court under Section 438 of the Code of Criminal Procedure, 1973, as no prior bail application under Section 438 or Section 439 of the Code of Criminal Procedure, 1973 has been filed before this Court or before the Hon'ble High Court.",
+      "suggested_text": "That this is a fresh anticipatory bail application filed on 14 August 2024 before this Hon'ble Court under Section 482 of the Bharatiya Nagarik Suraksha Sanhita, 2023, as no prior bail application under Section 482 or Section 483 of the Bharatiya Nagarik Suraksha Sanhita, 2023 has been filed before this Court or before the Hon'ble High Court.",
+      "explanation": "Section number changed.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.483; CrPC, 1973, s.439",
+        "https://www.indiacode.nic.in/"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    }
+  ],
+  "precedent_alerts": [],
   "cached": false
 }

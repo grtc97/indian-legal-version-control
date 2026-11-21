@@ -29,7 +29,7 @@ Trade-off rule: **accuracy first** (legal correctness), keep latency acceptable 
 - Development tools: **Google AI Studio, Google Antigravity, Google Agent Skills**.
 - Google models available include Gemini, Gemini Omni, Nano Banana, Gemini Live, Lyria, Gemma. What LexDiff uses: Gemini
   (extraction, function calling, drafting, explanations), AI Studio (prompts), Antigravity + Agent Skills (development, see
-  below), Cloud Run + BigQuery + Secret Manager + Cloud Build (deploy). Gemini Live and Gemma are roadmap only. Nano
+  below), Cloud Run + Firebase Hosting + BigQuery + Secret Manager + Cloud Build (deploy). Gemini Live and Gemma are roadmap only. Nano
   Banana, Lyria and Gemini Omni don't fit the core legal flow; do not add them just to tick a box unless the owner asks.
 - Reviewers (people or automated tools) read the repo: code, comments and docs must make plain how each quality goal is met.
 - **Public files describe LexDiff only as a product:** no references to where or why it was built. The app keeps the name LexDiff.
@@ -39,32 +39,34 @@ Trade-off rule: **accuracy first** (legal correctness), keep latency acceptable 
 
 ---
 
-## Status (updated 20 Nov 2026)
+## Status (updated 21 Nov 2026)
 
 | Area | State |
 |---|---|
-| Impact Scanner (extract → engine → redlines → verifier → accept/reject → .docx) | Built, tested |
+| Case File Updater (extract → engine → redlines → verifier → accept/reject → .docx) | Built, tested |
 | Law Diff Explainer (drawer + Gemini explanation, cached) | Built, tested |
 | Jurisdiction Comparator (deterministic table + Gemini drafting-impact note) | Built; data rewritten 20 Nov from linked sources (no placeholders), separate drafting checklist per direction |
 | How it works page + live Pipeline Trace per scan | Built |
 | UI design (20 Nov, late) | Legal-SaaS redesign live: serif/sans/mono type, navy + semantic palette, sticky header with health pill, upload hero, KPI strip, split-pane Law Diff inspector, diff cards, comparator matrix |
-| Tests | 93 pytest tests passing; `ruff check` clean |
-| Evaluation | `eval/run_eval.py`: fallback mode 100% on all 8 sample files; live mode not yet measured (models were overloaded on 20 Nov) |
-| Seed cache for instant demo | case1 cached from live Gemini; case1b, case2, writ1 **pending a working Gemini key** |
-| Deploy (Cloud Run + BigQuery + Secret Manager) | **Live** at https://lexdiff-194067346917.asia-south1.run.app (asia-south1, project lex-project-515310); health check passing |
-| Gemini key | AI Studio key returns 402 "prepayment credits depleted" (20 Nov evening); owner is fixing it. Do not switch to Vertex AI. Until fixed, Gemini steps fall back (trace shows it) |
+| Tests | 99 pytest tests passing; `ruff check` clean |
+| Evaluation | Fallback mode 100% on all 8 sample files. **Live (20 Nov, night): 100% facts, citations, statuses, mappings; 18/20 redlines verified (2 flagged); 0 fallbacks; median 19 s** |
+| Seed cache for instant demo | All 5 samples cached from live Gemini (CACHE_VERSION v6) and validated against `eval/expected.json` |
+| Deploy (Cloud Run + BigQuery + Secret Manager) | **Live** at https://lexdiff.web.app (Firebase Hosting site `lexdiff`, rewrites every path to Cloud Run; 21 Nov). Direct Cloud Run URL https://lexdiff-194067346917.asia-south1.run.app stays live (asia-south1, project lex-project-515310). Health check passing on both |
+| Gemini key | New paid-tier AI Studio key (20 Nov, night) works: gemini-3.8/3.6/3.5-flash answer; stored as Secret Manager `gemini-api-key` v3. `gemini-3.1-pro-preview` is 404 for this key. `gemini-4-neon` answers but timed out on drafting (case2 102 s), so drafting stays on gemini-3.8-flash. Do not switch to Vertex AI |
 | Agentic build log | Started 20 Nov: `docs/agentic-build-log.md` (one line per Antigravity task) |
 | Google's official Agent Skills (Cloud Run, BigQuery, Gemini API) | Installed in `.agents/skills/` (`cloud-run-basics`, `bigquery-basics`, `gemini-api`) |
-| UI checked in a real browser | **Not yet** (API-level checks only) |
+| UI checked in a real browser | Headless Chromium walk-through (21 Nov) of every view at 360 px, 390 px and 1280 px on both live URLs: no sideways page scroll, no JS errors. Not yet checked on a physical phone or with a screen reader |
 
 **Open items, in priority order** (each is an Antigravity task; skills to load in brackets):
 1. [DONE 20 Nov] Install Google's official Agent Skills for Cloud Run, BigQuery and the Gemini API from an official Google source (recorded in build log).
-2. Gemini check and seed cache: `python -m scripts.check_gemini --ping`, then `python -m scripts.warm_cache`;
+2. [DONE 20 Nov] Gemini check and seed cache: `python -m scripts.check_gemini --ping`, then `python -m scripts.warm_cache`;
    commit `data/seed_cache/`. Paid calls: ask first. [lexdiff-test-and-eval, lexdiff-gcp-deploy, Google Gemini API skill]
-3. [DONE 20 Nov] Deploy to Google Cloud; live URL in `README.md`. Redeploy after every change with `deploy.sh`.
-4. Browser check of the UI on the live URL with the browser agent (every sample, drawer, comparator, export,
-   keyboard-only pass); fix what breaks, with screenshots in the walkthrough. [lexdiff-test-and-eval]
-5. `python -m eval.run_eval --mode live`; record the numbers in `documentation.md` §6 (private).
+3. [DONE 20 Nov] Deploy to Google Cloud; public URL https://lexdiff.web.app (not in `README.md`, owner's decision).
+   Redeploy after every change with `deploy.sh`, then re-warm the in-memory caches.
+4. [MOSTLY DONE 21 Nov] Browser check of the UI on the live URL: headless Chromium walk-through of every view at
+   360/390/1280 px, phone layout fixed. Still open: a physical phone, a keyboard-only pass and a screen reader.
+   [lexdiff-test-and-eval]
+5. [DONE 20 Nov] `python -m eval.run_eval --mode live`; record the numbers in `documentation.md` §6 (private).
    [lexdiff-test-and-eval]
 6. [Changed 20 Nov] README is a short portfolio summary (owner's choice). The per-goal evidence map, architecture and
    evaluation live in `documentation.md` (private, merged from the former technical doc).
@@ -72,7 +74,10 @@ Trade-off rule: **accuracy first** (legal correctness), keep latency acceptable 
    `data/state_comparator.json` against the official gazettes (built from PRS, Indian Kanoon, LegitQuest and India
    Code links); the High Court positions quoted in `_S531_SPLIT` in `applicability.py`.
    The agent may prepare checklists and sources but must not set `verified=true`. [ipc-bns-mapper, legal-redline-check]
-8. Optional: `liquor1` sample document (listed below, not in `samples/` yet); one stretch feature only if all green by 22:00.
+8. [DONE 20 Nov] Slow Gemini drafting: default thinking caused 504s; drafting now uses `LEXDIFF_DRAFTING_THINKING=low`
+   (11–17 s). Gemini output shapes (string vs list, missing fields) are accepted leniently. Precedent brief runs on Gemini
+   with `lookup_judgment()` calls. Drafting model stays gemini-3.8-flash (gemini-4-neon: ~2x slower).
+9. Optional: `liquor1` sample document (listed below, not in `samples/` yet); one stretch feature only if all green by 22:00.
 
 ---
 
@@ -105,7 +110,7 @@ LexDiff is built with Antigravity and Agent Skills, and *how* it is built is par
 
 ## Features (locked scope)
 
-1. **Impact Scanner (MUST)**: upload PDF/DOCX/TXT or click a sample → Gemini extracts citations + dates → deterministic
+1. **Case File Updater (MUST; named Impact Scanner until 21 Nov)**: upload PDF/DOCX/TXT or click a sample → Gemini extracts citations + dates → deterministic
    Applicability Engine assigns a status per citation → Gemini drafts cited redlines (function calling, one batched call)
    → verifier → Accept/Reject per redline → `.docx` redline report (new document; original layout not preserved).
    Status chips: `Valid` · `Renumbered` · `Changed` · `Repealed / no equivalent` · `Old law still applies` · `Needs review`
@@ -117,7 +122,7 @@ LexDiff is built with Antigravity and Agent Skills, and *how* it is built is par
 5. **Precedent Impact (added 20 Nov, owner's request)**: `data/judgments.json` (owner-verified records) → deterministic
    matcher (`precedent_engine.py`: subject triggers, filed before the decision, binding force: SC = Art. 141, same-state HC =
    binding, other HC = persuasive) → brief (`precedent_brief.py`: Gemini + `lookup_judgment()` tool, deterministic fallback)
-   → citation verifier (unknown case names, reporter citations or case numbers block the card). Scanner alert + tab.
+   → citation verifier (unknown case names, reporter citations or case numbers block the card). Case File Updater alert + tab.
    Never add judgment facts that are not in `judgments.json`.
 
 **Stretch (only when every core feature is green):** "Simulate Gazette notification".
@@ -180,7 +185,8 @@ Rules for editing rows: skill `ipc-bns-mapper`. Loaded once at startup into memo
 ## Stack, layout, commands
 
 - Backend: Python 3.12 + FastAPI. Frontend: React 19 + Vite + Tailwind (web), built and served by FastAPI (one container).
-- Cloud Run + BigQuery in asia-south1 (Mumbai), Secret Manager for the key, Cloud Build. Say "app and data stored in
+- Cloud Run + BigQuery in asia-south1 (Mumbai), Secret Manager for the key, Cloud Build; Firebase Hosting gives the short
+  URL lexdiff.web.app (60 s limit per forwarded request; Cloud Run's own URL allows 120 s). Say "app and data stored in
   Mumbai", not "all data stays in India" (Gemini runs on Google's global endpoint).
 
 ```
@@ -194,7 +200,8 @@ lex1/
   frontend/            React app (package.json), readme-frontend.md
   data/                laws.csv, state_comparator.json, seed_cache/
   samples/             synthetic case documents (PDF + DOCX)
-  deploy/              setup_gcp.sh, load_bigquery.sh, deploy.sh (with health check)
+  deploy/              setup_gcp.sh, load_bigquery.sh, deploy.sh (with health check), setup_hosting.sh (lexdiff.web.app)
+  firebase.json        Firebase Hosting config: every path rewritten to the Cloud Run service
   docs/                agentic-build-log.md (one row per Antigravity task)
   .agents/             rules/ (coding standards), skills/ (Agent Skills)
 ```

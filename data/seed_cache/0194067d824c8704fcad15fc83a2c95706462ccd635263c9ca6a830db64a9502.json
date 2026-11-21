@@ -1,0 +1,250 @@
+{
+  "case": {
+    "document_type": "anticipatory bail application",
+    "court": "COURT OF THE HON'BLE SESSIONS JUDGE, AT PUNE",
+    "state": "Maharashtra",
+    "offence_date": "2023-10-10",
+    "fir_date": "2024-08-20",
+    "filing_date": "2024-09-05",
+    "case_stage": "pre-arrest",
+    "citations": [
+      {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "438",
+        "context": "(Under Section 438 of the Code of Criminal Procedure, 1973)"
+      },
+      {
+        "act": "Indian Penal Code, 1860",
+        "section": "420",
+        "context": "1. That the Applicant is a law-abiding citizen and permanent resident of Pune, Maharashtra, carrying on an authorised commercial supply business, and is apprehending arrest in connection with FIR / C.R. No. 312 of 2024 registered at Deccan Gymkhana Police Station, Pune, for alleged offences punishable under Sections 420, 406, and 120B of the Indian Penal Code, 1860."
+      },
+      {
+        "act": "Indian Penal Code, 1860",
+        "section": "406",
+        "context": "1. That the Applicant is a law-abiding citizen and permanent resident of Pune, Maharashtra, carrying on an authorised commercial supply business, and is apprehending arrest in connection with FIR / C.R. No. 312 of 2024 registered at Deccan Gymkhana Police Station, Pune, for alleged offences punishable under Sections 420, 406, and 120B of the Indian Penal Code, 1860."
+      },
+      {
+        "act": "Indian Penal Code, 1860",
+        "section": "120B",
+        "context": "1. That the Applicant is a law-abiding citizen and permanent resident of Pune, Maharashtra, carrying on an authorised commercial supply business, and is apprehending arrest in connection with FIR / C.R. No. 312 of 2024 registered at Deccan Gymkhana Police Station, Pune, for alleged offences punishable under Sections 420, 406, and 120B of the Indian Penal Code, 1860."
+      },
+      {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "41A",
+        "context": "4. That the Applicant was never served a mandatory Notice of Appearance under Section 41A of the Code of Criminal Procedure, 1973 prior to the police visiting his residence on 02 September 2024."
+      },
+      {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "439",
+        "context": "5. That this is a fresh anticipatory bail application filed on 05 September 2024 before this Hon'ble Court under Section 438 of the Code of Criminal Procedure, 1973, as no prior bail application under Section 438 or Section 439 of the Code of Criminal Procedure, 1973 has been filed before this Court or before the Hon'ble High Court."
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "act": "CrPC",
+      "section": "438",
+      "status": "Renumbered",
+      "reason": "Nothing was pending before 1 July 2024 (FIR 2024-08-20, filed 2024-09-05), so BNSS 482 applies.",
+      "confidence": 0.9,
+      "new_act": "BNSS",
+      "new_section": "482",
+      "key_delta": "Provision moved to BNSS 482; compare sub-sections against the bare Act before filing.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.482; CrPC, 1973, s.438",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "IPC",
+      "section": "420",
+      "status": "Old law still applies",
+      "reason": "Offence on 2023-10-10 is before 1 July 2024, so the IPC continues to govern the offence (no retrospective penal law, Art. 20(1)). Do not replace with BNS 318(4).",
+      "confidence": 0.95,
+      "new_act": "BNS",
+      "new_section": "318(4)",
+      "key_delta": "Section number changed; ingredients and punishment substantially the same.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.318(4); IPC, 1860, s.420",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "IPC",
+      "section": "406",
+      "status": "Old law still applies",
+      "reason": "Offence on 2023-10-10 is before 1 July 2024, so the IPC continues to govern the offence (no retrospective penal law, Art. 20(1)). Do not replace with BNS 316(2).",
+      "confidence": 0.95,
+      "new_act": "BNS",
+      "new_section": "316(2)",
+      "key_delta": "Maximum imprisonment raised from 3 to 5 years.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.316(2); IPC, 1860, s.406",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "IPC",
+      "section": "120B",
+      "status": "Old law still applies",
+      "reason": "Offence on 2023-10-10 is before 1 July 2024, so the IPC continues to govern the offence (no retrospective penal law, Art. 20(1)). Do not replace with BNS 61(2).",
+      "confidence": 0.95,
+      "new_act": "BNS",
+      "new_section": "61(2)",
+      "key_delta": "Section number changed; substance retained.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.61(2); IPC, 1860, s.120B",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "CrPC",
+      "section": "41A",
+      "status": "Renumbered",
+      "reason": "Nothing was pending before 1 July 2024 (FIR 2024-08-20, filed 2024-09-05), so BNSS 35(3) applies.",
+      "confidence": 0.9,
+      "new_act": "BNSS",
+      "new_section": "35(3)",
+      "key_delta": "Merged into BNSS s.35 as sub-section (3).",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.35(3); CrPC, 1973, s.41A",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "CrPC",
+      "section": "439",
+      "status": "Renumbered",
+      "reason": "Nothing was pending before 1 July 2024 (FIR 2024-08-20, filed 2024-09-05), so BNSS 483 applies.",
+      "confidence": 0.9,
+      "new_act": "BNSS",
+      "new_section": "483",
+      "key_delta": "Section number changed.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.483; CrPC, 1973, s.439",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    }
+  ],
+  "redlines": [
+    {
+      "act": "CrPC",
+      "section": "438",
+      "original_text": "(Under Section 438 of the Code of Criminal Procedure, 1973)",
+      "suggested_text": "(Under Section 482 of the Bharatiya Nagarik Suraksha Sanhita, 2023)",
+      "explanation": "Section 438 of the CrPC governing anticipatory bail has been renumbered as Section 482 of the BNSS, 2023. The procedural powers for granting bail to a person apprehending arrest remain substantially the same.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.482; CrPC, 1973, s.438"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "CrPC",
+      "section": "41A",
+      "original_text": "4. That the Applicant was never served a mandatory Notice of Appearance under Section 41A of the Code of Criminal Procedure, 1973 prior to the police visiting his residence on 02 September 2024.",
+      "suggested_text": "4. That the Applicant was never served a mandatory Notice of Appearance under Section 35(3) of the Bharatiya Nagarik Suraksha Sanhita, 2023 prior to the police visiting his residence on 02 September 2024.",
+      "explanation": "Section 41A of the CrPC providing for notice of appearance before a police officer has been incorporated as Section 35(3) of the BNSS, 2023. The requirement to issue notice where arrest is not required continues under the new provision.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.35(3); CrPC, 1973, s.41A"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "CrPC",
+      "section": "439",
+      "original_text": "5. That this is a fresh anticipatory bail application filed on 05 September 2024 before this Hon'ble Court under Section 438 of the Code of Criminal Procedure, 1973, as no prior bail application under Section 438 or Section 439 of the Code of Criminal Procedure, 1973 has been filed before this Court or before the Hon'ble High Court.",
+      "suggested_text": "5. That this is a fresh anticipatory bail application filed on 05 September 2024 before this Hon'ble Court under Section 482 of the Bharatiya Nagarik Suraksha Sanhita, 2023, as no prior bail application under Section 482 or Section 483 of the Bharatiya Nagarik Suraksha Sanhita, 2023 has been filed before this Court or before the Hon'ble High Court.",
+      "explanation": "Special powers of the High Court or Court of Session regarding bail previously under Section 439 of the CrPC have been renumbered as Section 483 of the BNSS, 2023. Section 438 of the CrPC has correspondingly been replaced by Section 482 of the BNSS.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.483; CrPC, 1973, s.439",
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.482; CrPC, 1973, s.438"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    }
+  ],
+  "model_trace": [
+    "Law data: csv (16 versioned rows)",
+    "Extraction (structured output): gemini-3.8-flash",
+    "Applicability Engine: deterministic rules (BNSS s.531, transition date 1 July 2024)",
+    "Redlines (function calling: lookup_section): gemini-3.8-flash",
+    "Verifier: 3/3 redlines verified"
+  ],
+  "audit_trace": [
+    {
+      "step": "Law data",
+      "detail": "16 versioned rows loaded in memory",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "fallback",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Extract",
+      "detail": "Structured output (response_schema) · 6 citation(s) found",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 11146,
+      "tokens_in": 1352,
+      "tokens_out": 1562
+    },
+    {
+      "step": "Applicability Engine",
+      "detail": "Deterministic rules (1 July 2024 transition, BNSS s.531) · 6 decision(s), 0 need lawyer review",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Redlines (function calling)",
+      "detail": "3 citation(s) need a redline; drafted in one batched call",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [
+        "lookup_section(CrPC, 438)",
+        "lookup_section(482, BNSS)",
+        "lookup_section(41A, CrPC)",
+        "lookup_section(BNSS, 35(3))",
+        "lookup_section(439, CrPC)",
+        "lookup_section(BNSS, 483)"
+      ],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 9021,
+      "tokens_in": 2547,
+      "tokens_out": 853
+    },
+    {
+      "step": "Verifier",
+      "detail": "3/3 redline(s) verified against the law data",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    }
+  ],
+  "total_latency_ms": 20169,
+  "warnings": [],
+  "review_previews": [],
+  "precedent_alerts": [],
+  "cached": false
+}

@@ -47,7 +47,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="LexDiff API", version="0.2.0", lifespan=lifespan,
-              description="Git for Indian law: version-aware review of legal documents.")
+              description="Version control for Indian law: version-aware review of legal documents.")
 
 
 @app.exception_handler(Exception)
@@ -57,10 +57,10 @@ async def unhandled_error(request: Request, err: Exception) -> JSONResponse:
     return JSONResponse(status_code=500, content={"detail": "Something went wrong on our side. Please try again."})
 
 
-def _analyze_or_422(name: str, data: bytes) -> AnalysisResult:
+def _analyze_or_422(name: str, data: bytes, use_cache: bool = True) -> AnalysisResult:
     """Run the pipeline; turn an unreadable document into a clear 422 instead of a crash."""
     try:
-        return analyze(name, data)
+        return analyze(name, data, use_cache=use_cache)
     except Exception as err:  # noqa: BLE001 - every step has its own fallback; this is the safety net
         log.exception("Analysis failed for %s", name)
         raise HTTPException(422, "Could not read this document. Try a text-based PDF or a .docx file.") from err
@@ -103,7 +103,8 @@ async def analyze_upload(file: UploadFile = File(...)) -> AnalysisResult:  # noq
     if not data:
         raise HTTPException(400, "The file is empty")
     # Gemini calls block for seconds: run them off the event loop so other requests stay responsive.
-    return await run_in_threadpool(_analyze_or_422, name, data)
+    # Uploaded files are processed in memory only: nothing from them is cached or written to disk.
+    return await run_in_threadpool(_analyze_or_422, name, data, False)
 
 
 @app.get("/api/law/{act}/{section}")
@@ -161,7 +162,8 @@ def precedent_impact(req: ImpactRequest) -> PrecedentImpact:
     else:
         raise HTTPException(422, "Send a sample_id, or a case with its document_text")
     try:
-        return build_impact(case, text, req.judgment_id, assessments)
+        # Cache only bundled samples; briefs built from uploaded text are never kept.
+        return build_impact(case, text, req.judgment_id, assessments, use_cache=bool(req.sample_id))
     except NoPrecedentMatch as err:
         raise HTTPException(404, "No binding higher-court order in LexDiff's records affects this document") from err
 
@@ -181,7 +183,7 @@ class ExportRequest(BaseModel):
 @app.post("/api/export")
 def export(req: ExportRequest) -> Response:
     content = build_report(req.title, req.assessments, req.accepted, req.previews,
-                           req.precedent_title, req.precedent_updates, req.hearing_arguments)
+                           req.precedent_title, req.precedent_updates, req.hearing_arguments, req.report_type)
     filename = report_filename(req.report_type, req.source_name or req.title)
     return Response(
         content,

@@ -19,7 +19,7 @@ npm run build   # writes dist/, which FastAPI serves at / (one container in prod
 
 | Component | What it does |
 |---|---|
-| `ScannerView` | Upload hero (drag-and-drop + 4 static sample cards) → KPI strip, case-facts bar, filterable citation table, Needs-review notice with new-code preview, diff-style redline cards (Accept edit / Keep original), sticky export bar; on desktop a sticky Law Diff inspector beside the table (`lg:grid-cols-12`), on small screens the drawer |
+| `ScannerView` (Case File Updater) | Upload hero (drag-and-drop + 4 static sample cards) → KPI strip, case-facts bar, filterable citation table, Needs-review notice with new-code preview, diff-style redline cards (Accept edit / Keep original), sticky export bar; on desktop a sticky Law Diff inspector beside the table (`lg:grid-cols-12`), on small screens the drawer |
 | `PipelineTrace` | Collapsible per-scan trace: model, `lookup_section` calls, data source, status, tokens, latency |
 | `LawDiffDrawer` | `LawDiffPanel` (old vs new provision, key change, source link, plain-English analysis) used inline as the desktop inspector, and the modal drawer for small screens (focus moves in, Esc closes, focus returns) |
 | `ComparatorView` | Row-by-row Bihar vs UP matrix (dry / wet state headers, sourced rows and links) + direction switcher with one drafting note per direction |

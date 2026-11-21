@@ -29,7 +29,7 @@ Rules:
 - Keep the lawyer's original sentence; change only the statutory reference and any wording
   the change in law requires.
 - explanation: 1-2 plain-English sentences on what changed (punishment, bail, procedure).
-- sources: the source_citation strings returned by the tool.
+- sources: a JSON array of the source_citation strings returned by the tool.
 Return JSON matching the schema.
 """
 
@@ -57,9 +57,9 @@ Rules:
 - ALWAYS call lookup_judgment for the triggering judgment and for every related judgment id listed.
   Use only facts the tool returns and the petition text. Never cite any other case, citation, paragraph
   number or date. If something is not in the records, do not mention it.
-- document_updates: 2 or 3 redlines to the petition. original_text must quote the petition verbatim
-  (or be "" for a new insertion); suggested_text is the replacement wording; authorities lists the
-  case titles relied on.
+- document_updates: 2 or 3 redlines to the petition, each with ALL of these fields: title (short
+  label), original_text (quote the petition verbatim, or "" for a new insertion), suggested_text
+  (replacement wording), explanation (one sentence: why), authorities (JSON array of case titles).
 - next_hearing_arguments: exactly 4 cards for the next hearing, covering (1) the binding force of the
   order under Article 141, (2) the objection that relief is for final-year students only, (3) that no
   proof of individual reliance on earlier rulings is required, (4) supplementary examinations.

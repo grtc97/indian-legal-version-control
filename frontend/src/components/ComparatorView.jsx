@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Icon from "./Icon.jsx";
+import Markdown from "./Markdown.jsx";
 
 // Visual identity per state. Only labels that follow directly from the sourced "regime" field.
 const STATE_STYLE = {
@@ -50,14 +51,14 @@ export function ComparisonMatrix({ data }) {
   const codes = Object.keys(data.states);
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] table-fixed text-left text-sm">
+      <table className="w-full table-fixed break-words text-left text-xs sm:min-w-[640px] sm:text-sm">
         <caption className="sr-only">Comparison of {codes.map((c) => data.states[c].state).join(" and ")} liquor law</caption>
-        <colgroup><col className="w-44" />{codes.map((c) => <col key={c} />)}</colgroup>
+        <colgroup><col className="w-24 sm:w-44" />{codes.map((c) => <col key={c} />)}</colgroup>
         <thead>
           <tr>
             <td />
             {codes.map((c) => (
-              <th key={c} scope="col" className={`border-t-4 ${STATE_STYLE[c]?.border || "border-t-navy"} bg-white px-4 pb-3 pt-3 align-top`}>
+              <th key={c} scope="col" className={`border-t-4 ${STATE_STYLE[c]?.border || "border-t-navy"} bg-white px-2 pb-3 pt-3 align-top sm:px-4`}>
                 <span className="block font-serif text-lg font-semibold">{data.states[c].state}</span>
                 <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ring-1 ${STATE_STYLE[c]?.badge || ""}`}>
                   {STATE_STYLE[c]?.tag}
@@ -69,8 +70,8 @@ export function ComparisonMatrix({ data }) {
         <tbody>
           {ROWS.map(([label, render]) => (
             <tr key={label} className="border-t border-gray-100 align-top">
-              <th scope="row" className="py-3 pr-4 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</th>
-              {codes.map((c) => <td key={c} className="px-4 py-3 leading-relaxed">{render(data.states[c])}</td>)}
+              <th scope="row" className="py-3 pr-2 text-[11px] font-semibold sm:pr-4 sm:text-xs uppercase tracking-wide text-slate-500">{label}</th>
+              {codes.map((c) => <td key={c} className="px-2 py-3 leading-relaxed sm:px-4">{render(data.states[c])}</td>)}
             </tr>
           ))}
         </tbody>
@@ -126,7 +127,7 @@ function DraftingImpact() {
       {impact && !loading && (
         <div aria-live="polite">
           {fromGemini
-            ? <p className="mt-3 whitespace-pre-line text-sm leading-relaxed">{impact.summary}</p>
+            ? <Markdown text={impact.summary} className="mt-3" />
             : <Checklist items={impact.checklist || []} />}
           <p className="mt-3 flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-900 ring-1 ring-blue-200">

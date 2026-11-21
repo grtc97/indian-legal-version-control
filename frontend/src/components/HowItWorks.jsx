@@ -28,6 +28,24 @@ export default function HowItWorks() {
           ))}
         </ol>
       </section>
+      <section className="grid gap-4 md:grid-cols-2" aria-label="Other modules">
+        {[
+          ["Precedent Impact (higher-court radar)",
+            "Deterministic matcher for binding force (Supreme Court under Art. 141; same-state High Court binding, other High Courts persuasive) → Gemini function calling with lookup_judgment() → programmatic citation verifier → petition redlines and a next-hearing argument brief.",
+            "Rules + Gemini function calling"],
+          ["Jurisdiction Comparator",
+            "Sourced state-law comparison matrix (Bihar vs Uttar Pradesh liquor law, with Bihar's amendment versions) + a Gemini drafting-impact note for the chosen direction, grounded only on that data.",
+            "Sourced data + Gemini"],
+        ].map(([t, d, tech]) => (
+          <div key={t} className="card p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h3 className="font-serif text-base font-semibold">{t}</h3>
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900 ring-1 ring-blue-200">{tech}</span>
+            </div>
+            <p className="mt-2 text-sm text-slate-600">{d}</p>
+          </div>
+        ))}
+      </section>
       <section className="grid gap-4 md:grid-cols-3">
         {[
           ["Built with", "Google AI Studio (prompts), Google Antigravity (build), Google Agent Skills (.agents/skills)"],

@@ -1,0 +1,195 @@
+{
+  "case": {
+    "document_type": "writ petition",
+    "court": "High Court of Judicature at Bombay",
+    "state": "Maharashtra",
+    "offence_date": "2024-09-12",
+    "fir_date": null,
+    "filing_date": "2024-11-08",
+    "case_stage": "writ",
+    "citations": [
+      {
+        "act": "Constitution of India",
+        "section": "Article 226",
+        "context": "(Under Article 226 of the Constitution of India)"
+      },
+      {
+        "act": "UGC Uniform Span Period Guidelines, 2015",
+        "section": "N+2 years rule",
+        "context": "When she applied for re-entry and credit transfer in September 2024, Respondent No. 1 rejected her application citing strict continuous-enrolment rules and an expired span under the UGC Uniform Span Period Guidelines, 2015 (N+2 years rule)."
+      },
+      {
+        "act": "UGC (Redress of Grievances of Students) Regulations, 2019",
+        "section": "whole instrument",
+        "context": "That aggrieved by the rejection letter dated 12 September 2024, the Petitioner submitted a formal online complaint to the University's Student Grievance Redressal Committee on 15 September 2024 invoking the UGC (Redress of Grievances of Students) Regulations, 2019."
+      },
+      {
+        "act": "Constitution of India",
+        "section": "Article 14",
+        "context": "That the impugned rejection violates the Petitioner's right to education and fair administrative action under Article 14 of the Constitution of India and contravenes binding UGC norms."
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "act": "Constitution",
+      "section": "Article 226",
+      "status": "Valid",
+      "reason": "No change to this provision.",
+      "confidence": 0.95,
+      "new_act": "Constitution",
+      "new_section": "Article 226",
+      "key_delta": "No change.",
+      "sources": [
+        "Constitution of India, Art. 226",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "UGC Span Guidelines 2015",
+      "section": "N+2 years rule",
+      "status": "Changed",
+      "reason": "UGC CCFUP 2022 took effect on 2022-12-12, before this document (2024-11-08); cite UGC CCFUP 2022 Max duration (7 years).",
+      "confidence": 0.85,
+      "new_act": "UGC CCFUP 2022",
+      "new_section": "Max duration (7 years)",
+      "key_delta": "For NEP-structure admissions the 7-year maximum and re-entry rules apply instead of N+2.",
+      "sources": [
+        "UGC Curriculum and Credit Framework for Undergraduate Programmes (Dec 2022)",
+        "https://www.ugc.gov.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "UGC Grievance Regulations 2019",
+      "section": "whole instrument",
+      "status": "Changed",
+      "reason": "UGC Grievance Regulations 2023 took effect on 2023-04-11, before this document (2024-11-08); cite UGC Grievance Regulations 2023 Regulations (SGRC / Ombudsperson).",
+      "confidence": 0.85,
+      "new_act": "UGC Grievance Regulations 2023",
+      "new_section": "Regulations (SGRC / Ombudsperson)",
+      "key_delta": "2019 Regulations superseded on 11 April 2023; cite the 2023 Regulations.",
+      "sources": [
+        "UGC (Redressal of Grievances of Students) Regulations, 2023 (Gazette, 11 April 2023)",
+        "https://www.ugc.gov.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "Constitution",
+      "section": "Article 14",
+      "status": "Valid",
+      "reason": "No change to this provision.",
+      "confidence": 0.95,
+      "new_act": "Constitution",
+      "new_section": "Article 14",
+      "key_delta": "No change.",
+      "sources": [
+        "Constitution of India, Art. 14",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    }
+  ],
+  "redlines": [
+    {
+      "act": "UGC Span Guidelines 2015",
+      "section": "N+2 years rule",
+      "original_text": "Section N+2 years rule of the UGC Span Guidelines 2015",
+      "suggested_text": "Max duration (7 years) of the UGC CCFUP 2022",
+      "explanation": "For admissions under the NEP framework, the N+2 span rule is replaced by a maximum duration of 7 years alongside multiple entry/exit and credit banking provisions. Re-entry must take place within 3 years and degree completion within 7 years.",
+      "sources": [
+        "UGC Curriculum and Credit Framework for Undergraduate Programmes (Dec 2022)"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "UGC Grievance Regulations 2019",
+      "section": "whole instrument",
+      "original_text": "Section whole instrument of the UGC Grievance Regulations 2019",
+      "suggested_text": "Regulations (SGRC / Ombudsperson) of the UGC Grievance Regulations 2023",
+      "explanation": "The 2019 Regulations were superseded on 11 April 2023 by the UGC (Redressal of Grievances of Students) Regulations, 2023. The new regulations govern the establishment of Students' Grievance Redressal Committees (SGRC) and the Ombudsperson for time-bound grievance redressal.",
+      "sources": [
+        "UGC (Redressal of Grievances of Students) Regulations, 2023 (Gazette, 11 April 2023)"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    }
+  ],
+  "model_trace": [
+    "Law data: csv (16 versioned rows)",
+    "Extraction (structured output): gemini-3.8-flash",
+    "Applicability Engine: deterministic rules (BNSS s.531, transition date 1 July 2024)",
+    "Redlines (function calling: lookup_section): gemini-3.8-flash",
+    "Verifier: 2/2 redlines verified"
+  ],
+  "audit_trace": [
+    {
+      "step": "Law data",
+      "detail": "16 versioned rows loaded in memory",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "fallback",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Extract",
+      "detail": "Structured output (response_schema) · 4 citation(s) found",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 10948,
+      "tokens_in": 1352,
+      "tokens_out": 1268
+    },
+    {
+      "step": "Applicability Engine",
+      "detail": "Deterministic rules (1 July 2024 transition, BNSS s.531) · 4 decision(s), 0 need lawyer review",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Redlines (function calling)",
+      "detail": "2 citation(s) need a redline; drafted in one batched call",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [
+        "lookup_section(N+2 years rule, UGC Span Guidelines 2015)",
+        "lookup_section(Max duration (7 years), UGC CCFUP 2022)",
+        "lookup_section(UGC Grievance Regulations 2019, whole instrument)",
+        "lookup_section(Regulations (SGRC / Ombudsperson), UGC Grievance Regulations 2023)"
+      ],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 6612,
+      "tokens_in": 1816,
+      "tokens_out": 408
+    },
+    {
+      "step": "Verifier",
+      "detail": "2/2 redline(s) verified against the law data",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    }
+  ],
+  "total_latency_ms": 17562,
+  "warnings": [],
+  "review_previews": [],
+  "precedent_alerts": [],
+  "cached": false
+}

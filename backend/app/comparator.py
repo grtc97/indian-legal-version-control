@@ -70,11 +70,12 @@ def _cached_summary(from_state: str, to_state: str, version: str) -> tuple[str, 
     try:
         from google.genai import types
 
-        from .gemini_client import generate
+        from .gemini_client import drafting_thinking, generate
 
         trace: list[str] = []
         resp = generate(settings.model_reason, _prompt(data, from_state, to_state),
-                        types.GenerateContentConfig(system_instruction=COMPARATOR_SYSTEM, temperature=0.2), trace)
+                        types.GenerateContentConfig(system_instruction=COMPARATOR_SYSTEM, temperature=0.2,
+                                                    thinking_config=drafting_thinking()), trace)
         text = (resp.text or "").strip()
         if not text:
             raise ValueError("empty Gemini response")

@@ -1,0 +1,256 @@
+{
+  "case": {
+    "document_type": "quashing petition",
+    "court": "HIGH COURT OF JUDICATURE AT BOMBAY",
+    "state": "Maharashtra",
+    "offence_date": "2024-08-18",
+    "fir_date": "2024-08-20",
+    "filing_date": "2024-10-10",
+    "case_stage": "investigation",
+    "citations": [
+      {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "482",
+        "context": "That the Petitioner invokes the inherent jurisdiction of this Hon'ble Court under Section 482 of the Code of Criminal Procedure, 1973 seeking quashing of FIR No. 518 of 2024 registered on 20 August 2024 at Kothrud Police Station, Pune, purportedly registered under Section 154 of the Code of Criminal Procedure, 1973."
+      },
+      {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "154",
+        "context": "That the Petitioner submits that the FIR registered under Section 154 of the Code of Criminal Procedure, 1973 is completely mala fide and an abuse of process of law."
+      },
+      {
+        "act": "Indian Penal Code, 1860",
+        "section": "379",
+        "context": "The allegation under Section 379 of the Indian Penal Code, 1860 pertains to a disputed item of petty value (Rs. 4,500/-), and the allegation under Section 506 of the Indian Penal Code, 1860 does not disclose any threat to cause death or grievous hurt."
+      },
+      {
+        "act": "Indian Penal Code, 1860",
+        "section": "506",
+        "context": "The allegation under Section 379 of the Indian Penal Code, 1860 pertains to a disputed item of petty value (Rs. 4,500/-), and the allegation under Section 506 of the Indian Penal Code, 1860 does not disclose any threat to cause death or grievous hurt."
+      },
+      {
+        "act": "Indian Penal Code, 1860",
+        "section": "377",
+        "context": "That furthermore, the invocation of Section 377 of the Indian Penal Code, 1860 is wholly baseless, legally unsustainable, and reflects total non-application of mind by the registering authority for an alleged incident dated 18 August 2024."
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "act": "CrPC",
+      "section": "482",
+      "status": "Renumbered",
+      "reason": "Nothing was pending before 1 July 2024 (FIR 2024-08-20, filed 2024-10-10), so BNSS 528 applies.",
+      "confidence": 0.9,
+      "new_act": "BNSS",
+      "new_section": "528",
+      "key_delta": "Section number changed; quashing petitions after 1 July 2024 are filed under BNSS 528.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.528; CrPC, 1973, s.482",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "CrPC",
+      "section": "154",
+      "status": "Changed",
+      "reason": "Nothing was pending before 1 July 2024 (FIR 2024-08-20, filed 2024-10-10), so BNSS 173 applies.",
+      "confidence": 0.9,
+      "new_act": "BNSS",
+      "new_section": "173",
+      "key_delta": "Adds zero FIR and e-FIR; preliminary enquiry for offences punishable 3 to 7 years.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.173; CrPC, 1973, s.154",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "IPC",
+      "section": "379",
+      "status": "Changed",
+      "reason": "Offence on 2024-08-18 is on or after 1 July 2024, so BNS 303(2) applies.",
+      "confidence": 0.9,
+      "new_act": "BNS",
+      "new_section": "303(2)",
+      "key_delta": "New community-service proviso for first-time theft under Rs 5,000; minimum 1 year for repeat convictions.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.303(2); IPC, 1860, s.379",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "IPC",
+      "section": "506",
+      "status": "Renumbered",
+      "reason": "Offence on 2024-08-18 is on or after 1 July 2024, so BNS 351(2) applies.",
+      "confidence": 0.9,
+      "new_act": "BNS",
+      "new_section": "351(2)",
+      "key_delta": "Split into 351(2) (simple) and 351(3) (threat of death or grievous hurt); choose sub-section from the facts.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.351(2)-(3); IPC, 1860, s.506",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    },
+    {
+      "act": "IPC",
+      "section": "377",
+      "status": "Repealed / no equivalent",
+      "reason": "Offence on 2024-08-18 is after 1 July 2024 and IPC 377 has no corresponding provision in the BNS.",
+      "confidence": 0.9,
+      "new_act": null,
+      "new_section": null,
+      "key_delta": "No equivalent offence in BNS; an FIR for conduct on or after 1 July 2024 cannot be registered under IPC 377.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023 (no corresponding section); IPC, 1860, s.377",
+        "https://www.indiacode.nic.in/"
+      ],
+      "binding_note": null
+    }
+  ],
+  "redlines": [
+    {
+      "act": "CrPC",
+      "section": "482",
+      "original_text": "That the Petitioner invokes the inherent jurisdiction of this Hon'ble Court under Section 482 of the Code of Criminal Procedure, 1973 seeking quashing of FIR No. 518 of 2024 registered on 20 August 2024 at Kothrud Police Station, Pune, purportedly registered under Section 154 of the Code of Criminal Procedure, 1973.",
+      "suggested_text": "That the Petitioner invokes the inherent jurisdiction of this Hon'ble Court under Section 528 of the Bharatiya Nagarik Suraksha Sanhita, 2023 seeking quashing of FIR No. 518 of 2024 registered on 20 August 2024 at Kothrud Police Station, Pune, purportedly registered under Section 154 of the Code of Criminal Procedure, 1973.",
+      "explanation": "Section 482 of the CrPC has been renumbered as Section 528 of the Bharatiya Nagarik Suraksha Sanhita, 2023 without substantive change to the High Court's inherent powers. Petitions filed after 1 July 2024 where no proceedings were pending must invoke Section 528 of the BNSS.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.528; CrPC, 1973, s.482"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "CrPC",
+      "section": "154",
+      "original_text": "That the Petitioner submits that the FIR registered under Section 154 of the Code of Criminal Procedure, 1973 is completely mala fide and an abuse of process of law.",
+      "suggested_text": "That the Petitioner submits that the FIR registered under Section 173 of the Bharatiya Nagarik Suraksha Sanhita, 2023 is completely mala fide and an abuse of process of law.",
+      "explanation": "Section 154 of the CrPC corresponds to Section 173 of the BNSS, which now governs the registration of FIRs for post-1 July 2024 matters and introduces provisions for zero FIRs and preliminary inquiries.",
+      "sources": [
+        "Bharatiya Nagarik Suraksha Sanhita, 2023, s.173; CrPC, 1973, s.154"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "IPC",
+      "section": "379",
+      "original_text": "The allegation under Section 379 of the Indian Penal Code, 1860 pertains to a disputed item of petty value (Rs. 4,500/-), and the allegation under Section 506 of the Indian Penal Code, 1860 does not disclose any threat to cause death or grievous hurt.",
+      "suggested_text": "The allegation under Section 303(2) of the Bharatiya Nyaya Sanhita, 2023 pertains to a disputed item of petty value (Rs. 4,500/-), and the allegation under Section 506 of the Indian Penal Code, 1860 does not disclose any threat to cause death or grievous hurt.",
+      "explanation": "The offence of theft under Section 379 of the IPC is now covered under Section 303(2) of the BNS. Notably, Section 303(2) introduces a proviso providing for community service where the value of stolen property is less than Rs 5,000 upon first conviction and return of the property/value.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.303(2); IPC, 1860, s.379"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "IPC",
+      "section": "506",
+      "original_text": "The allegation under Section 379 of the Indian Penal Code, 1860 pertains to a disputed item of petty value (Rs. 4,500/-), and the allegation under Section 506 of the Indian Penal Code, 1860 does not disclose any threat to cause death or grievous hurt.",
+      "suggested_text": "The allegation under Section 379 of the Indian Penal Code, 1860 pertains to a disputed item of petty value (Rs. 4,500/-), and the allegation under Section 351(2) of the Bharatiya Nyaya Sanhita, 2023 does not disclose any threat to cause death or grievous hurt.",
+      "explanation": "Criminal intimidation under Section 506 of the IPC has been divided into distinct subsections in the BNS, with simple criminal intimidation falling under Section 351(2) and threats of death or grievous hurt under Section 351(3).",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023, s.351(2)-(3); IPC, 1860, s.506"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    },
+    {
+      "act": "IPC",
+      "section": "377",
+      "original_text": "That furthermore, the invocation of Section 377 of the Indian Penal Code, 1860 is wholly baseless, legally unsustainable, and reflects total non-application of mind by the registering authority for an alleged incident dated 18 August 2024.",
+      "suggested_text": "That furthermore, the invocation of Section 377 of the Indian Penal Code, 1860 is wholly baseless, non est in law, and reflects total non-application of mind by the registering authority, as no corresponding offence exists under the Bharatiya Nyaya Sanhita, 2023 for an alleged incident dated 18 August 2024.",
+      "explanation": "Section 377 of the IPC has been repealed and has no equivalent in the Bharatiya Nyaya Sanhita, 2023. An FIR cannot be registered under IPC Section 377 for acts alleged to have occurred on or after 1 July 2024.",
+      "sources": [
+        "Bharatiya Nyaya Sanhita, 2023 (no corresponding section); IPC, 1860, s.377"
+      ],
+      "verified": true,
+      "verification_note": "Verified against bare-Act data"
+    }
+  ],
+  "model_trace": [
+    "Law data: csv (16 versioned rows)",
+    "Extraction (structured output): gemini-3.8-flash",
+    "Applicability Engine: deterministic rules (BNSS s.531, transition date 1 July 2024)",
+    "Redlines (function calling: lookup_section): gemini-3.8-flash",
+    "Verifier: 5/5 redlines verified"
+  ],
+  "audit_trace": [
+    {
+      "step": "Law data",
+      "detail": "16 versioned rows loaded in memory",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "fallback",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Extract",
+      "detail": "Structured output (response_schema) · 5 citation(s) found",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 11673,
+      "tokens_in": 1352,
+      "tokens_out": 1445
+    },
+    {
+      "step": "Applicability Engine",
+      "detail": "Deterministic rules (1 July 2024 transition, BNSS s.531) · 5 decision(s), 0 need lawyer review",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "step": "Redlines (function calling)",
+      "detail": "5 citation(s) need a redline; drafted in one batched call",
+      "model": "gemini-3.8-flash",
+      "tool_calls": [
+        "lookup_section(CrPC, 482)",
+        "lookup_section(528, BNSS)",
+        "lookup_section(CrPC, 154)",
+        "lookup_section(173, BNSS)",
+        "lookup_section(IPC, 379)",
+        "lookup_section(BNS, 303(2))",
+        "lookup_section(IPC, 506)",
+        "lookup_section(351(2), BNS)",
+        "lookup_section(IPC, 377)"
+      ],
+      "source": null,
+      "status": "ok",
+      "latency_ms": 13711,
+      "tokens_in": 3712,
+      "tokens_out": 1485
+    },
+    {
+      "step": "Verifier",
+      "detail": "5/5 redline(s) verified against the law data",
+      "model": null,
+      "tool_calls": [],
+      "source": "csv",
+      "status": "ok",
+      "latency_ms": 1,
+      "tokens_in": null,
+      "tokens_out": null
+    }
+  ],
+  "total_latency_ms": 25388,
+  "warnings": [],
+  "review_previews": [],
+  "precedent_alerts": [],
+  "cached": false
+}

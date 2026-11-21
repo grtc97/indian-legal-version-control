@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
 import Icon from "./Icon.jsx";
+import Markdown from "./Markdown.jsx";
 
 function ProvisionCard({ tone, label, provision, empty }) {
   const styles = tone === "old" ? "border-red-200 bg-red-50/60" : "border-emerald-200 bg-emerald-50/60";
@@ -83,7 +84,7 @@ export function LawDiffPanel({ citation }) {
       <section className="mt-5 rounded-lg border border-gray-200 bg-slate-50/60 p-4">
         <h4 className="font-serif text-base font-semibold">Plain-English analysis</h4>
         <p className="text-xs text-slate-500">Punishment, bail and procedure, explained from the provision text above.</p>
-        {explanation && <div className="mt-2 whitespace-pre-wrap text-sm leading-relaxed">{explanation.explanation}</div>}
+        {explanation && <Markdown text={explanation.explanation} className="mt-2" />}
         {!explanation && !explainError && <p role="status" className="mt-2 text-sm text-slate-500">Preparing the analysis…</p>}
         {explainError && <p className="mt-2 text-sm text-repealed">Analysis unavailable: {explainError}</p>}
         {explanation?.model && (
