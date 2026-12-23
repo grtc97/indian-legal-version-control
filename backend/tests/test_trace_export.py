@@ -1,4 +1,4 @@
-"""Tests for the audit trace, the comparator drafting summary and the Needs Lawyer Review export.
+"""Tests for the audit trace and the Needs Lawyer Review export.
 
 Gemini is stubbed out in conftest.py, so these tests never make network or paid calls.
 """
@@ -10,7 +10,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from app import comparator
 from app.applicability import assess_citation
 from app.audit import timed_step, tool_calls_from_response
 from app.data_store import load_csv
@@ -54,21 +53,6 @@ def test_pipeline_trace_without_gemini():
     assert steps["Redlines (function calling)"].status == "fallback"
     assert steps["Law data"].source == "csv"
     assert result.total_latency_ms >= 0 and result.redlines
-
-
-# ---------- comparator ----------
-
-def test_comparator_falls_back_to_curated_checklist():
-    out = comparator.drafting_impact("br", "up")
-    assert out["status"] == "fallback" and out["model"] is None
-    assert out["from_state"] == "BR" and "Bihar" in out["summary"]
-
-
-def test_comparator_rejects_unknown_state():
-    with pytest.raises(comparator.UnknownState):
-        comparator.drafting_impact("BR", "XX")
-    with pytest.raises(comparator.UnknownState):
-        comparator.drafting_impact("BR", "BR")
 
 
 # ---------- export ----------

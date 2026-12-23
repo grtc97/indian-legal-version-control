@@ -4,7 +4,8 @@ Report layout:
 1. Citation review table: every provision, its status, replacement and reason.
 2. Accepted changes: replaced text in red strikethrough, new text in green underline,
    explanation and cited bare-Act sources. Unverified redlines are marked.
-3. Needs Lawyer Review: contested items the engine refused to decide (e.g. CrPC 438
+3. Section history: every recorded event behind each cited section, from both legislation and the courts.
+4. Needs Lawyer Review: contested items the engine refused to decide (e.g. CrPC 438
    for a pre-July-2024 FIR under BNSS s.531(2)(a)), with the binding-court note.
 """
 from __future__ import annotations
@@ -16,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from .models import Assessment, DocumentUpdate, HearingArgument, Redline, Status
 
 IST = timezone(timedelta(hours=5, minutes=30), "IST")  # India has no DST; no tz database needed
-REPORT_TYPES = {"redline": "Redline-Report", "precedent": "Precedent-Brief"}
+REPORT_TYPES = {"redline": "Redline-Report", "tracked": "Tracked-Changes", "precedent": "Precedent-Brief"}
 REPORT_HEADINGS = {"redline": "LexDiff redline report", "precedent": "LexDiff precedent brief"}
 _MAX_SOURCE_CHARS = 60
 
@@ -57,6 +58,40 @@ def _small(d, text: str):
     return p
 
 
+def replacement_text(a: Assessment) -> str:
+    """What to cite instead, in words that match the status. The newer section is named only when it really replaces the old one."""
+    if a.court_label == Status.STRUCK_DOWN.value or a.status == Status.NOT_IN_FORCE:
+        return "None: do not cite"
+    if a.status == Status.OLD_LAW_APPLIES:
+        return f"None: keep {a.act} {a.section}"
+    if a.status == Status.REPEALED:
+        return "None: no equivalent"
+    if a.status == Status.NEEDS_REVIEW:
+        return "Undecided: see reason"
+    target = f"{a.new_act or ''} {a.new_section or ''}".strip()
+    return target if target and a.status in (Status.RENUMBERED, Status.CHANGED) else "None needed"
+
+
+def _add_histories(d, histories: dict[str, list[dict]]) -> None:
+    """Every dated event behind each cited section: what the legislature did and what the courts did."""
+    shown = {k: v for k, v in histories.items() if v}
+    if not shown:
+        return
+    d.add_heading("Section history", level=1)
+    for provision, events in shown.items():
+        d.add_heading(provision, level=2)
+        table = d.add_table(rows=1, cols=3)
+        table.style = "Light Grid Accent 1"
+        for cell, text in zip(table.rows[0].cells, ["Date", "Event", "What changed"], strict=True):
+            cell.text = text
+        for e in events:
+            row = table.add_row().cells
+            row[0].text = e["date"] + (f" to {e['end_date']}" if e["end_date"] else "")
+            row[1].text = f"{e['provision']}: {e['type']}" + (f" ({e['state']} only)" if e["state"] else "") + f"\n{e['pillar']}"
+            flags = [t for t, on in (("Not settled.", e["contested"]), ("Awaiting lawyer sign-off.", not e["verified"])) if on]
+            row[2].text = " ".join([e["what"], f"Source: {e['source']}.", *flags])
+
+
 def _add_previews(d, previews: list[Redline]) -> None:
     """'If the court applies the new code' wording for contested items: shown, never applied."""
     from docx.shared import RGBColor
@@ -84,8 +119,8 @@ def _add_review_section(d, items: list[Assessment], previews: list[Redline] | No
     for a in items:
         d.add_heading(f"{a.act} {a.section}", level=2)
         d.add_paragraph(a.reason)
-        if a.binding_note:
-            note = d.add_paragraph().add_run(a.binding_note)
+        for text in filter(None, (a.binding_note, a.court_note, a.state_note)):
+            note = d.add_paragraph().add_run(text)
             note.font.bold, note.font.color.rgb = True, RGBColor(*AMBER)
         if a.sources:
             _small(d, "Source: " + "; ".join(a.sources))
@@ -134,7 +169,8 @@ def _add_summary(d, assessments: list[Assessment], accepted: list[Redline],
             ("Accepted changes verified against the law data", f"{sum(r.verified for r in accepted)} of {len(accepted)}"),
             ("Needs lawyer review (not changed)", count(Status.NEEDS_REVIEW)),
             ("Old law still applies (kept)", count(Status.OLD_LAW_APPLIES)),
-            ("Repealed / no equivalent", count(Status.REPEALED))]
+            ("Repealed / no equivalent", count(Status.REPEALED)),
+            ("Struck down or not in force", count(Status.STRUCK_DOWN) + count(Status.NOT_IN_FORCE))]
     if updates or arguments:
         rows += [("Precedent updates accepted", sum(u.verified for u in updates)),
                  ("Next-hearing arguments", sum(a.verified for a in arguments))]
@@ -149,7 +185,8 @@ def _add_summary(d, assessments: list[Assessment], accepted: list[Redline],
 def build_report(title: str, assessments: list[Assessment], accepted: list[Redline],
                  previews: list[Redline] | None = None, precedent_title: str | None = None,
                  precedent_updates: list[DocumentUpdate] | None = None,
-                 hearing_arguments: list[HearingArgument] | None = None, report_type: str = "redline") -> bytes:
+                 hearing_arguments: list[HearingArgument] | None = None, report_type: str = "redline",
+                 histories: dict[str, list[dict]] | None = None) -> bytes:
     import docx
     from docx.shared import Pt, RGBColor
 
@@ -167,9 +204,9 @@ def build_report(title: str, assessments: list[Assessment], accepted: list[Redli
     for a in assessments:
         row = table.add_row().cells
         row[0].text = f"{a.act} {a.section}"
-        row[1].text = a.status.value
-        row[2].text = f"{a.new_act or ''} {a.new_section or ''}".strip() or "-"
-        row[3].text = a.reason
+        row[1].text = a.status.value + (f"\nCourt: {a.court_label}" if a.court_label and a.court_label != a.status.value else "")
+        row[2].text = replacement_text(a)
+        row[3].text = "\n".join(filter(None, (a.reason, a.court_note, a.state_note, a.benefit_note)))
 
     d.add_heading("Accepted changes", level=1)
     if not accepted:
@@ -191,6 +228,7 @@ def build_report(title: str, assessments: list[Assessment], accepted: list[Redli
             warn = d.add_paragraph().add_run(f"Not verified: {r.verification_note or 'check before filing'}")
             warn.font.size, warn.font.bold, warn.font.color.rgb = Pt(9), True, RGBColor(*AMBER)
 
+    _add_histories(d, histories or {})
     _add_review_section(d, [a for a in assessments if a.status == Status.NEEDS_REVIEW], previews)
     _add_precedent_sections(d, precedent_title, precedent_updates or [], hearing_arguments or [])
 

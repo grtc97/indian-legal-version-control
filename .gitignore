@@ -25,6 +25,9 @@ Thumbs.db
 frontend/.ssr-smoke/
 # Firebase CLI local state
 .firebase/
+# accounts, usage, sign-offs and watched cases (backend/app/store.py): private, never committed
+.store/
+.store-live/
 # pitch decks, templates and photos kept in the project folder (not part of the app)
 /*.pptx
 /*.pdf

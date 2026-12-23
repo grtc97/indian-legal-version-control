@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { api, saveFile } from "../api.js";
+import { fmtLong } from "../dates.js";
 import Icon from "./Icon.jsx";
-import StatusChip from "./StatusChip.jsx";
+import AuthorityChecks from "./AuthorityChecks.jsx";
+import StatusChip, { CourtChip } from "./StatusChip.jsx";
 import LawDiffDrawer, { LawDiffPanel } from "./LawDiffDrawer.jsx";
 import PipelineTrace from "./PipelineTrace.jsx";
+import { WatchThisCase } from "./WatchView.jsx";
 
 // Static, so the sample cards render immediately (no flash or layout jump while /api/samples loads).
 const SAMPLE_CARDS = [
@@ -18,7 +21,7 @@ const SAMPLE_CARDS = [
 ];
 // The Pune bail sample in two versions that differ only in the FIR date (the "one date changes the answer" demo).
 const FIR_VERSIONS = [["case1", "FIR: 14 Nov 2023 (Pre-BNSS)"], ["case1b", "FIR: 20 Aug 2024 (Post-BNSS)"]];
-const ACTION = ["Renumbered", "Changed", "Repealed / no equivalent"];
+const ACTION = ["Renumbered", "Changed", "Repealed / no equivalent", "Struck down", "Not in force"];
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
   { id: "action", label: "Action needed", test: (a) => ACTION.includes(a.status) },
@@ -43,7 +46,10 @@ function useIsDesktop() {
 // What the lawyer should cite, in words that match the status (never suggests a change the engine refused).
 function citeText(a) {
   const target = a.new_act ? `${a.new_act} ${a.new_section}` : null;
+  if (a.court_label === "Struck down") return "Do not rely on it";
   switch (a.status) {
+    case "Not in force":
+      return "Do not cite: not in force";
     case "Renumbered":
     case "Changed":
       return target || "See reason";
@@ -52,6 +58,8 @@ function citeText(a) {
     case "Old law still applies":
       return `Keep ${a.act} ${a.section}`;
     case "Needs review":
+      if (a.state_note) return "Check the state's own version";
+      if (a.court_label) return "Check the court ruling";
       return target ? `${a.act} ${a.section} or ${target}: your court decides` : "Check manually";
     default:
       return "No change";
@@ -62,7 +70,7 @@ function citeText(a) {
 function withContext(result, a) {
   const sec = a.section.replace(/\s/g, "").toUpperCase();
   const hit = result.case.citations.find((c) => c.section.replace(/\s/g, "").toUpperCase().endsWith(sec));
-  return { act: a.act, section: a.section, context: hit?.context || null };
+  return { act: a.act, section: a.section, context: hit?.context || null, state: result.case.state };
 }
 
 function defaultCitation(assessments) {
@@ -135,6 +143,12 @@ function SampleCard({ card, available, disabled, onRun }) {
   );
 }
 
+// The two ways a law changes, and what LexDiff tracks for each.
+const PILLARS = [
+  ["layers", "Legislation", "New Acts, amendments, repeals and changes a State makes for itself."],
+  ["scale", "Precedent", "Sections struck down, read down or stayed, and judgments later overruled."],
+];
+
 // Measured or structural facts only: no logos, testimonials or certifications LexDiff does not have.
 const PROOF = [
   ["shield", "100%", "accuracy on our benchmark set (dates, citations, statuses, new sections)"],
@@ -156,7 +170,8 @@ const VS_CONVERTER = [
   ["Flags contested transitions (High Court splits) instead of guessing", false],
   ["Verifies every suggested section before you see it", false],
   ["Explains what changed: punishment, bail, procedure, with the source", false],
-  ["Tracks state law versions and binding higher-court orders", false],
+  ["Tracks binding higher-court orders passed after you drafted", false],
+  ["Warns when a judgment you cite has been overruled, stayed or changed", false],
 ];
 
 function Hero({ available, disabled, onFile, onSample, onPricing }) {
@@ -169,9 +184,17 @@ function Hero({ available, disabled, onFile, onSample, onPricing }) {
             Your case file, checked against the law that actually applies.
           </h2>
           <p className="mt-2 text-[15px] text-slate-600">
-            Not a find-and-replace converter: LexDiff reads every citation, applies the 1 July 2024 transition rules to your
-            dates, and drafts verified corrections you accept or keep.
+            The law changes in two ways: through legislation and through the higher courts. LexDiff checks every citation
+            against both, using the dates in your case, and drafts verified corrections you accept or keep.
           </p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {PILLARS.map(([icon, name, text]) => (
+              <li key={name} className="card flex gap-3 p-4">
+                <Icon name={icon} className="mt-0.5 h-5 w-5 text-verified" />
+                <p className="text-sm text-slate-600"><span className="block font-serif text-base font-semibold text-navy">{name}</span>{text}</p>
+              </li>
+            ))}
+          </ul>
           <div className="mt-4 flex flex-wrap gap-2">
             <button onClick={onPricing} className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
               Start free<Icon name="arrowRight" />
@@ -316,7 +339,8 @@ function FirToggle({ sampleId, loading, onSwitch }) {
 }
 
 function FactsBar({ facts, cached, firToggle }) {
-  const items = [["Offence date", facts.offence_date, true], ["FIR date", facts.fir_date, true],
+  const offence = facts.offence_end_date ? `${facts.offence_date} to ${facts.offence_end_date}` : facts.offence_date;
+  const items = [[facts.offence_end_date ? "Offence dates" : "Offence date", offence, true], ["FIR date", facts.fir_date, true],
     ["Filed on", facts.filing_date, true], ["State", facts.state], ["Stage", facts.case_stage]];
   return (
     <section aria-label="Case facts" className="card flex flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3">
@@ -354,7 +378,7 @@ function CitationsTable({ assessments, selectedKey, onSelect }) {
           })}
         </div>
       </div>
-      <p className="mt-1 text-xs text-slate-500">Select a provision to see what changed between the old and new law.</p>
+      <p className="mt-1 text-xs text-slate-500">Select a provision to see its history: what the legislature changed and what the courts changed.</p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="text-xs uppercase tracking-wide text-slate-500">
@@ -372,11 +396,17 @@ function CitationsTable({ assessments, selectedKey, onSelect }) {
                       {a.act} {a.section}
                     </button>
                   </td>
-                  <td className="py-3 pr-3"><StatusChip status={a.status} /></td>
+                  <td className="space-y-1.5 py-3 pr-3">
+                    <StatusChip status={a.status} />
+                    {a.court_label && a.court_label !== a.status && <CourtChip label={a.court_label} />}
+                  </td>
                   <td className="py-3 pr-3">{citeText(a)}</td>
                   <td className="py-3">
                     {a.reason}
                     {a.binding_note && <p className="mt-1 text-xs font-semibold text-review">{a.binding_note}</p>}
+                    {[a.court_note, a.state_note, a.benefit_note].filter(Boolean).map((n) => (
+                      <p key={n} className="mt-1 text-xs text-slate-600">{n}</p>
+                    ))}
                   </td>
                 </tr>
               );
@@ -387,8 +417,6 @@ function CitationsTable({ assessments, selectedKey, onSelect }) {
     </section>
   );
 }
-
-const fmtLong = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
 function PrecedentAlert({ alerts, onOpen }) {
   if (!alerts?.length) return null;
@@ -420,7 +448,9 @@ function ReviewNotice({ assessments, previews, alerts = [], onOpenPrecedent }) {
   const review = assessments.filter((a) => a.status === "Needs review");
   if (!review.length) return null;
   const split = review.filter((a) => SPLIT_ACTS.includes(a.act) && a.binding_note);
-  const other = review.filter((a) => !split.includes(a));
+  const known = (a) => a.new_act || a.sources?.length > 0;  // in the law data; something else leaves it open
+  const open = review.filter((a) => !split.includes(a) && known(a));
+  const other = review.filter((a) => !split.includes(a) && !known(a));
   const binding = split.find((a) => a.binding_note)?.binding_note;
   const alert = alerts[0];
   return (
@@ -466,6 +496,12 @@ function ReviewNotice({ assessments, previews, alerts = [], onOpenPrecedent }) {
             </button>
           )}
         </div>
+      )}
+      {open.length > 0 && (
+        <p>
+          {open.map((a) => `${a.act} ${a.section}`).join(", ")}: check {open.length > 1 ? "these" : "this"} before filing.
+          The reason is beside {open.length > 1 ? "each citation" : "the citation"} in the table.
+        </p>
       )}
       {other.length > 0 && (
         <p>
@@ -528,7 +564,15 @@ function ScanProgress() {
   );
 }
 
-function ExportBar({ accepted, kept, total, reviewCount, exporting, onExport, error }) {
+// What went into the Word file, and what the lawyer still has to do by hand.
+function trackedMessage({ placed, total, unplaced, remaining }) {
+  const parts = [`${placed} of ${total} accepted change${total > 1 ? "s" : ""} added as tracked changes.`];
+  if (unplaced.length) parts.push(`Not found in the file, so make by hand: ${unplaced.join(", ")}.`);
+  if (remaining) parts.push(`${remaining} other mention${remaining > 1 ? "s" : ""} of these sections still use${remaining > 1 ? "" : "s"} the old number.`);
+  return parts.join(" ");
+}
+
+function ExportBar({ accepted, kept, total, reviewCount, exporting, onExport, onTracked, canTrack, tracked, error }) {
   const undecided = total - accepted - kept;
   return (
     <div className="sticky bottom-4 z-10 card flex flex-wrap items-center justify-between gap-3 p-3">
@@ -545,19 +589,31 @@ function ExportBar({ accepted, kept, total, reviewCount, exporting, onExport, er
         <p className="text-xs text-slate-500">
           {undecided > 0 ? "Undecided changes are left out of the report. " : ""}
           {reviewCount > 0 ? `${reviewCount} review item${reviewCount > 1 ? "s" : ""} included in the report.` : ""}
+          {total > 0 && !canTrack ? " Upload the Word file (.docx) to get tracked changes." : ""}
         </p>
       </div>
       {error && <p role="alert" className="text-sm text-repealed">Could not export: {error}</p>}
-      <button onClick={onExport} disabled={exporting}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
-        <Icon name="download" />{exporting ? "Preparing report…" : "Export redline report (.docx)"}
-      </button>
+      <div className="flex flex-wrap gap-2">
+        {total > 0 && canTrack && (
+          <button onClick={onTracked} disabled={exporting || !accepted}
+            title={accepted ? undefined : "Accept at least one change first"}
+            className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium text-navy ring-1 ring-navy hover:bg-slate-50 disabled:opacity-50">
+            <Icon name="download" />My Word file with tracked changes
+          </button>
+        )}
+        <button onClick={onExport} disabled={exporting}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
+          <Icon name="download" />{exporting ? "Preparing…" : "Export redline report (.docx)"}
+        </button>
+      </div>
+      {tracked && <p role="status" className="w-full text-sm text-slate-700">{trackedMessage(tracked)}</p>}
     </div>
   );
 }
 
 // `initialResult` is only for rendering tests; the app starts empty.
-export default function ScannerView({ initialResult = null, onOpenPrecedent = () => {}, onOpenPricing = () => {} }) {
+export default function ScannerView({ initialResult = null, onOpenPrecedent = () => {}, onOpenPricing = () => {},
+  requireSignIn = (_reason, then) => then() }) {
   const isDesktop = useIsDesktop();
   const [available, setAvailable] = useState(() => new Set(SAMPLE_CARDS.map((c) => c.id)));
   const [result, setResult] = useState(initialResult);
@@ -570,13 +626,15 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
   const [drawerCitation, setDrawerCitation] = useState(null); // small screens
   const [exportError, setExportError] = useState(null);
   const [exporting, setExporting] = useState(false);
+  const [file, setFile] = useState(null);       // the uploaded file, kept in this browser tab for tracked changes
+  const [tracked, setTracked] = useState(null); // what the last tracked-changes export placed
 
   useEffect(() => {
     api.samples().then((list) => setAvailable(new Set(list.filter((s) => s.available).map((s) => s.id)))).catch(() => {});
   }, []);
 
   async function run(label, fn, { keepResult = false } = {}) {
-    setLoading(true); setError(null); setExportError(null); setDecisions({}); setTitle(label);
+    setLoading(true); setError(null); setExportError(null); setTracked(null); setDecisions({}); setTitle(label);
     if (!keepResult) setResult(null);
     setSelected(null); setDrawerCitation(null);
     try {
@@ -586,34 +644,39 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
       setSelected(first && withContext(r, first));
     } catch (e) { setError(e.message); } finally { setLoading(false); }
   }
-  const runSample = (c) => { setSampleId(c.id); run(c.title, () => api.analyzeSample(c.id)); };
+  const runSample = (c) => { setSampleId(c.id); setFile(null); run(c.title, () => api.analyzeSample(c.id)); };
   const switchFir = (id) => { setSampleId(id); run(SAMPLE_CARDS[0].title, () => api.analyzeSample(id), { keepResult: true }); };
   const firToggle = ["case1", "case1b"].includes(sampleId)
     ? <FirToggle sampleId={sampleId} loading={loading} onSwitch={switchFir} /> : null;
-  const runFile = (f) => { setSampleId(null); run(f.name, () => api.analyzeFile(f)); };
+  const runFile = (f) => requireSignIn("Sign in to check your own document. It will start as soon as you are signed in.",
+    () => { setSampleId(null); setFile(f); run(f.name, () => api.analyzeFile(f)); });
   const openPrecedent = (alert) => onOpenPrecedent(sampleId
     ? { sample_id: sampleId, judgment_id: alert.judgment_id, title }
     : { case: result.case, document_text: result.case.citations.map((c) => c.context).join("\n"), judgment_id: alert.judgment_id, title });
-  const reset = () => { setResult(null); setTitle(""); setError(null); setSelected(null); };
+  const reset = () => { setResult(null); setFile(null); setTitle(""); setError(null); setSelected(null); };
   const select = (a) => {
     const c = withContext(result, a);
     return isDesktop ? setSelected(c) : setDrawerCitation(c);
   };
 
-  async function exportReport() {
-    setExportError(null); setExporting(true);
+  async function download(getFile) {
+    setExportError(null); setTracked(null); setExporting(true);
     try {
-      const accepted = result.redlines.filter((_, i) => decisions[i] === "accept");
-      saveFile(await api.exportDocx({
-        title, source_name: title, report_type: "redline",
-        assessments: result.assessments, accepted, previews: result.review_previews || [],
-      }));
+      const out = await getFile(result.redlines.filter((_, i) => decisions[i] === "accept"));
+      saveFile(out);
+      setTracked(out.summary || null);
     } catch (e) {
       setExportError(e.message);
     } finally {
       setExporting(false);
     }
   }
+
+  const exportReport = () => download((accepted) => api.exportDocx({
+    title, source_name: title, report_type: "redline",
+    assessments: result.assessments, accepted, previews: result.review_previews || [], state: result.case.state,
+  }));
+  const exportTracked = () => download((accepted) => api.exportTracked({ file, sampleId, accepted }));
 
   const reviewCount = result ? result.assessments.filter((a) => a.status === "Needs review").length : 0;
   const acceptedCount = Object.values(decisions).filter((d) => d === "accept").length;
@@ -639,6 +702,7 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
           )}
           <KpiStrip result={result} />
           <PrecedentAlert alerts={result.precedent_alerts} onOpen={openPrecedent} />
+          <AuthorityChecks report={result.authorities} />
           <FactsBar facts={result.case} cached={result.cached} firToggle={firToggle} />
 
           <div className="grid items-start gap-6 lg:grid-cols-12">
@@ -672,7 +736,8 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
 
               <ExportBar accepted={acceptedCount} kept={Object.values(decisions).filter((d) => d === "reject").length}
                 total={result.redlines.length} reviewCount={reviewCount}
-                exporting={exporting} onExport={exportReport} error={exportError} />
+                exporting={exporting} onExport={exportReport} error={exportError}
+                onTracked={exportTracked} canTrack={Boolean(sampleId) || /\.docx$/i.test(file?.name || "")} tracked={tracked} />
             </div>
 
             {isDesktop && (
@@ -688,6 +753,7 @@ export default function ScannerView({ initialResult = null, onOpenPrecedent = ()
             )}
           </div>
 
+          <WatchThisCase key={result.audit_trace.length + title} result={result} requireSignIn={requireSignIn} />
           <PipelineTrace steps={result.audit_trace} totalMs={result.total_latency_ms} cached={result.cached} />
         </>
       )}

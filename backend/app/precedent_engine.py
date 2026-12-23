@@ -13,7 +13,7 @@ from __future__ import annotations
 import logging
 from datetime import date
 
-from .data_store import load_judgments
+from .data_store import HIGH_COURTS, precedent_records, state_code
 from .models import AuthorityStatus, ExtractedCase, JudgmentRef, PrecedentMatch
 
 log = logging.getLogger(__name__)
@@ -24,15 +24,16 @@ PERSUASIVE_ONLY = "PERSUASIVE_ONLY"
 
 
 def binding_status(court_level: str | None, court_state: str | None, case_state: str | None) -> str:
-    """Supreme Court: binding everywhere (Art. 141). High Court: binding in its own state, persuasive elsewhere."""
+    """Supreme Court: binding everywhere (Art. 141). High Court: binding in every state it serves, persuasive elsewhere."""
     if court_level == "SC":
         return BINDING_ART_141
     if court_state and case_state and court_state.strip().lower() == case_state.strip().lower():
         return BINDING_HC
-    return PERSUASIVE_ONLY
+    court = HIGH_COURTS.get(state_code(court_state) or "")
+    return BINDING_HC if court and court == HIGH_COURTS.get(state_code(case_state) or "") else PERSUASIVE_ONLY
 
 
-def _binding_note(status: str, court: str, case_state: str | None) -> str:
+def binding_note(status: str, court: str, case_state: str | None) -> str:
     forum = f"courts in {case_state}" if case_state else "this court"
     return {
         BINDING_ART_141: f"{court}: binding on all courts in India under Article 141 of the Constitution.",
@@ -64,7 +65,7 @@ def _relied_on(judgment: dict, text: str, case_state: str | None) -> list[Author
         if event["case_title"] == judgment["case_title"] or not _mentions(text, event.get("aliases", [])):
             continue
         status = binding_status(event.get("court_level"), event.get("state"), case_state)
-        note = _binding_note(status, event["court"], case_state)
+        note = binding_note(status, event["court"], case_state)
         out.append(AuthorityStatus(case_title=event["case_title"], court=event["court"], date=date.fromisoformat(event["date"]),
                                    citation=event.get("citation"), binding_status=status, note=f"{note} {event['event']}"))
     return out
@@ -72,7 +73,7 @@ def _relied_on(judgment: dict, text: str, case_state: str | None) -> list[Author
 
 def _confirmation(judgment_id: str, case_state: str | None) -> JudgmentRef | None:
     """A same-state High Court decision that later applied this judgment (shown as real-world confirmation)."""
-    for j in load_judgments()["judgments"]:
+    for j in precedent_records():
         if j.get("applied_precedent_id") == judgment_id and binding_status(j.get("court_level"), j.get("state"), case_state) == BINDING_HC:
             return judgment_ref(j)
     return None
@@ -89,7 +90,7 @@ def match_precedents(case: ExtractedCase, document_text: str = "") -> list[Prece
     citations = " ".join(f"{c.act} {c.section} {c.context}" for c in case.citations)
     haystack = f"{document_text}\n{citations}"
     matches: list[PrecedentMatch] = []
-    for j in load_judgments()["judgments"]:
+    for j in precedent_records():
         found = _triggered(j, haystack)
         if not found:
             continue
@@ -110,7 +111,7 @@ def match_precedents(case: ExtractedCase, document_text: str = "") -> list[Prece
             reasons.append("The document does not cite this decision.")
         matches.append(PrecedentMatch(
             judgment_id=j["id"], case_title=j["case_title"], case_number=j.get("case_number"), court=j["court"],
-            decision_date=decided, binding_status=status, binding_note=_binding_note(status, j["court"], case.state),
+            decision_date=decided, binding_status=status, binding_note=binding_note(status, j["court"], case.state),
             reasons=reasons, source_url=j.get("source_url"),
             relied_on_authorities=_relied_on(j, haystack, case.state),
             subsequent_hc_confirmation=_confirmation(j["id"], case.state),

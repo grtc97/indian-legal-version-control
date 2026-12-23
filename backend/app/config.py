@@ -40,7 +40,13 @@ DATA_DIR = Path(os.getenv("LEXDIFF_DATA_DIR", ROOT_DIR / "data"))
 SAMPLES_DIR = Path(os.getenv("LEXDIFF_SAMPLES_DIR", ROOT_DIR / "samples"))
 FRONTEND_DIST = Path(os.getenv("LEXDIFF_FRONTEND_DIST", ROOT_DIR / "frontend" / "dist"))
 CACHE_DIR = Path(os.getenv("LEXDIFF_CACHE_DIR", ROOT_DIR / ".cache"))
+STORE_DIR = Path(os.getenv("LEXDIFF_STORE_DIR", ROOT_DIR / ".store"))  # accounts, usage, sign-offs, watched cases
 SEED_CACHE_DIR = Path(os.getenv("LEXDIFF_SEED_CACHE_DIR", DATA_DIR / "seed_cache"))
+
+
+def _is_on(name: str, default: str) -> bool:
+    """An on/off setting. Anything that is not clearly "on" counts as off, so a typo in the kill switch cannot spend money."""
+    return os.getenv(name, default).strip().lower() in ("true", "1", "yes", "on")
 
 
 @dataclass(frozen=True)
@@ -62,7 +68,7 @@ class Settings:
     # Two Gemini steps per scan x 50 s stays under Cloud Run's 120 s request timeout.
     request_timeout_s: int = int(os.getenv("LEXDIFF_GEMINI_TIMEOUT_S", "40"))
     call_budget_s: int = int(os.getenv("LEXDIFF_GEMINI_BUDGET_S", "50"))
-    # Thinking effort for drafting steps (redlines, precedent brief, explanations, comparator note): "low" | "medium" |
+    # Thinking effort for drafting steps (redlines, precedent brief, explanations): "low" | "medium" |
     # "high" | "default". Measured 20 Nov on case2: default thinking 125 s and a 504; "low" 11.5 s with all 9
     # lookup_section calls in one parallel turn. Drafting is grounded on tool results and verified, so "low" is enough.
     drafting_thinking: str = os.getenv("LEXDIFF_DRAFTING_THINKING", "low")
@@ -72,8 +78,19 @@ class Settings:
     def fallback_models(self) -> tuple[str, ...]:
         return tuple(m.strip() for m in self.model_fallback.split(",") if m.strip())
 
-    # BigQuery: the versioned law table. Falls back to data/laws.csv if unreachable.
-    bq_table: str | None = os.getenv("LEXDIFF_BQ_TABLE")  # e.g. my-project.lexdiff.law_versions
+    # BigQuery: the law events table. Falls back to data/law_events.csv if unreachable.
+    bq_table: str | None = os.getenv("LEXDIFF_BQ_TABLE")  # e.g. my-project.lexdiff.law_events
+
+    # Sign-in and daily limits (usage.py). 0 = no limit.
+    auth_secret: str | None = os.getenv("LEXDIFF_AUTH_SECRET")
+    daily_scans_per_user: int = int(os.getenv("LEXDIFF_DAILY_SCANS_PER_USER", "20"))
+    daily_ai_calls: int = int(os.getenv("LEXDIFF_DAILY_AI_CALLS", "300"))
+    daily_token_budget: int = int(os.getenv("LEXDIFF_DAILY_TOKEN_BUDGET", "60000"))
+    ai_enabled: bool = _is_on("LEXDIFF_AI_ENABLED", "true")  # kill switch: false = rules only, no Gemini call at all
+
+    # Requests per minute per visitor to each endpoint that can call Gemini (ratelimit.py). 0 = no limit.
+    rate_limit_per_minute: int = int(os.getenv("LEXDIFF_RATE_LIMIT_PER_MINUTE", "10"))
+    trusted_hops: int = int(os.getenv("LEXDIFF_TRUSTED_HOPS", "2"))  # the visitor's place in X-Forwarded-For, from the end
 
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
 

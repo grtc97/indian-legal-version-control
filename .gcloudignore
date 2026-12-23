@@ -12,6 +12,8 @@ frontend/dist
 **/.pytest_cache
 **/.ruff_cache
 .cache
+.store
+.store-live
 backend/eval/results
 # pitch decks, templates and photos in the project root (samples/*.pdf are still uploaded)
 /*.pptx

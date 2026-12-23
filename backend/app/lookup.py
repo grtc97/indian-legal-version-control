@@ -17,19 +17,22 @@ def lookup_section(act: str, section: str) -> dict:
 
     Returns:
         A dict with found (bool) and, when found: old/new act and section, summaries,
-        the key change, the effective date and the source citation.
+        the key change, the effective date, court rulings and the source citation.
     """
-    row = get_index().find(act, section)
+    index = get_index()
+    row = index.transition(act, section) or index.predecessor(act, section) or index.enacted(act, section)
     if row is None:
         return {"found": False, "act": normalize_act(act), "section": normalize_section(section),
                 "message": "Not in LexDiff's verified database. Do not cite a replacement."}
     return {
         "found": True,
-        "old_act": row.old_act, "old_section": row.old_section,
-        "new_act": row.new_act or None, "new_section": row.new_section or None,
-        "change_category": row.change_category,
-        "old_summary": row.old_summary, "new_summary": row.new_summary,
+        "old_act": row.act, "old_section": row.section,
+        "new_act": row.successor_act or None, "new_section": row.successor_section or None,
+        "change_category": row.change_category or row.event_type,
+        "old_summary": row.text_before, "new_summary": row.text_after,
         "key_delta": row.key_delta,
-        "effective_from": row.effective_from.isoformat(),
+        "effective_from": row.event_date.isoformat(),
         "source_citation": row.source_citation,
+        "court_rulings": [f"{e.event_type}: {e.instrument} ({e.event_date.isoformat()}). {e.key_delta}"
+                          for e in index.timeline(act, section) if e.is_court],
     }

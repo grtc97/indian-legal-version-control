@@ -13,3 +13,6 @@ ignore = [
   "B008",   # FastAPI's File(...) default is the framework idiom
   "UP042",  # keep `str, Enum` for Status: stable JSON values across Python versions
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"eval/scenarios.py" = ["E501"]  # one scenario per line reads as a table

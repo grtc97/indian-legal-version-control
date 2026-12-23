@@ -1,0 +1,1499 @@
+{
+  "note": "What later courts did to earlier judgments. The operative words were read in the later judgment's own text or, where that text was not available, in a later judgment that quotes it or in the official law report's index. verified stays false until a lawyer signs the record off in the app.",
+  "treatments": [
+    {
+      "id": "salauddin-overruled",
+      "case_title": "Salauddin Abdulsamad Shaikh v. State of Maharashtra",
+      "names": [
+        "Salauddin Abdulsamad"
+      ],
+      "citation": "(1996) 1 SCC 667",
+      "citations": [
+        "(1996) 1 SCC 667"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Anticipatory bail does not have to be limited to a fixed period. Later cases that followed Salauddin on this point (including K.L. Verma, Sunita Devi, Adri Dharan Das and Nirmal Jeet Kaur) were overruled with it.",
+      "by": {
+        "case_title": "Sushila Aggarwal v. State (NCT of Delhi)",
+        "citation": "(2020) 5 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-01-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/28027/28027_2017_3_1501_20088_Judgement_29-Jan-2020.pdf",
+        "names": [
+          "Sushila Aggarwal"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "mhetre-overruled-in-part",
+      "case_title": "Siddharam Satlingappa Mhetre v. State of Maharashtra",
+      "names": [
+        "Siddharam Satlingappa Mhetre"
+      ],
+      "citation": "(2011) 1 SCC 694",
+      "citations": [
+        "(2011) 1 SCC 694"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "Only the view that no restrictive conditions at all can be imposed when granting anticipatory bail was overruled.",
+      "by": {
+        "case_title": "Sushila Aggarwal v. State (NCT of Delhi)",
+        "citation": "(2020) 5 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-01-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/28027/28027_2017_3_1501_20088_Judgement_29-Jan-2020.pdf",
+        "names": [
+          "Sushila Aggarwal"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "shafhi-mohammad-overruled",
+      "case_title": "Shafhi Mohammad v. State of Himachal Pradesh",
+      "names": [
+        "Shafhi Mohammad"
+      ],
+      "citation": "(2018) 2 SCC 801",
+      "citations": [
+        "(2018) 2 SCC 801",
+        "(2018) 5 SCC 311"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "The section 65B(4) certificate is required for electronic records, unless the original device or record itself is produced.",
+      "by": {
+        "case_title": "Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal",
+        "citation": "(2020) 7 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-07-14",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/39058/39058_2017_34_1501_22897_Judgement_14-Jul-2020.pdf",
+        "names": [
+          "Arjun Panditrao"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "tomaso-bruno-per-incuriam",
+      "case_title": "Tomaso Bruno v. State of Uttar Pradesh",
+      "names": [
+        "Tomaso Bruno"
+      ],
+      "citation": "(2015) 7 SCC 178",
+      "citations": [
+        "(2015) 7 SCC 178"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Per incuriam",
+      "point": "Held per incuriam on electronic evidence: it does not state the law on section 65B of the Evidence Act correctly.",
+      "by": {
+        "case_title": "Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal",
+        "citation": "(2020) 7 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-07-14",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/39058/39058_2017_34_1501_22897_Judgement_14-Jul-2020.pdf",
+        "names": [
+          "Arjun Panditrao"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "ramajyam-overruled",
+      "case_title": "K. Ramajyam v. Inspector of Police",
+      "names": [
+        "K. Ramajyam"
+      ],
+      "citation": "(2016) Crl. LJ 1542",
+      "citations": [
+        "(2016) Crl. LJ 1542"
+      ],
+      "court": "Madras High Court",
+      "court_level": "HC",
+      "state": "Tamil Nadu",
+      "effect": "Overruled",
+      "point": "Oral evidence from the person in charge of a computer cannot take the place of the section 65B(4) certificate.",
+      "by": {
+        "case_title": "Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal",
+        "citation": "(2020) 7 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-07-14",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/39058/39058_2017_34_1501_22897_Judgement_14-Jul-2020.pdf",
+        "names": [
+          "Arjun Panditrao"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "navjot-sandhu-overruled-in-part",
+      "case_title": "State (NCT of Delhi) v. Navjot Sandhu",
+      "names": [
+        "Navjot Sandhu"
+      ],
+      "citation": "(2005) 11 SCC 600",
+      "citations": [
+        "(2005) 11 SCC 600"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "Only on electronic records as secondary evidence: they are not admissible unless section 65B is satisfied. The linked 2020 judgment quotes this part of Anvar.",
+      "by": {
+        "case_title": "Anvar P.V. v. P.K. Basheer",
+        "citation": "(2014) 10 SCC 473",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2014-09-18",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/39058/39058_2017_34_1501_22897_Judgement_14-Jul-2020.pdf",
+        "names": [
+          "Anvar P.V."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "asian-resurfacing-overruled",
+      "case_title": "Asian Resurfacing of Road Agency Pvt. Ltd. v. CBI",
+      "names": [
+        "Asian Resurfacing"
+      ],
+      "citation": "(2018) 16 SCC 299",
+      "citations": [
+        "(2018) 16 SCC 299"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "A stay granted by a High Court does not end automatically after six months. The directions in paragraphs 36 and 37 were not approved.",
+      "by": {
+        "case_title": "High Court Bar Association, Allahabad v. State of U.P.",
+        "citation": "2024 INSC 150",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2024-02-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2023/47928/47928_2023_1_1501_51053_Judgement_29-Feb-2024.pdf",
+        "names": [
+          "High Court Bar Association, Allahabad"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "rajesh-sharma-modified",
+      "case_title": "Rajesh Sharma v. State of U.P.",
+      "names": [
+        "Rajesh Sharma v. State of U.P."
+      ],
+      "citation": "(2018) 10 SCC 472",
+      "citations": [
+        "(2018) 10 SCC 472",
+        "AIR 2017 SC 3869"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Modified",
+      "point": "The directions on Family Welfare Committees in section 498A IPC cases (paragraph 19(i)) were held impermissible; others were modified.",
+      "by": {
+        "case_title": "Social Action Forum for Manav Adhikar v. Union of India",
+        "citation": "2018 INSC 820",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2018-09-14",
+        "source_url": "https://api.sci.gov.in/supremecourt/2014/40984/40984_2014_Judgement_14-Sep-2018.pdf",
+        "names": [
+          "Social Action Forum"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "koushal-overruled",
+      "case_title": "Suresh Kumar Koushal v. Naz Foundation",
+      "names": [
+        "Suresh Kumar Koushal",
+        "Suresh Koushal"
+      ],
+      "citation": "(2014) 1 SCC 1",
+      "citations": [
+        "(2014) 1 SCC 1"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Section 377 IPC no longer covers consensual acts between adults in private.",
+      "by": {
+        "case_title": "Navtej Singh Johar v. Union of India",
+        "citation": "2018 INSC 790",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2018-09-06",
+        "source_url": "https://api.sci.gov.in/supremecourt/2016/14961/14961_2016_Judgement_06-Sep-2018.pdf",
+        "names": [
+          "Navtej Singh Johar"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "sowmithri-vishnu-overruled",
+      "case_title": "Sowmithri Vishnu v. Union of India",
+      "names": [
+        "Sowmithri Vishnu"
+      ],
+      "citation": "(1985) Supp SCC 137",
+      "citations": [
+        "(1985) Supp SCC 137"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Had upheld section 497 IPC (adultery), which was struck down.",
+      "by": {
+        "case_title": "Joseph Shine v. Union of India",
+        "citation": "W.P. (Crl.) No. 194 of 2017",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2018-09-27",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/32550/32550_2017_Judgement_27-Sep-2018.pdf",
+        "names": [
+          "Joseph Shine"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "revathi-overruled",
+      "case_title": "V. Revathi v. Union of India",
+      "names": [
+        "V. Revathi v. Union of India"
+      ],
+      "citation": "(1988) 2 SCC 72",
+      "citations": [
+        "(1988) 2 SCC 72"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Had upheld the law on adultery (section 497 IPC), which was struck down.",
+      "by": {
+        "case_title": "Joseph Shine v. Union of India",
+        "citation": "W.P. (Crl.) No. 194 of 2017",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2018-09-27",
+        "source_url": "https://api.sci.gov.in/supremecourt/2017/32550/32550_2017_Judgement_27-Sep-2018.pdf",
+        "names": [
+          "Joseph Shine"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "kashinath-mahajan-recalled-in-part",
+      "case_title": "Subhash Kashinath Mahajan v. State of Maharashtra",
+      "names": [
+        "Kashinath Mahajan"
+      ],
+      "citation": "(2018) 6 SCC 454",
+      "citations": [
+        "(2018) 6 SCC 454"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Recalled in part",
+      "point": "Directions (iii) and (iv), on approval before arrest and an inquiry before an FIR under the SC/ST Act, were recalled on review; direction (v) fell with them.",
+      "by": {
+        "case_title": "Union of India v. State of Maharashtra (review)",
+        "citation": "(2020) 4 SCC 761",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2019-10-01",
+        "source_url": "https://clpr.org.in/wp-content/uploads/2024/12/30.-Union_of_India_UOI_vs_State_of_Maharashtra_and_OrsSC20190110191634571COM173173.pdf",
+        "names": []
+      },
+      "verified": false
+    },
+    {
+      "id": "adm-jabalpur-overruled",
+      "case_title": "ADM Jabalpur v. Shivakant Shukla",
+      "names": [
+        "ADM Jabalpur",
+        "Additional District Magistrate, Jabalpur"
+      ],
+      "citation": "(1976) 2 SCC 521",
+      "citations": [
+        "(1976) 2 SCC 521"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "The right to life and personal liberty exists independently of the Constitution. Justice Khanna's dissent in ADM Jabalpur is the correct view.",
+      "by": {
+        "case_title": "Justice K.S. Puttaswamy (Retd.) v. Union of India",
+        "citation": "(2017) 10 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2017-08-24",
+        "source_url": "https://api.sci.gov.in/supremecourt/2012/35071/35071_2012_Judgement_24-Aug-2017.pdf",
+        "names": [
+          "Puttaswamy"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "mp-sharma-overruled-in-part",
+      "case_title": "M.P. Sharma v. Satish Chandra",
+      "names": [
+        "M.P. Sharma v. Satish Chandra"
+      ],
+      "citation": "1954 SCR 1077",
+      "citations": [
+        "1954 SCR 1077"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "Only to the extent it indicates that privacy is not a fundamental right.",
+      "by": {
+        "case_title": "Justice K.S. Puttaswamy (Retd.) v. Union of India",
+        "citation": "(2017) 10 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2017-08-24",
+        "source_url": "https://api.sci.gov.in/supremecourt/2012/35071/35071_2012_Judgement_24-Aug-2017.pdf",
+        "names": [
+          "Puttaswamy"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "kharak-singh-overruled-in-part",
+      "case_title": "Kharak Singh v. State of U.P.",
+      "names": [
+        "Kharak Singh v. State of U.P."
+      ],
+      "citation": "(1964) 1 SCR 332",
+      "citations": [
+        "(1964) 1 SCR 332"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "Only to the extent the majority indicates that privacy is not a fundamental right.",
+      "by": {
+        "case_title": "Justice K.S. Puttaswamy (Retd.) v. Union of India",
+        "citation": "(2017) 10 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2017-08-24",
+        "source_url": "https://api.sci.gov.in/supremecourt/2012/35071/35071_2012_Judgement_24-Aug-2017.pdf",
+        "names": [
+          "Puttaswamy"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "sushant-rohilla-stayed",
+      "case_title": "In Re: Suicide Committed by Sushant Rohilla",
+      "names": [
+        "Sushant Rohilla"
+      ],
+      "citation": "2025 SCC OnLine Del 7920",
+      "citations": [
+        "2025 SCC OnLine Del 7920"
+      ],
+      "court": "Delhi High Court",
+      "court_level": "HC",
+      "state": "Delhi",
+      "effect": "Stayed",
+      "point": "The Supreme Court stayed the directions on law-school attendance, for the future only.",
+      "by": {
+        "case_title": "BCI v. UOI / NMIMS v. BCI",
+        "citation": null,
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2026-05-26",
+        "source_url": "https://indiankanoon.org/doc/113037327/",
+        "names": []
+      },
+      "verified": false
+    },
+    {
+      "id": "raj-kumar-karwal-overruled",
+      "case_title": "Raj Kumar Karwal v. Union of India",
+      "names": [
+        "Raj Kumar Karwal"
+      ],
+      "citation": "(1990) 2 SCC 409",
+      "citations": [
+        "(1990) 2 SCC 409"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Officers empowered under the NDPS Act are police officers, so a confession to them is barred by section 25 of the Evidence Act, and a statement under section 67 cannot be used as a confession.",
+      "by": {
+        "case_title": "Tofan Singh v. State of Tamil Nadu",
+        "citation": "(2021) 4 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-10-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2012/26682/26682_2012_33_1501_24551_Judgement_29-Oct-2020.pdf",
+        "names": [
+          "Tofan Singh"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "kanhaiyalal-overruled",
+      "case_title": "Kanhaiyalal v. Union of India",
+      "names": [
+        "Kanhaiyalal v. Union of India",
+        "Kanhaiyalal v. UOI"
+      ],
+      "citation": "(2008) 4 SCC 668",
+      "citations": [
+        "(2008) 4 SCC 668"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Officers empowered under the NDPS Act are police officers, so a confession to them is barred by section 25 of the Evidence Act, and a statement under section 67 cannot be used as a confession.",
+      "by": {
+        "case_title": "Tofan Singh v. State of Tamil Nadu",
+        "citation": "(2021) 4 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-10-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2012/26682/26682_2012_33_1501_24551_Judgement_29-Oct-2020.pdf",
+        "names": [
+          "Tofan Singh"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "mohan-lal-overruled",
+      "case_title": "Mohan Lal v. State of Punjab",
+      "names": [
+        "Mohan Lal v. State of Punjab"
+      ],
+      "citation": "(2018) 17 SCC 627",
+      "citations": [
+        "(2018) 17 SCC 627"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "A trial is not vitiated only because the informant also investigated the case. Bias or prejudice has to be shown on the facts of each case.",
+      "by": {
+        "case_title": "Mukesh Singh v. State (Narcotic Branch of Delhi)",
+        "citation": "(2020) 10 SCC 120",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-08-31",
+        "source_url": "https://api.sci.gov.in/supremecourt/2018/39528/39528_2018_33_1502_23731_Judgement_31-Aug-2020.pdf",
+        "names": [
+          "Mukesh Singh v. State"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "micheal-raj-incorrect",
+      "case_title": "E. Micheal Raj v. Intelligence Officer, Narcotic Control Bureau",
+      "names": [
+        "Micheal Raj v. Intelligence Officer",
+        "Michael Raj v. Intelligence Officer",
+        "Micheal Raj v. Narcotic Control Bureau"
+      ],
+      "citation": "(2008) 5 SCC 161",
+      "citations": [
+        "(2008) 5 SCC 161"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "The weight of the neutral substance in a mixture counts, together with the drug, when deciding whether the quantity is small or commercial under the NDPS Act.",
+      "by": {
+        "case_title": "Hira Singh v. Union of India",
+        "citation": "(2020) 20 SCC 272",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-04-22",
+        "source_url": "https://narcoticsindia.nic.in/Judgments/JD_Hiras_UOI_22042020.pdf",
+        "names": [
+          "Hira Singh v. Union of India"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "batra-incorrect",
+      "case_title": "S.R. Batra v. Taruna Batra",
+      "names": [
+        "Taruna Batra"
+      ],
+      "citation": "(2007) 3 SCC 169",
+      "citations": [
+        "(2007) 3 SCC 169"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "A shared household under the Domestic Violence Act can include a house owned by the husband's relatives. It is not limited to a house the husband owns, rents or has a share in.",
+      "by": {
+        "case_title": "Satish Chander Ahuja v. Sneha Ahuja",
+        "citation": "(2021) 1 SCC 414",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-10-15",
+        "source_url": "https://api.sci.gov.in/supremecourt/2020/689/689_2020_37_1501_24378_Judgement_15-Oct-2020.pdf",
+        "names": [
+          "Satish Chander Ahuja"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "prakash-phulavati-overruled",
+      "case_title": "Prakash v. Phulavati",
+      "names": [
+        "Prakash v. Phulavati"
+      ],
+      "citation": "(2016) 2 SCC 36",
+      "citations": [
+        "(2016) 2 SCC 36"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "A daughter is a coparcener by birth under the 2005 amendment to section 6 of the Hindu Succession Act. Her father need not have been alive on 9 September 2005.",
+      "by": {
+        "case_title": "Vineeta Sharma v. Rakesh Sharma",
+        "citation": "(2020) 9 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-08-11",
+        "source_url": "https://api.sci.gov.in/supremecourt/2018/32601/32601_2018_33_1501_23387_Judgement_11-Aug-2020.pdf",
+        "names": [
+          "Vineeta Sharma"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "mangammal-overruled",
+      "case_title": "Mangammal v. T.B. Raju",
+      "names": [
+        "Mangammal v. T.B. Raju"
+      ],
+      "citation": "(2018) 15 SCC 662",
+      "citations": [
+        "(2018) 15 SCC 662"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "A daughter is a coparcener by birth under the 2005 amendment to section 6 of the Hindu Succession Act. Her father need not have been alive on 9 September 2005.",
+      "by": {
+        "case_title": "Vineeta Sharma v. Rakesh Sharma",
+        "citation": "(2020) 9 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-08-11",
+        "source_url": "https://api.sci.gov.in/supremecourt/2018/32601/32601_2018_33_1501_23387_Judgement_11-Aug-2020.pdf",
+        "names": [
+          "Vineeta Sharma"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "danamma-overruled-in-part",
+      "case_title": "Danamma @ Suman Surpur v. Amar",
+      "names": [
+        "Danamma @ Suman Surpur",
+        "Danamma v. Amar"
+      ],
+      "citation": "(2018) 3 SCC 343",
+      "citations": [
+        "(2018) 3 SCC 343"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "A daughter is a coparcener by birth under the 2005 amendment to section 6 of the Hindu Succession Act. Her father need not have been alive on 9 September 2005. Danamma was overruled only so far as it says otherwise.",
+      "by": {
+        "case_title": "Vineeta Sharma v. Rakesh Sharma",
+        "citation": "(2020) 9 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-08-11",
+        "source_url": "https://api.sci.gov.in/supremecourt/2018/32601/32601_2018_33_1501_23387_Judgement_11-Aug-2020.pdf",
+        "names": [
+          "Vineeta Sharma"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "pune-municipal-overruled",
+      "case_title": "Pune Municipal Corporation v. Harakchand Misirimal Solanki",
+      "names": [
+        "Harakchand Misirimal"
+      ],
+      "citation": "(2014) 3 SCC 183",
+      "citations": [
+        "(2014) 3 SCC 183"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Land acquisition proceedings lapse under section 24(2) of the 2013 Act only if possession was not taken and compensation was not paid. Depositing the money in the treasury instead of in court does not cause a lapse.",
+      "by": {
+        "case_title": "Indore Development Authority v. Manoharlal",
+        "citation": "(2020) 8 SCC 129",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-03-06",
+        "source_url": "https://api.sci.gov.in/supremecourt/2021/32257/32257_2021_4_1501_42867_Judgement_17-Mar-2023.pdf",
+        "names": [
+          "Indore Development Authority v. Manohar"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "balaji-nagar-overruled",
+      "case_title": "Sree Balaji Nagar Residential Association v. State of Tamil Nadu",
+      "names": [
+        "Balaji Nagar Residential"
+      ],
+      "citation": "(2015) 3 SCC 353",
+      "citations": [
+        "(2015) 3 SCC 353"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Time during which a court order stopped the authorities is left out when counting the five years under section 24(2) of the 2013 land acquisition Act.",
+      "by": {
+        "case_title": "Indore Development Authority v. Manoharlal",
+        "citation": "(2020) 8 SCC 129",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-03-06",
+        "source_url": "https://api.sci.gov.in/supremecourt/2021/32257/32257_2021_4_1501_42867_Judgement_17-Mar-2023.pdf",
+        "names": [
+          "Indore Development Authority v. Manohar"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "sms-tea-overruled",
+      "case_title": "SMS Tea Estates v. Chandmari Tea Co.",
+      "names": [
+        "SMS Tea Estates"
+      ],
+      "citation": "(2011) 14 SCC 66",
+      "citations": [
+        "(2011) 14 SCC 66"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "An arbitration agreement in an unstamped or under-stamped document is inadmissible until the defect is cured, but it is not void. Stamping is for the arbitral tribunal, not the court at the referral stage.",
+      "by": {
+        "case_title": "In Re: Interplay between Arbitration Agreements under the Arbitration and Conciliation Act, 1996 and the Indian Stamp Act, 1899",
+        "citation": "2023 INSC 1066",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-12-13",
+        "source_url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+        "names": [
+          "Interplay between Arbitration Agreements"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "nn-global-overruled",
+      "case_title": "N.N. Global Mercantile v. Indo Unique Flame (2023)",
+      "names": [
+        "N.N. Global Mercantile v. Indo Unique Flame (2023)",
+        "N.N. Global Mercantile (P) Ltd. v. Indo Unique Flame Ltd. (2023)",
+        "N.N. Global Mercantile Private Limited v. Indo Unique Flame Limited (2023)"
+      ],
+      "citation": "(2023) 7 SCC 1",
+      "citations": [
+        "(2023) 7 SCC 1"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "An arbitration agreement in an unstamped or under-stamped document is inadmissible until the defect is cured, but it is not void. Stamping is for the arbitral tribunal, not the court at the referral stage.",
+      "by": {
+        "case_title": "In Re: Interplay between Arbitration Agreements under the Arbitration and Conciliation Act, 1996 and the Indian Stamp Act, 1899",
+        "citation": "2023 INSC 1066",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-12-13",
+        "source_url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+        "names": [
+          "Interplay between Arbitration Agreements"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "garware-overruled-in-part",
+      "case_title": "Garware Wall Ropes v. Coastal Marine Constructions",
+      "names": [
+        "Garware Wall Ropes"
+      ],
+      "citation": "(2019) 9 SCC 209",
+      "citations": [
+        "(2019) 9 SCC 209"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "An arbitration agreement in an unstamped or under-stamped document is inadmissible until the defect is cured, but it is not void. Stamping is for the arbitral tribunal, not the court at the referral stage. Paragraphs 22 and 29 of Garware were overruled to that extent.",
+      "by": {
+        "case_title": "In Re: Interplay between Arbitration Agreements under the Arbitration and Conciliation Act, 1996 and the Indian Stamp Act, 1899",
+        "citation": "2023 INSC 1066",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-12-13",
+        "source_url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+        "names": [
+          "Interplay between Arbitration Agreements"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "chinnaiah-overruled",
+      "case_title": "E.V. Chinnaiah v. State of Andhra Pradesh",
+      "names": [
+        "E.V. Chinnaiah",
+        "Chinnaiah v. State of Andhra Pradesh"
+      ],
+      "citation": "(2005) 1 SCC 394",
+      "citations": [
+        "(2005) 1 SCC 394"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "A State may sub-classify the Scheduled Castes for reservation.",
+      "by": {
+        "case_title": "State of Punjab v. Davinder Singh",
+        "citation": null,
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2024-08-01",
+        "source_url": "https://api.sci.gov.in/supremecourt/2010/25536/25536_2010_1_1501_54462_Order_01-Aug-2024.pdf",
+        "names": [
+          "State of Punjab v. Davinder Singh"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "narasimha-rao-overruled",
+      "case_title": "P.V. Narasimha Rao v. State (CBI/SPE)",
+      "names": [
+        "P.V. Narasimha Rao v. State"
+      ],
+      "citation": "(1998) 4 SCC 626",
+      "citations": [
+        "(1998) 4 SCC 626"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Articles 105(2) and 194(2) give a legislator no immunity from prosecution for taking a bribe for a vote or speech in the House.",
+      "by": {
+        "case_title": "Sita Soren v. Union of India",
+        "citation": "2024 INSC 161",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2024-03-04",
+        "source_url": "https://api.sci.gov.in/supremecourt/2014/10177/10177_2014_1_1501_51211_Judgement_04-Mar-2024.pdf",
+        "names": [
+          "Sita Soren"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "rosamma-incorrect",
+      "case_title": "Paparambaka Rosamma v. State of Andhra Pradesh",
+      "names": [
+        "Paparambaka Rosamma"
+      ],
+      "citation": "(1999) 7 SCC 695",
+      "citations": [
+        "(1999) 7 SCC 695"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "A dying declaration does not fail only because no doctor certified that the declarant was fit. Other evidence of fitness, such as the magistrate's, can be enough.",
+      "by": {
+        "case_title": "Laxman v. State of Maharashtra",
+        "citation": "(2002) 6 SCC 710",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2002-08-27",
+        "source_url": "https://api.sci.gov.in/jonew/bosir/orderpdf/89572.pdf",
+        "names": [
+          "Laxman v. State of Maharashtra"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "rathinam-incorrect",
+      "case_title": "P. Rathinam v. Union of India",
+      "names": [
+        "P. Rathinam"
+      ],
+      "citation": "(1994) 3 SCC 394",
+      "citations": [
+        "(1994) 3 SCC 394"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "Article 21 does not include a right to die, and section 309 IPC (attempt to commit suicide) was held valid.",
+      "by": {
+        "case_title": "Gian Kaur v. State of Punjab",
+        "citation": "(1996) 2 SCC 648",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "1996-03-21",
+        "source_url": "https://api.sci.gov.in/jonew/judis/15825.pdf",
+        "names": [
+          "Gian Kaur"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "azeez-basha-overruled",
+      "case_title": "S. Azeez Basha v. Union of India",
+      "names": [
+        "Azeez Basha"
+      ],
+      "citation": "(1968) 1 SCR 833",
+      "citations": [
+        "(1968) 1 SCR 833"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "An institution can be a minority institution under Article 30 even if a statute created it or incorporated it as a university. Who established it is a question of fact.",
+      "by": {
+        "case_title": "Aligarh Muslim University v. Naresh Agarwal",
+        "citation": "2024 INSC 856",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2024-11-08",
+        "source_url": "https://api.sci.gov.in/supremecourt/2006/9287/9287_2006_1_1501_57054_Judgement_08-Nov-2024.pdf",
+        "names": [
+          "Aligarh Muslim University v. Naresh Agarwal"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "india-cement-overruled",
+      "case_title": "India Cement Ltd. v. State of Tamil Nadu",
+      "names": [
+        "India Cement Ltd. v. State of Tamil Nadu",
+        "India Cement v. State of Tamil Nadu",
+        "India Cements Ltd. v. State of Tamil Nadu"
+      ],
+      "citation": "(1990) 1 SCC 12",
+      "citations": [
+        "(1990) 1 SCC 12"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Royalty on minerals is not a tax, and the States may tax mineral rights and mineral-bearing land. Overruled to the extent the later judgment states.",
+      "by": {
+        "case_title": "Mineral Area Development Authority v. Steel Authority of India",
+        "citation": "2024 INSC 554",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2024-07-25",
+        "source_url": "https://api.sci.gov.in/supremecourt/1999/9012/9012_1999_1_1501_54138_Judgement_25-Jul-2024.pdf",
+        "names": [
+          "Mineral Area Development Authority"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "synthetics-overruled",
+      "case_title": "Synthetics and Chemicals Ltd. v. State of U.P.",
+      "names": [
+        "Synthetics and Chemicals Ltd. v. State of U.P.",
+        "Synthetics and Chemicals v. State of U.P."
+      ],
+      "citation": "(1990) 1 SCC 109",
+      "citations": [
+        "(1990) 1 SCC 109"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Intoxicating liquor in Entry 8 of the State List covers industrial alcohol, so the States can regulate it. Overruled in terms of the later judgment.",
+      "by": {
+        "case_title": "State of U.P. v. Lalta Prasad Vaish",
+        "citation": "2024 INSC 812",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2024-10-23",
+        "source_url": "https://api.sci.gov.in/supremecourt/2005/12996/12996_2005_1_1501_56796_Judgement_23-Oct-2024.pdf",
+        "names": [
+          "Lalta Prasad Vaish"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "krishna-pillai-confined",
+      "case_title": "Krishna Pillai v. T.A. Rajendran",
+      "names": [
+        "Krishna Pillai v. T.A. Rajendran"
+      ],
+      "citation": "1990 (Supp) SCC 121",
+      "citations": [
+        "1990 (Supp) SCC 121"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Confined to its facts",
+      "point": "Limitation under section 468 CrPC is counted to the date the complaint is filed or the prosecution starts, not to the date the magistrate takes cognizance.",
+      "by": {
+        "case_title": "Sarah Mathew v. Institute of Cardio Vascular Diseases",
+        "citation": "(2014) 2 SCC 62",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2013-11-26",
+        "source_url": "https://api.sci.gov.in/supremecourt/2021/7188/7188_2021_2_1501_34956_Judgement_13-Apr-2022.pdf",
+        "names": [
+          "Sarah Mathew"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "krishna-bhat-incorrect-in-part",
+      "case_title": "Krishna Janardhan Bhat v. Dattatraya G. Hegde",
+      "names": [
+        "Krishna Janardhan Bhat",
+        "Krishna Janardan Bhat"
+      ],
+      "citation": "(2008) 4 SCC 54",
+      "citations": [
+        "(2008) 4 SCC 54"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect in part",
+      "point": "The presumption under section 139 of the Negotiable Instruments Act includes the existence of a legally enforceable debt. The accused can rebut it. The result on the facts was not doubted.",
+      "by": {
+        "case_title": "Rangappa v. Sri Mohan",
+        "citation": "(2010) 11 SCC 441",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2010-05-07",
+        "source_url": "https://api.sci.gov.in/supremecourt/2019/12605/12605_2019_9_1502_17471_Judgement_17-Oct-2019.pdf",
+        "names": [
+          "Rangappa v. Sri Mohan",
+          "Rangappa v. Mohan"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "sadanandan-bhadran-overruled",
+      "case_title": "Sadanandan Bhadran v. Madhavan Sunil Kumar",
+      "names": [
+        "Sadanandan Bhadran"
+      ],
+      "citation": "(1998) 6 SCC 514",
+      "citations": [
+        "(1998) 6 SCC 514",
+        "1998 (1) Suppl. SCR 178"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "A complaint under section 138 of the Negotiable Instruments Act can be based on a second or later dishonour of the same cheque, if the notice and time limits are met.",
+      "by": {
+        "case_title": "MSR Leathers v. S. Palaniappan",
+        "citation": "(2013) 1 SCC 177",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2012-09-26",
+        "source_url": "https://api.sci.gov.in/supremecourt/2015/24361/24361_2015_Judgement_08-Jan-2019.pdf",
+        "names": [
+          "MSR Leathers"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "rajesh-rajbir-not-binding",
+      "case_title": "Rajesh v. Rajbir Singh",
+      "names": [
+        "Rajesh v. Rajbir Singh"
+      ],
+      "citation": "(2013) 9 SCC 54",
+      "citations": [
+        "(2013) 9 SCC 54"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held not binding",
+      "point": "It did not notice the earlier decision in Reshma Kumari. In motor accident claims, use the fixed percentages for future prospects and the fixed conventional sums in Pranay Sethi.",
+      "by": {
+        "case_title": "National Insurance Co. v. Pranay Sethi",
+        "citation": "(2017) 16 SCC 680",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2017-10-31",
+        "source_url": "https://api.sci.gov.in/supremecourt/2013/38980/38980_2013_Judgement_31-Oct-2017.pdf",
+        "names": [
+          "Pranay Sethi"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "raneef-incorrect",
+      "case_title": "State of Kerala v. Raneef",
+      "names": [
+        "State of Kerala v. Raneef"
+      ],
+      "citation": "(2011) 1 SCC 784",
+      "citations": [
+        "(2011) 1 SCC 784"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "Being a member of a banned organisation is itself an offence under section 10(a)(i) of the UAPA. Proof of violence or incitement is not needed for that offence.",
+      "by": {
+        "case_title": "Arup Bhuyan v. State of Assam (three judges, 2023)",
+        "citation": null,
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-03-24",
+        "source_url": "https://api.sci.gov.in/supremecourt/2007/14479/14479_2007_4_1501_43078_Judgement_24-Mar-2023.pdf",
+        "names": []
+      },
+      "verified": false
+    },
+    {
+      "id": "arup-bhuyan-2011-incorrect",
+      "case_title": "Arup Bhuyan v. State of Assam (2011)",
+      "names": [
+        "Arup Bhuyan v. State of Assam (2011)"
+      ],
+      "citation": "(2011) 3 SCC 377",
+      "citations": [
+        "(2011) 3 SCC 377"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "Being a member of a banned organisation is itself an offence under section 10(a)(i) of the UAPA. Proof of violence or incitement is not needed for that offence.",
+      "by": {
+        "case_title": "Arup Bhuyan v. State of Assam (three judges, 2023)",
+        "citation": null,
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-03-24",
+        "source_url": "https://api.sci.gov.in/supremecourt/2007/14479/14479_2007_4_1501_43078_Judgement_24-Mar-2023.pdf",
+        "names": []
+      },
+      "verified": false
+    },
+    {
+      "id": "indra-das-incorrect",
+      "case_title": "Indra Das v. State of Assam",
+      "names": [
+        "Indra Das v. State of Assam"
+      ],
+      "citation": "(2011) 3 SCC 380",
+      "citations": [
+        "(2011) 3 SCC 380"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Held incorrect",
+      "point": "Being a member of a banned organisation is itself an offence under section 10(a)(i) of the UAPA. Proof of violence or incitement is not needed for that offence.",
+      "by": {
+        "case_title": "Arup Bhuyan v. State of Assam (three judges, 2023)",
+        "citation": null,
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-03-24",
+        "source_url": "https://api.sci.gov.in/supremecourt/2007/14479/14479_2007_4_1501_43078_Judgement_24-Mar-2023.pdf",
+        "names": []
+      },
+      "verified": false
+    },
+    {
+      "id": "rustam-per-incuriam",
+      "case_title": "State of M.P. v. Rustam",
+      "names": [
+        "State of M.P. v. Rustam",
+        "State of Madhya Pradesh v. Rustam"
+      ],
+      "citation": "1995 Supp (3) SCC 221",
+      "citations": [
+        "1995 Supp (3) SCC 221"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Per incuriam",
+      "point": "The day of remand is counted in the 60 or 90 days for default bail under section 167(2) CrPC. Later cases that left it out by following Rustam are affected too.",
+      "by": {
+        "case_title": "Enforcement Directorate v. Kapil Wadhawan",
+        "citation": "2023 INSC 723",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2023-03-27",
+        "source_url": "https://api.sci.gov.in/supremecourt/2020/17613/17613_2020_16_1501_43163_Order_27-Mar-2023.pdf",
+        "names": [
+          "Kapil Wadhawan"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "himangni-overruled",
+      "case_title": "Himangni Enterprises v. Kamaljeet Singh Ahluwalia",
+      "names": [
+        "Himangni Enterprises"
+      ],
+      "citation": "(2017) 10 SCC 706",
+      "citations": [
+        "(2017) 10 SCC 706"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled",
+      "point": "Landlord and tenant disputes under the Transfer of Property Act can go to arbitration. Disputes that a rent-control law gives to a special court cannot.",
+      "by": {
+        "case_title": "Vidya Drolia v. Durga Trading Corporation",
+        "citation": "(2021) 2 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2020-12-14",
+        "source_url": "https://api.sci.gov.in/supremecourt/2018/26779/26779_2018_32_1501_25180_Judgement_14-Dec-2020.pdf",
+        "names": [
+          "Vidya Drolia"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "bhatia-overruled-prospectively",
+      "case_title": "Bhatia International v. Bulk Trading S.A.",
+      "names": [
+        "Bhatia International v. Bulk Trading"
+      ],
+      "citation": "(2002) 4 SCC 105",
+      "citations": [
+        "(2002) 4 SCC 105"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled for the future only",
+      "point": "Part I of the Arbitration Act does not apply to arbitrations seated outside India. The change applies only to arbitration agreements made after 6 September 2012, so older agreements are still governed by the earlier rule.",
+      "by": {
+        "case_title": "Bharat Aluminium Co. v. Kaiser Aluminium Technical Services",
+        "citation": "(2012) 9 SCC 552",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2012-09-06",
+        "source_url": "https://api.sci.gov.in/jonew/judis/39545.pdf",
+        "names": [
+          "Bharat Aluminium"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "venture-global-overruled-prospectively",
+      "case_title": "Venture Global Engineering v. Satyam Computer Services (2008)",
+      "names": [
+        "Venture Global Engineering v. Satyam Computer Services (2008)",
+        "Venture Global Engineering v. Satyam Computer Services Ltd. (2008)"
+      ],
+      "citation": "(2008) 4 SCC 190",
+      "citations": [
+        "(2008) 4 SCC 190"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled for the future only",
+      "point": "Part I of the Arbitration Act does not apply to arbitrations seated outside India. The change applies only to arbitration agreements made after 6 September 2012, so older agreements are still governed by the earlier rule.",
+      "by": {
+        "case_title": "Bharat Aluminium Co. v. Kaiser Aluminium Technical Services",
+        "citation": "(2012) 9 SCC 552",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2012-09-06",
+        "source_url": "https://api.sci.gov.in/jonew/judis/39545.pdf",
+        "names": [
+          "Bharat Aluminium"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "bhullar-per-incuriam",
+      "case_title": "Devender Pal Singh Bhullar v. State (NCT of Delhi) (2013)",
+      "names": [
+        "Devender Pal Singh Bhullar v. State (NCT of Delhi) (2013)",
+        "Devender Pal Singh Bhullar v. State of NCT of Delhi (2013)"
+      ],
+      "citation": "(2013) 6 SCC 195",
+      "citations": [
+        "(2013) 6 SCC 195"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Per incuriam",
+      "point": "Long, unexplained delay in deciding a mercy petition is a ground to commute a death sentence in every case, including TADA cases.",
+      "by": {
+        "case_title": "Shatrughan Chauhan v. Union of India",
+        "citation": "(2014) 3 SCC 1",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2014-01-21",
+        "source_url": "https://api.sci.gov.in/jonew/judis/41363.pdf",
+        "names": [
+          "Shatrughan Chauhan"
+        ],
+        "source_is_quote": true
+      },
+      "verified": false
+    },
+    {
+      "id": "vanashakti-2025-recalled",
+      "case_title": "Vanashakti v. Union of India (2025)",
+      "names": [
+        "Vanashakti v. Union of India (2025)",
+        "Vanashakti v. Union of India, 2025 INSC"
+      ],
+      "citation": "2025 INSC 718",
+      "citations": [
+        "2025 INSC 718"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Recalled",
+      "point": "The May 2025 ruling against environmental clearance granted after a project starts was recalled by a 2:1 majority. The matter was decided afresh on 29 July 2026 (2026 INSC 761); rely on that judgment.",
+      "by": {
+        "case_title": "CREDAI v. Vanashakti",
+        "citation": "2025 INSC 1326",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2025-11-18",
+        "source_url": "https://api.sci.gov.in/supremecourt/2025/41929/41929_2025_1_1501_66095_Judgement_18-Nov-2025.pdf",
+        "names": [
+          "2026 INSC 761",
+          "CREDAI v. Vanashakti"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "pahwa-overruled-in-part",
+      "case_title": "Pahwa Plastics v. Dastak NGO",
+      "names": [
+        "Pahwa Plastics"
+      ],
+      "citation": "(2023) 12 SCC 774",
+      "citations": [
+        "(2023) 12 SCC 774"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "The 2021 office memorandum allowing environmental clearance after a project starts is not valid; it was quashed for the future. Overruled so far as it treated the memorandum as valid.",
+      "by": {
+        "case_title": "Vanashakti v. Union of India (2026)",
+        "citation": "2026 INSC 761",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2026-07-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2023/50009/50009_2023_1_1501_72722_Judgement_29-Jul-2026.pdf",
+        "names": []
+      },
+      "verified": false
+    },
+    {
+      "id": "d-swamy-overruled-in-part",
+      "case_title": "D. Swamy v. Karnataka State Pollution Control Board",
+      "names": [
+        "D. Swamy v. Karnataka State Pollution Control Board"
+      ],
+      "citation": "(2023) 20 SCC 469",
+      "citations": [
+        "(2023) 20 SCC 469"
+      ],
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "effect": "Overruled in part",
+      "point": "The 2021 office memorandum allowing environmental clearance after a project starts is not valid; it was quashed for the future. Overruled so far as it treated the memorandum as valid.",
+      "by": {
+        "case_title": "Vanashakti v. Union of India (2026)",
+        "citation": "2026 INSC 761",
+        "court": "Supreme Court of India",
+        "court_level": "SC",
+        "state": null,
+        "date": "2026-07-29",
+        "source_url": "https://api.sci.gov.in/supremecourt/2023/50009/50009_2023_1_1501_72722_Judgement_29-Jul-2026.pdf",
+        "names": []
+      },
+      "verified": false
+    }
+  ]
+}

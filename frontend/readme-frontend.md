@@ -22,15 +22,22 @@ npm run build   # writes dist/, which FastAPI serves at / (one container in prod
 | `ScannerView` (Case File Updater) | Upload hero (drag-and-drop + 4 static sample cards) → KPI strip, case-facts bar, filterable citation table, Needs-review notice with new-code preview, diff-style redline cards (Accept edit / Keep original), sticky export bar; on desktop a sticky Law Diff inspector beside the table (`lg:grid-cols-12`), on small screens the drawer |
 | `PipelineTrace` | Collapsible per-scan trace: model, `lookup_section` calls, data source, status, tokens, latency |
 | `LawDiffDrawer` | `LawDiffPanel` (old vs new provision, key change, source link, plain-English analysis) used inline as the desktop inspector, and the modal drawer for small screens (focus moves in, Esc closes, focus returns) |
-| `ComparatorView` | Row-by-row Bihar vs UP matrix (dry / wet state headers, sourced rows and links) + direction switcher with one drafting note per direction |
 | `PrecedentView` | Precedent Impact tab: precedent chain timeline, apply-order control, petition-update diff cards (accept/reject), next-hearing argument cards, real-world confirmation, export |
+| `AuthorityChecks` | Cited judgments that were overruled, stayed or changed, and the citations the app has no record of |
+| `LookupView` | Look up the law: what a section said on a date; is a judgment still good law |
+| `WatchView` | Watched cases and their alerts; `WatchThisCase` is the form under a scan |
+| `ReviewView` | Law records to sign off (lawyer and admin accounts), riskiest first |
+| `SignInDialog` | Sign-in; the action that needed it runs straight after |
 | `HowItWorks` | Pipeline steps and the Google service behind each one |
-| `StatusChip` | Citation status as icon + text |
+| `StatusChip` | Citation status as icon + text; `CourtChip` adds what a court did to the section |
+| `Timeline` | Section history in the Law Diff panel: dated legislation and court events, with source and sign-off state |
 | `Icon` | Inline SVG icons (no icon font): Unicode symbols render as empty boxes on some systems, so never use them for UI icons |
 
 Downloads use the file name the server sets (`report_filename()` in `backend/app/export_docx.py`: report type, source document, date and time in IST), saved by `saveFile()` in `src/api.js`.
 
-`src/api.js` is the only place that calls the backend; errors surface as `Error(detail)` from the API's JSON.
+The footer reads `/api/health` and shows whether Gemini is live, paused for today (daily budget used up) or off.
+
+`src/session.js` keeps the sign-in token for the browser tab only. `src/api.js` is the only place that calls the backend; errors surface as `Error(detail)` from the API's JSON.
 
 ## Accessibility rules
 

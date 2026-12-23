@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 
-// Plans shown for the product's commercial model. No payment, no login: early access is by request.
+// Plans shown for the product's commercial model. Nothing is charged here: early access is by request.
 const PLANS = [
   {
     name: "Solo Advocate",
     price: "Free",
     sub: "then ₹999 / month for Pro",
-    points: ["Free: up to 5 case audits a month, Law Diff, Jurisdiction Comparator",
-      "Pro: unlimited Case File Updater scans, Precedent Impact alerts, .docx redline reports"],
+    points: ["Free: up to 20 documents a day, Law Diff",
+      "Pro: higher daily limits, Precedent Impact alerts, .docx redline reports"],
   },
   {
     name: "Chambers & Law Firms",
@@ -77,7 +77,7 @@ export default function PricingModal({ open, onClose, onStartFree }) {
         </ul>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button onClick={onStartFree} className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-            Start free: no sign-up<Icon name="arrowRight" />
+            Try the samples: no sign-up<Icon name="arrowRight" />
           </button>
           <button onClick={() => setRequested(true)} className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ring-1 ring-gray-300 hover:bg-white">
             <Icon name="briefcase" />Request early access for your firm

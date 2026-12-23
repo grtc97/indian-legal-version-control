@@ -8,6 +8,10 @@ description: Use when changing the Applicability Engine, the redline prompts, or
 ## Rules the engine must follow (backend/app/applicability.py)
 - Transition date: **1 July 2024**.
 - **Substantive (IPC→BNS):** the offence date decides. Offence before 1 July 2024 → IPC still applies, even if the FIR or filing is later (Art. 20(1); Allahabad HC). Never suggest swapping IPC for BNS for such offences.
+- **Offence across 1 July 2024** (a range, a continuing offence or several incidents; `offence_date` = earliest,
+  `offence_end_date` = latest) → **Needs review** for IPC and BNS citations. Never decide it on the first date alone.
+  Exception: when the document ties **every** incident to its own section, each penal charge follows its own date (a citation's
+  `offence_date`). Gemini proposes the ties; `confirm_charge_dates` drops any the text does not bear out. Unclear → Needs review.
 - **Procedural (CrPC→BNSS), BNSS s.531(2)(a):**
   - filed before 1 July 2024 → CrPC continues;
   - FIR pending before 1 July 2024 + fresh application after → **Needs review** (High Courts differ; show the binding High Court for the state);
@@ -16,7 +20,16 @@ description: Use when changing the Applicability Engine, the redline prompts, or
   (offence date for BNS; FIR or filing date for BNSS/BSA) is missing, and a procedural citation with neither FIR
   nor offence date.
 - A new-code citation for facts before 1 July 2024 → **Needs review** (the old code may still apply).
+- A BNS/BNSS/BSA section that is not in the data → **Needs review**, never Valid: it may not exist or not be in force.
 - Gemini explains and drafts; it never overrides an engine decision.
+
+After the text in force is decided, `assess_citation` applies the section's other events in this order:
+- **Amendments and ordinances:** the version in force on the deciding date; offence dates on both sides → Needs review.
+- **State changes:** only for a case in that state. Unverified, contested or state not found → Needs review.
+- **Court events:** reach back to the beginning unless the court limited them (`from_judgment`). The Supreme Court and the
+  case's own High Court bind; another High Court's strike-down or stay → Needs review. Unverified → Needs review.
+  They are ignored once the cited text has been replaced for these facts (e.g. IPC 377 for an offence after 1 July 2024).
+- **Lighter new penalty:** a note only; it never changes the status.
 
 ## Redline rules
 - Gemini must call `lookup_section` for every provision before drafting.
@@ -31,6 +44,12 @@ description: Use when changing the Applicability Engine, the redline prompts, or
   sentence shapes with real Gemini-extracted context, not only the regex fallback's short context.
 - `_S531_SPLIT` in `applicability.py` quotes which High Courts held what. It is legal content: change it only from a
   verified source and keep the binding/persuasive distinction.
+
+## Judgments that are no longer good law (data/treatments.json)
+- Add a record only after reading the operative words in the later court's own judgment. State exactly what was overruled: most
+  are "in part". Leave `verified` false; a lawyer signs it off in the Review screen.
+- `names` must be distinctive (`Salauddin Abdulsamad`); for common names use the full title (`Rajesh Sharma v. State of U.P.`).
+- Never tell the user a judgment is good law. Finding no record means only that LexDiff has no record.
 
 ## Required tests (backend/tests)
 - `test_one_date_changes_the_answer` (case1 vs case1b) must pass.

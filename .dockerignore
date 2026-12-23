@@ -3,6 +3,8 @@
 **/__pycache__
 **/.pytest_cache
 .cache
+.store
+.store-live
 .git
 .env
 documentation.md

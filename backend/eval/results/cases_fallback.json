@@ -1,0 +1,723 @@
+{
+  "mode": "fallback",
+  "run_at": "2026-12-23T16:59:16+00:00",
+  "documents": {
+    "items": 78,
+    "citations": 190,
+    "exact": 184,
+    "cautious": 6,
+    "wrong": 0,
+    "facts_correct": 390,
+    "facts": 390
+  },
+  "held_out": {
+    "items": 39,
+    "citations": 95,
+    "exact": 14,
+    "cautious": 81,
+    "wrong": 0,
+    "facts_correct": 118,
+    "facts": 195
+  },
+  "rulings": {
+    "items": 11,
+    "citations": 26,
+    "exact": 17,
+    "cautious": 9,
+    "wrong": 0
+  },
+  "problems": [
+    {
+      "id": "cheating-before",
+      "style": "formal",
+      "grades": {
+        "IPC 420": "exact",
+        "IPC 406": "exact",
+        "CrPC 438": "cautious"
+      },
+      "wrong_facts": [],
+      "facts": 5
+    },
+    {
+      "id": "cheating-before",
+      "style": "short",
+      "grades": {
+        "IPC 420": "exact",
+        "IPC 406": "exact",
+        "CrPC 438": "cautious"
+      },
+      "wrong_facts": [],
+      "facts": 5
+    },
+    {
+      "id": "dacoity-before",
+      "style": "narrative",
+      "grades": {
+        "IPC 395": "exact",
+        "IPC 412": "cautious",
+        "CrPC 439": "exact"
+      },
+      "wrong_facts": [],
+      "facts": 5
+    },
+    {
+      "id": "dacoity-before",
+      "style": "formal",
+      "grades": {
+        "IPC 395": "exact",
+        "IPC 412": "cautious",
+        "CrPC 439": "exact"
+      },
+      "wrong_facts": [],
+      "facts": 5
+    },
+    {
+      "id": "sedition-on-hold",
+      "style": "short",
+      "grades": {
+        "IPC 124A": "exact",
+        "IPC 505(2)": "cautious"
+      },
+      "wrong_facts": [],
+      "facts": 5
+    },
+    {
+      "id": "sedition-on-hold",
+      "style": "narrative",
+      "grades": {
+        "IPC 124A": "exact",
+        "IPC 505(2)": "cautious"
+      },
+      "wrong_facts": [],
+      "facts": 5
+    },
+    {
+      "id": "theft-after",
+      "style": "petition",
+      "grades": {
+        "IPC 379": "cautious",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "murder-after",
+      "style": "petition",
+      "grades": {
+        "IPC 302": "cautious",
+        "IPC 34": "cautious",
+        "CrPC 173": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-09-02, got none",
+        "filing_date: wanted 2025-01-15, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "assault-after",
+      "style": "petition",
+      "grades": {
+        "IPC 323": "cautious",
+        "IPC 504": "cautious",
+        "CrPC 482": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-11-05, got none",
+        "filing_date: wanted 2024-12-01, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "modesty-after",
+      "style": "petition",
+      "grades": {
+        "IPC 354": "cautious",
+        "IPC 354D": "cautious",
+        "CrPC 438": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2025-02-10, got none",
+        "filing_date: wanted 2025-03-05, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "dowry-after",
+      "style": "petition",
+      "grades": {
+        "IPC 304B": "cautious",
+        "IPC 498A": "cautious",
+        "IEA 113B": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-10-01, got none",
+        "filing_date: wanted 2025-02-20, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "negligence-after",
+      "style": "petition",
+      "grades": {
+        "IPC 304A": "cautious",
+        "IPC 279": "cautious",
+        "CrPC 436": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-12-24, got none",
+        "filing_date: wanted 2025-01-30, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "extortion-after",
+      "style": "petition",
+      "grades": {
+        "IPC 384": "cautious",
+        "IPC 387": "cautious",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2025-01-09, got none",
+        "filing_date: wanted 2025-02-18, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "forgery-after",
+      "style": "petition",
+      "grades": {
+        "IPC 467": "cautious",
+        "IPC 471": "cautious",
+        "CrPC 239": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-07-15, got none",
+        "filing_date: wanted 2024-11-11, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "defamation-after",
+      "style": "petition",
+      "grades": {
+        "IPC 500": "cautious",
+        "CrPC 200": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-05, got none",
+        "filing_date: wanted 2024-10-21, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "riot-after",
+      "style": "petition",
+      "grades": {
+        "IPC 147": "cautious",
+        "IPC 149": "cautious",
+        "CrPC 437": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-07-31, got none",
+        "filing_date: wanted 2024-08-29, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "trespass-after",
+      "style": "petition",
+      "grades": {
+        "IPC 448": "cautious",
+        "IPC 427": "cautious",
+        "CrPC 482": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2025-03-14, got none",
+        "filing_date: wanted 2025-04-02, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "evidence-after",
+      "style": "petition",
+      "grades": {
+        "IEA 65B": "cautious",
+        "CrPC 311": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2025-06-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "cheating-before",
+      "style": "petition",
+      "grades": {
+        "IPC 420": "cautious",
+        "IPC 406": "cautious",
+        "CrPC 438": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2022-04-11, got none",
+        "filing_date: wanted 2024-03-18, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "murder-before",
+      "style": "petition",
+      "grades": {
+        "IPC 302": "cautious",
+        "IPC 201": "cautious",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2019-01-20, got none",
+        "filing_date: wanted 2023-07-07, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "dacoity-before",
+      "style": "petition",
+      "grades": {
+        "IPC 395": "cautious",
+        "IPC 412": "cautious",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2021-06-06, got none",
+        "filing_date: wanted 2022-02-14, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "trial-evidence-before",
+      "style": "petition",
+      "grades": {
+        "IEA 65B": "cautious",
+        "CrPC 313": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2020-02-02, got none",
+        "filing_date: wanted 2024-01-22, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "old-offence-new-fir",
+      "style": "petition",
+      "grades": {
+        "IPC 420": "cautious",
+        "IPC 120B": "cautious",
+        "CrPC 439": "cautious",
+        "CrPC 41A": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2023-10-10, got none",
+        "filing_date: wanted 2024-09-05, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "cruelty-old-offence",
+      "style": "petition",
+      "grades": {
+        "IPC 498A": "cautious",
+        "IPC 406": "cautious",
+        "CrPC 482": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2021-03-03, got none",
+        "filing_date: wanted 2024-08-30, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "eve-of-change",
+      "style": "petition",
+      "grades": {
+        "IPC 323": "cautious",
+        "IPC 341": "cautious",
+        "CrPC 438": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-06-30, got none",
+        "filing_date: wanted 2024-07-25, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "rape-old-offence",
+      "style": "petition",
+      "grades": {
+        "IPC 376(2)(n)": "cautious",
+        "IPC 506": "cautious",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2023-05-05, got none",
+        "filing_date: wanted 2024-08-01, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "first-day",
+      "style": "petition",
+      "grades": {
+        "IPC 324": "cautious",
+        "CrPC 154": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-07-01, got none",
+        "filing_date: wanted 2024-07-20, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "pending-fir-bail",
+      "style": "petition",
+      "grades": {
+        "IPC 420": "cautious",
+        "CrPC 438": "exact"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2023-11-02, got none",
+        "filing_date: wanted 2024-08-14, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "pending-fir-quash",
+      "style": "petition",
+      "grades": {
+        "IPC 498A": "cautious",
+        "CrPC 482": "exact"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2022-08-08, got none",
+        "filing_date: wanted 2024-09-12, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "straddling-offence",
+      "style": "petition",
+      "grades": {
+        "IPC 420": "exact",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-05-03, got none",
+        "offence_end_date: wanted 2024-08-20, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "no-offence-date",
+      "style": "petition",
+      "grades": {
+        "IPC 406": "exact",
+        "CrPC 439": "cautious"
+      },
+      "wrong_facts": [
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "no-filing-date",
+      "style": "petition",
+      "grades": {
+        "IPC 379": "cautious",
+        "CrPC 482": "exact"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "new-code-right",
+      "style": "petition",
+      "grades": {
+        "BNS 303(2)": "cautious",
+        "BNSS 483": "exact",
+        "BNS 318(4)": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "new-code-too-early",
+      "style": "petition",
+      "grades": {
+        "BNS 318(4)": "exact"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2023-10-10, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "invented-section",
+      "style": "petition",
+      "grades": {
+        "BNS 999": "exact",
+        "BNS 303(2)": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "not-in-force",
+      "style": "petition",
+      "grades": {
+        "BNS 106(2)": "exact",
+        "BNS 281": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2025-01-02, got none",
+        "filing_date: wanted 2025-01-20, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "struck-down",
+      "style": "petition",
+      "grades": {
+        "IT Act 66A": "exact",
+        "IPC 509": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2014-03-01, got none",
+        "filing_date: wanted 2016-01-11, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "read-down",
+      "style": "petition",
+      "grades": {
+        "IPC 377": "exact"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2017-03-01, got none",
+        "filing_date: wanted 2019-02-02, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "377-after-repeal",
+      "style": "petition",
+      "grades": {
+        "IPC 377": "cautious",
+        "IPC 506": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "struck-down-1983",
+      "style": "petition",
+      "grades": {
+        "IPC 303": "exact",
+        "IPC 302": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 1980-02-01, got none",
+        "filing_date: wanted 1984-01-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "sedition-on-hold",
+      "style": "petition",
+      "grades": {
+        "IPC 124A": "exact",
+        "IPC 505(2)": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2020-02-10, got none",
+        "filing_date: wanted 2023-03-01, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "dropped-sections",
+      "style": "petition",
+      "grades": {
+        "IPC 124A": "cautious",
+        "IPC 309": "cautious",
+        "IPC 497": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "mh-anticipatory-bail",
+      "style": "petition",
+      "grades": {
+        "CrPC 438": "cautious",
+        "IPC 303": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "up-anticipatory-bail",
+      "style": "petition",
+      "grades": {
+        "CrPC 438": "exact",
+        "IPC 379": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    },
+    {
+      "id": "up-regular-bail",
+      "style": "petition",
+      "grades": {
+        "CrPC 439": "cautious",
+        "IPC 411": "cautious"
+      },
+      "wrong_facts": [
+        "offence_date: wanted 2024-08-18, got none",
+        "filing_date: wanted 2024-10-10, got none"
+      ],
+      "facts": 5
+    }
+  ],
+  "ruling_results": [
+    {
+      "id": "bom-chowgule",
+      "case": "Chowgule & Co. Pvt. Ltd. v. State of Goa",
+      "court": "Bombay High Court (Goa)",
+      "grades": {
+        "CrPC 438": "cautious"
+      }
+    },
+    {
+      "id": "ph-arshdeep",
+      "case": "CRM-M-42328-2024",
+      "court": "Punjab & Haryana High Court",
+      "grades": {
+        "CrPC 438": "exact",
+        "BNS 108": "exact"
+      }
+    },
+    {
+      "id": "ph-abhishek",
+      "case": "CRM-M-31808-2024",
+      "court": "Punjab & Haryana High Court",
+      "grades": {
+        "CrPC 482": "cautious"
+      }
+    },
+    {
+      "id": "kar-200913",
+      "case": "Crl.P. 200913 of 2024",
+      "court": "Karnataka High Court (Kalaburagi)",
+      "grades": {
+        "IPC 420": "exact",
+        "IPC 506": "exact",
+        "IPC 323": "exact",
+        "CrPC 154": "exact",
+        "CrPC 482": "exact"
+      }
+    },
+    {
+      "id": "gau-ref-1",
+      "case": "Crl.Ref. 1 of 2024 (Division Bench)",
+      "court": "Gauhati High Court",
+      "grades": {
+        "CrPC 438": "cautious",
+        "CrPC 439": "cautious",
+        "CrPC 482": "cautious"
+      }
+    },
+    {
+      "id": "raj-5522",
+      "case": "S.B. Crl. Misc. 5522 of 2024",
+      "court": "Rajasthan High Court (Jodhpur)",
+      "grades": {
+        "IPC 420": "exact",
+        "IPC 406": "exact",
+        "IPC 467": "exact",
+        "IPC 468": "exact",
+        "IPC 471": "exact",
+        "IPC 120B": "exact",
+        "CrPC 154": "exact"
+      }
+    },
+    {
+      "id": "raj-4285",
+      "case": "S.B. Crl. Misc. 4285 of 2024 (Krishan Joshi)",
+      "court": "Rajasthan High Court",
+      "grades": {
+        "CrPC 482": "cautious"
+      }
+    },
+    {
+      "id": "del-2399",
+      "case": "Bail Appln. 2399 of 2024",
+      "court": "Delhi High Court",
+      "grades": {
+        "CrPC 438": "cautious"
+      }
+    },
+    {
+      "id": "del-826",
+      "case": "2024 LiveLaw (Del) 826",
+      "court": "Delhi High Court",
+      "grades": {
+        "CrPC 482": "cautious"
+      }
+    },
+    {
+      "id": "all-12287",
+      "case": "Crl. Misc. W.P. 12287 of 2024 (Deepu, Division Bench)",
+      "court": "Allahabad High Court",
+      "grades": {
+        "IPC 420": "exact",
+        "CrPC 154": "exact",
+        "CrPC 482": "exact"
+      }
+    },
+    {
+      "id": "ker-1186",
+      "case": "Crl.A. 1186 of 2024",
+      "court": "Kerala High Court",
+      "grades": {
+        "CrPC 374": "cautious"
+      }
+    }
+  ]
+}

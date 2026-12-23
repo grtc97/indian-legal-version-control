@@ -127,3 +127,46 @@ def test_procedural_without_fir_or_offence_date_needs_review(index):
 def test_unmapped_new_code_section_before_july_needs_review(index):
     a = assess_citation("BNSS", "999", case(**CASE1), index)
     assert a.status == Status.NEEDS_REVIEW
+
+
+# --- offences that run across 1 July 2024 are never decided on the first date alone ---
+
+@pytest.mark.parametrize("section", ["420", "377"])
+@pytest.mark.parametrize("end", [date(2024, 7, 1), date(2024, 8, 20)])
+def test_offence_across_the_transition_needs_review(index, section, end):
+    a = assess_citation("IPC", section, case(offence_date=date(2024, 5, 3), offence_end_date=end), index)
+    assert a.status == Status.NEEDS_REVIEW
+    assert "2024-05-03" in a.reason and end.isoformat() in a.reason
+
+
+def test_bns_cited_for_offence_across_the_transition_needs_review(index):
+    a = assess_citation("BNS", "318(4)", case(offence_date=date(2024, 5, 3), offence_end_date=date(2024, 8, 20)), index)
+    assert a.status == Status.NEEDS_REVIEW
+    assert "2024-08-20" in a.reason
+
+
+def test_offence_dates_in_the_wrong_order_still_need_review(index):
+    a = assess_citation("IPC", "420", case(offence_date=date(2024, 8, 20), offence_end_date=date(2024, 5, 3)), index)
+    assert a.status == Status.NEEDS_REVIEW
+
+
+@pytest.mark.parametrize("start, end, status", [
+    (date(2024, 5, 3), date(2024, 6, 30), Status.OLD_LAW_APPLIES),  # wholly before
+    (date(2024, 7, 1), date(2024, 8, 20), Status.RENUMBERED),       # wholly on or after
+])
+def test_offence_range_on_one_side_is_decided(index, start, end, status):
+    assert assess_citation("IPC", "420", case(offence_date=start, offence_end_date=end), index).status == status
+
+
+# --- being in a code that is in force does not make a section real: unknown sections are never "Valid" ---
+
+@pytest.mark.parametrize("act, section", [("BNS", "999"), ("BNSS", "999"), ("BSA", "999")])
+def test_unknown_new_code_section_needs_review(index, act, section):
+    a = assess_citation(act, section, case(**CASE2), index)
+    assert a.status == Status.NEEDS_REVIEW
+    assert "not in LexDiff" in a.reason
+
+
+@pytest.mark.parametrize("act, section", [("BNS", "303(2)"), ("BNSS", "528"), ("BSA", "63")])
+def test_known_new_code_section_stays_valid(index, act, section):
+    assert assess_citation(act, section, case(**CASE2), index).status == Status.VALID

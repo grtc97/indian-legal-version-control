@@ -21,6 +21,8 @@ class Status(str, Enum):
     RENUMBERED = "Renumbered"
     CHANGED = "Changed"
     REPEALED = "Repealed / no equivalent"
+    STRUCK_DOWN = "Struck down"
+    NOT_IN_FORCE = "Not in force"
     OLD_LAW_APPLIES = "Old law still applies"
     NEEDS_REVIEW = "Needs review"
 
@@ -31,13 +33,17 @@ class ExtractedCitation(BaseModel):
     act: str = Field(description="Act exactly as cited, e.g. 'Indian Penal Code, 1860' or 'CrPC'")
     section: str = Field(description="Section/article/rule as cited, e.g. '420', '41A', 'Article 226'")
     context: str = Field(description="The sentence in the document where it is cited")
+    offence_date: date | None = Field(None, description="Only if the document has several incidents and ties this section to some of "
+                                                        "them: the earliest date of those incidents. Otherwise null")
+    offence_end_date: date | None = Field(None, description="The latest of those dates if there is more than one; otherwise null")
 
 
 class ExtractedCase(BaseModel):
     document_type: str | None = Field(None, description="e.g. anticipatory bail application, quashing petition, writ petition")
     court: str | None = None
     state: str | None = Field(None, description="Indian state of the court/police station, e.g. Maharashtra")
-    offence_date: date | None = Field(None, description="Date the alleged offence/event occurred (start date if a range)")
+    offence_date: date | None = Field(None, description="Date of the alleged offence/event (earliest, if a range or several)")
+    offence_end_date: date | None = Field(None, description="Latest offence date, if a range or several; null for a single day")
     fir_date: date | None = Field(None, description="Date the FIR was registered, if any")
     filing_date: date | None = Field(None, description="Date this document/application was filed or signed")
     case_stage: str | None = Field(None, description="e.g. pre-arrest, investigation, trial, appeal, writ")
@@ -57,6 +63,12 @@ class Assessment(BaseModel):
     key_delta: str | None = None
     sources: list[str] = Field(default_factory=list)
     binding_note: str | None = None
+    court_label: str | None = Field(None, description="Struck down | Stayed | Read down: what a court did to this section")
+    court_note: str | None = Field(None, description="The ruling, its weight here, and whether it is lawyer-verified")
+    state_note: str | None = Field(None, description="How the case's state has changed this section for itself")
+    benefit_note: str | None = Field(None, description="Set when the newer law may be lighter for the accused")
+    offence_date: date | None = Field(None, description="Set when the document ties this charge to its own incident")
+    offence_end_date: date | None = None
 
 
 class Redline(BaseModel):
@@ -174,6 +186,33 @@ class PrecedentImpact(BaseModel):
     cached: bool = False
 
 
+class AuthorityCheck(BaseModel):
+    """A judgment that a later court has overruled, stayed or changed."""
+    id: str
+    case_title: str
+    citation: str | None = None
+    court: str
+    effect: str = Field(description="What the later court did, e.g. Overruled, Held incorrect, Per incuriam, Recalled, Modified, Stayed")
+    point: str
+    by_title: str
+    by_citation: str | None = None
+    by_court: str
+    by_date: date
+    source_url: str | None = None
+    source_is_quote: bool = Field(False, description="source_url is a still later judgment that quotes the ruling")
+    weight: str = Field(description="How far the later ruling binds the courts of the case's state")
+    name_only: bool = Field(False, description="Matched by name, not by citation: it could be a different case")
+    decided_after_document: bool = False
+    later_case_cited: bool = Field(False, description="The document also cites the later ruling, so it may already deal with this")
+    verified: bool = False
+
+
+class AuthorityReport(BaseModel):
+    warnings: list[AuthorityCheck] = Field(default_factory=list)
+    unchecked: list[str] = Field(default_factory=list, description="Reported citations with no record here: not a sign they are good law")
+    records: int = Field(0, description="How many overruled, stayed or changed judgments LexDiff knows")
+
+
 class AnalysisResult(BaseModel):
     case: ExtractedCase
     assessments: list[Assessment]
@@ -188,4 +227,5 @@ class AnalysisResult(BaseModel):
                     "A preview for the lawyer's decision, never an automatic change")
     precedent_alerts: list[PrecedentMatch] = Field(
         default_factory=list, description="Binding higher-court orders the document does not yet reflect (deterministic)")
+    authorities: AuthorityReport = Field(default_factory=AuthorityReport, description="Are the cited judgments still good law?")
     cached: bool = False

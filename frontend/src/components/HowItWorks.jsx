@@ -1,11 +1,11 @@
 const STEPS = [
   ["Upload or pick a sample", "PDF read natively by Gemini; DOCX converted to text", "Cloud Run (asia-south1)"],
   ["Extract facts and citations", "Structured output with a strict schema: sections, offence / FIR / filing dates, state, stage", "Gemini Flash"],
-  ["Decide which law applies", "Deterministic rules: 1 July 2024 transition, BNSS s.531, binding High Court per state", "Applicability Engine (Python, unit-tested)"],
+  ["Decide which law applies", "Deterministic rules read each section's timeline: new and amended Acts, state amendments, and court rulings that struck it down or read it down", "Applicability Engine (Python, unit-tested)"],
   ["Look up the law", "Gemini calls the lookup_section tool to fetch verified provision data", "Gemini function calling + BigQuery"],
   ["Draft redlines", "One batched call for all citations; keeps the lawyer's sentence, changes only what the law requires", "Gemini + fallback model chain"],
   ["Verify", "Any section not in the verified data is flagged; engine decisions cannot be overridden", "Verifier"],
-  ["Lawyer decides", "Accept or reject each change; export a .docx redline report with a Needs Lawyer Review section", "LexDiff UI"],
+  ["Lawyer decides", "Accept or reject each change; export a .docx redline report, or your own Word file with tracked changes", "LexDiff UI"],
   ["See what ran", "Every scan shows a Pipeline Trace: model ID, lookup_section calls, BigQuery vs CSV, verifier result, latency", "Audit trace"],
 ];
 
@@ -28,14 +28,20 @@ export default function HowItWorks() {
           ))}
         </ol>
       </section>
-      <section className="grid gap-4 md:grid-cols-2" aria-label="Other modules">
+      <section className="grid gap-4" aria-label="Other modules">
         {[
           ["Precedent Impact (higher-court radar)",
             "Deterministic matcher for binding force (Supreme Court under Art. 141; same-state High Court binding, other High Courts persuasive) → Gemini function calling with lookup_judgment() → programmatic citation verifier → petition redlines and a next-hearing argument brief.",
             "Rules + Gemini function calling"],
-          ["Jurisdiction Comparator",
-            "Sourced state-law comparison matrix (Bihar vs Uttar Pradesh liquor law, with Bihar's amendment versions) + a Gemini drafting-impact note for the chosen direction, grounded only on that data.",
-            "Sourced data + Gemini"],
+          ["Look up the law",
+            "Ask what a section said on any date, or whether a judgment was later overruled, stayed or changed. Every scan also checks the judgments your document cites. If LexDiff has no record, it says so.",
+            "Rules + law records"],
+          ["Case watch",
+            "Save a case's citations and dates (never the document) and see which cases a new Act, amendment or judgment affects.",
+            "Rules + law records"],
+          ["Lawyer review",
+            "A lawyer compares each law record with its source and signs it off by name and date. Editing a record cancels its sign-off.",
+            "People, not AI"],
         ].map(([t, d, tech]) => (
           <div key={t} className="card p-5">
             <div className="flex flex-wrap items-start justify-between gap-2">

@@ -5,7 +5,10 @@
     {
       "id": "sc_prakruthi_jain_2026",
       "case_title": "Prakruthi Jain v. Bar Council of India",
-      "aliases": ["Prakruthi Jain v. BCI", "Prakruthi Jain"],
+      "aliases": [
+        "Prakruthi Jain v. BCI",
+        "Prakruthi Jain"
+      ],
       "case_number": "W.P.(C) No. 31 of 2025 (with connected matters)",
       "citation": null,
       "court": "Supreme Court of India",
@@ -14,9 +17,21 @@
       "bench": "Three-Judge Bench (Justices Vikram Nath, Sandeep Mehta, and R. Mahadevan)",
       "decision_date": "2026-07-21",
       "binding_scope": "All India (Binding under Article 141 of the Constitution of India)",
-      "affected_provisions": ["BCI Rules of Legal Education 2008 :: Rule 12", "University Attendance Ordinances"],
+      "affected_provisions": [
+        "BCI Rules of Legal Education 2008 :: Rule 12",
+        "University Attendance Ordinances"
+      ],
       "affected_topic": "Undergraduate LL.B. attendance shortage and exam detention (2025–26 academic session)",
-      "triggers": {"all_of": ["attendance"], "any_of": ["Rule 12", "Legal Education", "LL.B"]},
+      "triggers": {
+        "all_of": [
+          "attendance"
+        ],
+        "any_of": [
+          "Rule 12",
+          "Legal Education",
+          "LL.B"
+        ]
+      },
       "background_timeline": [
         {
           "date": "2025-11-03",
@@ -24,7 +39,9 @@
           "court_level": "HC",
           "state": "Delhi",
           "case_title": "In Re: Suicide Committed by Sushant Rohilla",
-          "aliases": ["Sushant Rohilla"],
+          "aliases": [
+            "Sushant Rohilla"
+          ],
           "citation": "2025 SCC OnLine Del 7920",
           "event": "Directed BCI to re-evaluate mandatory attendance norms; BCI then wrote to law colleges not to detain students during the review."
         },
@@ -34,7 +51,10 @@
           "court_level": "SC",
           "state": null,
           "case_title": "BCI v. UOI / NMIMS v. BCI",
-          "aliases": ["BCI v. UOI", "NMIMS v. BCI"],
+          "aliases": [
+            "BCI v. UOI",
+            "NMIMS v. BCI"
+          ],
           "citation": null,
           "event": "Stayed the Delhi HC directions prospectively. Colleges resumed detaining students."
         },
@@ -44,7 +64,9 @@
           "court_level": "SC",
           "state": null,
           "case_title": "Prakruthi Jain v. Bar Council of India",
-          "aliases": ["Prakruthi Jain v. BCI"],
+          "aliases": [
+            "Prakruthi Jain v. BCI"
+          ],
           "citation": null,
           "event": "Passed the clarifying one-time relief order."
         }
@@ -56,7 +78,10 @@
     {
       "id": "bom_aniruddha_gursal_2026",
       "case_title": "Aniruddha Gaurav Gursal & Anr. v. State of Maharashtra & Ors.",
-      "aliases": ["Aniruddha Gaurav Gursal", "Gursal"],
+      "aliases": [
+        "Aniruddha Gaurav Gursal",
+        "Gursal"
+      ],
       "case_number": "Writ Petition No. 6027 of 2026 with Interim Application No. 5058 of 2026",
       "citation": "2026 LiveLaw (Bom) 374",
       "court": "High Court of Judicature at Bombay",
@@ -69,6 +94,111 @@
       "holding_summary": "Applied the Supreme Court's binding 21 July 2026 order in Prakruthi Jain under Article 141 to ~41 students of ILS Law College, Pune (Savitribai Phule Pune University). Clarified that: (1) relief flows from the binding SC order—not the Delhi HC judgment in Sushant Rohilla, which is not binding on Bombay HC; (2) 'final examination' means the semester-end examination concluding the 2025–26 session for ALL semesters, not only final-year students; (3) students need not prove individual reliance on the Delhi HC ruling; (4) directed SPPU & ILS Law College to conduct supplementary exams and protect admission to the 2026–27 academic year, while keeping ordinary Rule 12 attendance rules intact for future sessions.",
       "source_url": "https://www.verdictum.in/bombay-high-court/aniruddha-gaurav-gursal-v-state-of-maharashtra-writ-petition-no-6027-of-2026-with-interim-application-no-5058-of-2026-attendance-shortfall-1619729",
       "verified": true
+    },
+    {
+      "record_type": "section_history",
+      "id": "sc_shreya_singhal_2015",
+      "case_title": "Shreya Singhal v. Union of India",
+      "case_number": "W.P. (Criminal) No. 167 of 2012",
+      "citation": "(2015) 5 SCC 1",
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "J. Chelameswar and R.F. Nariman, JJ.",
+      "decision_date": "2015-03-24",
+      "holding_summary": "Section 66A of the Information Technology Act, 2000 struck down in its entirety for violating Article 19(1)(a) and not being saved by Article 19(2).",
+      "source_url": "https://indiankanoon.org/doc/110813550/",
+      "verified": false
+    },
+    {
+      "record_type": "section_history",
+      "id": "sc_navtej_johar_2018",
+      "case_title": "Navtej Singh Johar v. Union of India",
+      "case_number": "W.P. (Criminal) No. 76 of 2016",
+      "citation": "(2018) 10 SCC 1",
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "Five-judge Constitution Bench",
+      "decision_date": "2018-09-06",
+      "holding_summary": "Section 377 IPC is unconstitutional so far as it criminalises consensual sexual conduct between adults in private; it continues to cover non-consensual acts, acts with minors and bestiality.",
+      "source_url": "https://api.sci.gov.in/supremecourt/2016/14961/14961_2016_Judgement_06-Sep-2018.pdf",
+      "verified": false
+    },
+    {
+      "record_type": "section_history",
+      "id": "all_raman_sahni_2025",
+      "case_title": "Raman Sahni v. State of U.P.",
+      "case_number": "Criminal Misc. Anticipatory Bail Application No. 1710 of 2024",
+      "citation": "(2025) 5 ILRA 38",
+      "court": "Allahabad High Court",
+      "court_level": "HC",
+      "state": "Uttar Pradesh",
+      "bench": "Shree Prakash Singh, J.",
+      "decision_date": "2025-05-28",
+      "holding_summary": "The Code of Criminal Procedure (Uttar Pradesh Amendment) Act, 2018 (U.P. Act 4 of 2019) stands impliedly repealed after the BNSS, 2023, under the proviso to Article 254(2).",
+      "source_url": "https://www2.allahabadhighcourt.in/files_ilr/english/splitted/1271710%202024_28-05-2025_english.pdf",
+      "verified": false
+    },
+    {
+      "record_type": "section_history",
+      "id": "sc_mithu_1983",
+      "case_title": "Mithu v. State of Punjab",
+      "case_number": "Criminal Appeal No. 745 of 1980 (with connected matters)",
+      "citation": "(1983) 2 SCR 690",
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "Constitution Bench of five judges",
+      "decision_date": "1983-04-07",
+      "holding_summary": "Section 303 of the Indian Penal Code, 1860 (mandatory death sentence for murder by a life convict) struck down as void for violating Articles 14 and 21.",
+      "source_url": "https://orissahighcourt.nic.in/uploads/vernacular_judgements/lj_judgements/Criminal%20Appeal_745_1980_e.pdf",
+      "verified": false
+    },
+    {
+      "record_type": "section_history",
+      "id": "sc_rathinam_1994",
+      "case_title": "P. Rathinam v. Union of India",
+      "case_number": null,
+      "citation": "(1994) 3 SCC 394",
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "B.L. Hansaria and R.M. Sahai, JJ.",
+      "decision_date": "1994-04-26",
+      "holding_summary": "Section 309 of the Indian Penal Code, 1860 (attempt to commit suicide) struck down for violating Article 21. Held incorrect in Gian Kaur v. State of Punjab, (1996) 2 SCC 648, on 21 March 1996.",
+      "source_url": "https://api.sci.gov.in/jonew/judis/15825.pdf",
+      "verified": false
+    },
+    {
+      "record_type": "section_history",
+      "id": "sc_joseph_shine_2018",
+      "case_title": "Joseph Shine v. Union of India",
+      "case_number": "W.P. (Criminal) No. 194 of 2017",
+      "citation": "(2019) 3 SCC 39",
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "Constitution Bench of five judges",
+      "decision_date": "2018-09-27",
+      "holding_summary": "Section 497 of the Indian Penal Code, 1860 (adultery) struck down for violating Articles 14, 15 and 21. Section 198(2) CrPC held unconstitutional so far as it applies to section 497.",
+      "source_url": "https://api.sci.gov.in/supremecourt/2017/32550/32550_2017_Judgement_27-Sep-2018.pdf",
+      "verified": false
+    },
+    {
+      "record_type": "section_history",
+      "id": "sc_vombatkere_2022",
+      "case_title": "S.G. Vombatkere v. Union of India",
+      "case_number": "W.P. (Civil) No. 682 of 2021 (with connected matters)",
+      "citation": null,
+      "court": "Supreme Court of India",
+      "court_level": "SC",
+      "state": null,
+      "bench": "N.V. Ramana, CJI, Surya Kant and Hima Kohli, JJ.",
+      "decision_date": "2022-05-11",
+      "holding_summary": "Interim order: pending trials, appeals and proceedings on charges under section 124A of the Indian Penal Code, 1860 kept in abeyance until further orders, and governments expected not to register new cases under it.",
+      "source_url": "https://api.sci.gov.in/supremecourt/2021/14059/14059_2021_1_301_35891_Order_11-May-2022.pdf",
+      "verified": false
     }
   ]
 }

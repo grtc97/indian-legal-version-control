@@ -2,18 +2,24 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import Icon from "./components/Icon.jsx";
 import ScannerView from "./components/ScannerView.jsx";
-import ComparatorView from "./components/ComparatorView.jsx";
 import HowItWorks from "./components/HowItWorks.jsx";
 import PrecedentView from "./components/PrecedentView.jsx";
 import PricingModal from "./components/PricingModal.jsx";
+import LookupView from "./components/LookupView.jsx";
+import ReviewView from "./components/ReviewView.jsx";
+import SignInDialog from "./components/SignInDialog.jsx";
+import WatchView from "./components/WatchView.jsx";
+import { getToken, onSignedOut, setToken } from "./session.js";
 
-// Primary navigation: the three product features. "How it works" and pricing are utility links.
+// Primary navigation. "How it works", pricing and the account are utility links. Review appears for lawyers and admins.
 const TABS = [
   ["scan", "Case File Updater"],
-  ["compare", "Jurisdiction Comparator"],
   ["precedent", "Precedent Impact"],
+  ["lookup", "Look up the law"],
+  ["watch", "Case watch"],
 ];
-const VIEWS = { scan: ScannerView, compare: ComparatorView, precedent: PrecedentView, how: HowItWorks };
+const VIEWS = { scan: ScannerView, precedent: PrecedentView, lookup: LookupView, watch: WatchView, review: ReviewView, how: HowItWorks };
+const canReview = (user) => ["lawyer", "admin"].includes(user?.role);
 
 // Small, honest system indicator for the footer, shown only once /api/health has answered.
 function SystemIndicator() {
@@ -21,10 +27,12 @@ function SystemIndicator() {
   useEffect(() => { api.health().then(setHealth).catch(() => setHealth(false)); }, []);
   if (health === null) return null;
   if (health === false) return <span className="text-review">Service check failed</span>;
-  const parts = [health.law_source === "bigquery" ? "BigQuery" : "Bundled law data", health.gemini_configured ? "Gemini live" : "Gemini off"];
+  const aiOn = health.gemini_configured && health.ai.state === "on";
+  const paused = health.ai.state.startsWith("paused") ? "AI paused for today, rules still work" : "Gemini off";
+  const parts = [health.law_source === "bigquery" ? "BigQuery" : "Bundled law data", aiOn ? "Gemini live" : paused];
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span className={`h-1.5 w-1.5 rounded-full ${health.gemini_configured ? "bg-verified" : "bg-review"}`} aria-hidden="true" />
+      <span className={`h-1.5 w-1.5 rounded-full ${aiOn ? "bg-verified" : "bg-review"}`} aria-hidden="true" />
       {parts.join(" · ")}
     </span>
   );
@@ -48,7 +56,7 @@ function Brand({ onHome }) {
 function UtilityLink({ icon, label, onClick, active }) {
   return (
     <button onClick={onClick} aria-current={active ? "page" : undefined}
-      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-[1.05rem] ${active ? "font-medium text-navy" : "text-slate-600 hover:text-navy"}`}>
+      className={`inline-flex items-center gap-1.5 rounded-md whitespace-nowrap px-2 py-2 text-[0.95rem] ${active ? "font-medium text-navy" : "text-slate-600 hover:text-navy"}`}>
       <Icon name={icon} className="h-5 w-5" />{label}
     </button>
   );
@@ -80,35 +88,69 @@ export default function App() {
   const [scanKey, setScanKey] = useState(0);          // remounting the Case File Updater clears any result or drawer
   const [pricingOpen, setPricingOpen] = useState(false);
   const [precedentRequest, setPrecedentRequest] = useState(null); // set by a Case File Updater alert
-  const Active = VIEWS[view];
+  const [user, setUser] = useState(null);
+  const [signIn, setSignIn] = useState(null);         // {reason, then}: the sign-in dialog and what to do after it
+  const [alerts, setAlerts] = useState(0);            // watched cases with something to check
+  const shownView = view === "review" && !canReview(user) ? "scan" : view;
+  const Active = VIEWS[shownView];
+
+  useEffect(() => {
+    if (getToken()) api.me().then((d) => setUser(d.user)).catch(() => {}); // an ended session is handled by onSignedOut
+    return onSignedOut(() => { setUser(null); setAlerts(0); });
+  }, []);
+  useEffect(() => {
+    if (user) api.watches().then((d) => setAlerts(d.watches.filter((w) => w.alerts.length).length)).catch(() => {});
+  }, [user]);
+
+  // Run `then` now if signed in, otherwise after the person signs in.
+  const requireSignIn = (reason, then = () => {}) => (user ? then() : setSignIn({ reason, then }));
+  const signOut = () => { setToken(null); goHome(); }; // also clears the document from the screen
+  const signedIn = ({ token, user: who }) => {
+    const { then } = signIn;
+    setToken(token); setUser(who); setSignIn(null);
+    then();
+  };
   const go = (v) => { setView(v); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const goHome = () => { setScanKey((k) => k + 1); setPrecedentRequest(null); go("scan"); };
   const openPrecedent = (request) => { setPrecedentRequest(request); go("precedent"); };
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5">
+      <header className="z-30 lg:sticky lg:top-0 border-b border-gray-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
           <Brand onHome={goHome} />
           <nav aria-label="Main" className="-mx-1 flex max-w-full flex-wrap gap-1 px-1 sm:flex-nowrap sm:overflow-x-auto">
-            {TABS.map(([id, label]) => (
-              <button key={id} onClick={() => go(id)} aria-current={view === id ? "page" : undefined}
-                className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[0.95rem] font-medium sm:px-3.5 sm:py-2 sm:text-[1.05rem] ${view === id ? "bg-navy text-white" : "text-slate-700 hover:bg-slate-100"}`}>
+            {[...TABS, ...(canReview(user) ? [["review", "Review"]] : [])].map(([id, label]) => (
+              <button key={id} onClick={() => go(id)} aria-current={shownView === id ? "page" : undefined}
+                className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[0.95rem] font-medium sm:px-3 sm:py-2 sm:text-base ${shownView === id ? "bg-navy text-white" : "text-slate-700 hover:bg-slate-100"}`}>
                 {label}
+                {id === "watch" && alerts > 0 && <span className="ml-1.5 rounded-full bg-review px-1.5 py-0.5 text-xs font-semibold text-white">{alerts}<span className="sr-only"> cases with changes</span></span>}
               </button>
             ))}
           </nav>
-          <div className="flex items-center gap-1">
-            <UtilityLink icon="layers" label="How it works" onClick={() => go("how")} active={view === "how"} />
-            <UtilityLink icon="briefcase" label="Plans & Pricing" onClick={() => setPricingOpen(true)} />
+          <div className="flex flex-wrap items-center gap-1">
+            {!user && ( // for visitors; the footer has both links for everyone
+              <>
+                <UtilityLink icon="layers" label="How it works" onClick={() => go("how")} active={view === "how"} />
+                <UtilityLink icon="briefcase" label="Pricing" onClick={() => setPricingOpen(true)} />
+              </>
+            )}
+            {user ? (
+              <span className="inline-flex items-center gap-1.5 px-2 text-[0.95rem] text-slate-700">
+                <Icon name="user" className="h-5 w-5" /><span className="max-w-44 truncate">{user.name}</span>
+                <button onClick={signOut} className="rounded-md px-1.5 py-2 text-sm text-blue-700 hover:underline">Sign out</button>
+              </span>
+            ) : <UtilityLink icon="user" label="Sign in" onClick={() => requireSignIn(null)} />}
           </div>
         </div>
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        <Active key={view === "scan" ? `scan-${scanKey}` : view} onOpenPrecedent={openPrecedent} request={precedentRequest}
+        <Active key={shownView === "scan" ? `scan-${scanKey}` : shownView} user={user} requireSignIn={requireSignIn}
+          onSignIn={() => requireSignIn(null)} onAlerts={setAlerts} onScan={goHome} onOpenPrecedent={openPrecedent} request={precedentRequest}
           onOpenPricing={() => setPricingOpen(true)} />
       </main>
       <Footer onHow={() => go("how")} onPricing={() => setPricingOpen(true)} />
+      <SignInDialog open={Boolean(signIn)} reason={signIn?.reason} onClose={() => setSignIn(null)} onSignedIn={signedIn} />
       <PricingModal open={pricingOpen} onClose={() => setPricingOpen(false)} onStartFree={() => { setPricingOpen(false); goHome(); }} />
     </div>
   );

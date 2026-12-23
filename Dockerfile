@@ -17,7 +17,7 @@ COPY data/ data/
 # data/ includes seed_cache/ (sample results pre-computed with live Gemini), so the demo is instant after a deploy
 COPY samples/ samples/
 COPY --from=web /web/dist frontend/dist
-RUN useradd --create-home lexdiff && mkdir -p /app/.cache && chown -R lexdiff /app/.cache
+RUN useradd --uid 1000 --create-home lexdiff && mkdir -p /app/.cache && chown -R lexdiff /app/.cache
 USER lexdiff
 WORKDIR /app/backend
 CMD exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT}

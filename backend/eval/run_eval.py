@@ -33,7 +33,7 @@ from app.pipeline import analyze  # noqa: E402
 log = logging.getLogger("lexdiff.eval")
 EXPECTED_FILE = Path(__file__).with_name("expected.json")
 RESULTS_DIR = Path(__file__).with_name("results")
-FACT_FIELDS = ("offence_date", "fir_date", "filing_date", "state")
+FACT_FIELDS = ("offence_date", "offence_end_date", "fir_date", "filing_date", "state")
 
 
 @dataclass

@@ -14,6 +14,7 @@ from app.config import load_dotenv
 from app.main import app
 
 client = TestClient(app)
+pytestmark = pytest.mark.usefixtures("signed_in")
 
 
 def test_health_reports_source_and_gemini():
@@ -88,12 +89,6 @@ def test_law_diff_and_explain_fallback():
     assert explained["model"] == "curated data" and "3 to 5 years" in explained["explanation"]
 
 
-def test_comparator_endpoints():
-    assert "BR" in client.get("/api/compare/liquor").json()["states"]
-    assert client.get("/api/compare/liquor/impact", params={"from_state": "BR", "to_state": "UP"}).status_code == 200
-    assert client.get("/api/compare/liquor/impact", params={"from_state": "BR", "to_state": "XX"}).status_code == 404
-
-
 def test_export_with_empty_explanation_returns_docx():
     body = client.post("/api/analyze/sample/case2").json()
     accepted = [{**r, "explanation": ""} for r in body["redlines"]]
@@ -114,7 +109,7 @@ def test_load_dotenv_strips_quotes_and_never_overrides(tmp_path, monkeypatch):
     monkeypatch.delenv("LEXDIFF_T1")
 
 
-# --- review fixes (20 Nov evening): Needs-review previews, comparator data, export ---
+# --- review fixes (20 Nov evening): Needs-review previews, export ---
 
 def test_case1_has_verified_bnss_previews_but_no_redlines():
     body = client.post("/api/analyze/sample/case1").json()
@@ -135,22 +130,6 @@ def test_export_includes_previews_in_review_section():
                                          "previews": body["review_previews"]})
     text = "\n".join(p.text for p in docx.Document(io.BytesIO(r.content)).paragraphs)
     assert "If your court applies the new code" in text and "Section 482 of the Bharatiya" in text
-
-
-def test_comparator_data_has_no_placeholders_and_links_sources():
-    raw = client.get("/api/compare/liquor").text
-    assert "VERIFY" not in raw
-    data = client.get("/api/compare/liquor").json()
-    for state in data["states"].values():
-        assert state["sources"] and all(s["url"].startswith("https://") for s in state["sources"])
-        assert state["key_sections"]
-
-
-def test_comparator_directions_give_different_checklists():
-    br_up = client.get("/api/compare/liquor/impact", params={"from_state": "BR", "to_state": "UP"}).json()
-    up_br = client.get("/api/compare/liquor/impact", params={"from_state": "UP", "to_state": "BR"}).json()
-    assert br_up["checklist"] and up_br["checklist"] and br_up["checklist"] != up_br["checklist"]
-    assert "Uttar Pradesh" in br_up["summary"].splitlines()[0]
 
 
 # --- download naming (21 Nov) ---
@@ -186,7 +165,7 @@ def test_cached_result_reports_current_law_data_source(monkeypatch):
     from app.data_store import LawIndex
     client.post("/api/analyze/sample/case2")  # fills the (test) cache only if not degraded; force a hit instead:
     first = pipeline.analyze("x.txt", b"Section 482 of the Code of Criminal Procedure, 1973", use_cache=False)
-    monkeypatch.setattr(pipeline, "get_index", lambda: LawIndex(rows=[], source="bigquery"))
+    monkeypatch.setattr(pipeline, "get_index", lambda: LawIndex(events=[], source="bigquery"))
     hit = pipeline._cached_result(first, 1)
     law = [s for s in hit.audit_trace if s.step == "Law data"][0]
     assert law.source == "bigquery" and law.status == "ok" and hit.audit_trace[0].step == "Cache"

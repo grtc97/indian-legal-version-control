@@ -15,7 +15,7 @@ from time import perf_counter
 
 from .audit import timed_step
 from .config import settings
-from .data_store import find_judgment, load_judgments
+from .data_store import find_judgment, precedent_records
 from .gemini_client import drafting_thinking, fallback_reason
 from .models import DocumentUpdate, ExtractedCase, HearingArgument, PrecedentBriefDraft, PrecedentImpact, PrecedentMatch, TraceStep
 from .precedent_engine import PERSUASIVE_ONLY, judgment_ref, match_precedents
@@ -66,7 +66,7 @@ def _norm(text: str) -> str:
 def known_authorities() -> dict[str, set]:
     """Every case name, reporter citation and case number in the judgment records."""
     names, citations, numbers = set(), set(), set()
-    for j in load_judgments()["judgments"]:
+    for j in precedent_records():
         for rec in [j, *j.get("background_timeline", [])]:
             for name in [rec.get("case_title"), *rec.get("aliases", [])]:
                 for part in (name or "").split("/"):

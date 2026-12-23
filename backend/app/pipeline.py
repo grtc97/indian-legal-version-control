@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 from time import perf_counter
 
-from . import cache
+from . import cache, goodlaw
 from .applicability import assess_case
 from .audit import timed_step
 from .data_store import OLD_CRIMINAL_CODES, get_index, normalize_act
@@ -32,6 +32,9 @@ def case_warnings(case: ExtractedCase, assessments: list[Assessment], redlines: 
     if criminal and missing:
         out.append(f"Not found in the document: {', '.join(missing)}. Citations that depend on it are "
                    "marked Needs review.")
+    if dead := [f"{a.act} {a.section}" for a in assessments
+                if a.status in (Status.STRUCK_DOWN, Status.NOT_IN_FORCE) or a.court_label == Status.STRUCK_DOWN.value]:
+        out.append(f"{', '.join(dead)}: struck down or not in force. Do not rely on it until you have checked.")
     if review := sum(a.status == Status.NEEDS_REVIEW for a in assessments):
         out.append(f"{review} citation(s) need your review before filing; see the reasons below.")
     if unverified := sum(not r.verified for r in redlines):
@@ -57,35 +60,47 @@ def _cached_result(hit: AnalysisResult, lookup_ms: int) -> AnalysisResult:
     # not the one on the machine where the cached result was produced.
     index = get_index()
     current = TraceStep(step="Law data", source=index.source, status="ok" if index.source == "bigquery" else "fallback",
-                        detail=f"{len(index.rows)} versioned rows loaded in memory (for this response)")
+                        detail=f"{len(index.events)} law events loaded in memory (for this response)")
     steps = [current if st.step == "Law data" else st for st in hit.audit_trace]
     return hit.model_copy(update={"audit_trace": [cache_step, *steps], "total_latency_ms": lookup_ms})
 
 
 def with_precedent_alerts(result: AnalysisResult, filename: str, data: bytes) -> AnalysisResult:
-    """Attach binding higher-court orders the document does not reflect yet (deterministic, recomputed per response)."""
+    """Attach what the courts say (deterministic, recomputed per response): binding orders the document does not reflect yet, and
+    cited judgments that a later court has overruled, stayed or changed."""
+    case, update = result.case, {}
     try:
-        alerts = match_precedents(result.case, document_text(filename, data))
-    except Exception:  # noqa: BLE001 - alerts are an add-on; never fail the analysis because of them
-        log.exception("Precedent matching failed for %s", filename)
-        alerts = []
-    return result.model_copy(update={"precedent_alerts": alerts})
+        text = document_text(filename, data)
+        update["precedent_alerts"] = match_precedents(case, text)
+        update["authorities"] = goodlaw.check_text(text, case.state, case.filing_date)
+    except Exception:  # noqa: BLE001 - an add-on must not fail the analysis, but the user must know it did not run
+        log.exception("Judgment checks failed for %s", filename)
+        update["warnings"] = [*result.warnings, "The cited judgments could not be checked. Check them yourself."]
+    return result.model_copy(update=update)
+
+
+def _with_current_answers(hit: AnalysisResult) -> AnalysisResult | None:
+    """A cached result with today's rules and sign-offs; None if the outcome changed, so the document must be run again."""
+    now = assess_case(hit.case, get_index())
+    if [(a.act, a.section, a.status) for a in now] != [(a.act, a.section, a.status) for a in hit.assessments]:
+        return None
+    return hit.model_copy(update={"assessments": now})
 
 
 def analyze(filename: str, data: bytes, use_cache: bool = True) -> AnalysisResult:
     start = perf_counter()
     key = cache.key_for(data)
-    if use_cache and (hit := cache.get(key)):
+    if use_cache and (hit := cache.get(key)) and (hit := _with_current_answers(hit)):
         log.info("Cache hit for %s", filename)
         return with_precedent_alerts(with_review_previews(_cached_result(hit, int((perf_counter() - start) * 1000))), filename, data)
 
     steps: list[TraceStep] = []
     with timed_step(steps, "Law data") as s:
         index = get_index()
-        s.source, s.detail = index.source, f"{len(index.rows)} versioned rows loaded in memory"
+        s.source, s.detail = index.source, f"{len(index.events)} law events loaded in memory"
         if index.source != "bigquery":
             s.status = "fallback"  # bundled CSV (local dev, or BigQuery unreachable)
-    trace: list[str] = [f"Law data: {index.source} ({len(index.rows)} versioned rows)"]
+    trace: list[str] = [f"Law data: {index.source} ({len(index.events)} law events)"]
 
     with timed_step(steps, "Extract", detail="Structured output (response_schema)") as s:
         case = extract(filename, data, trace, s)
